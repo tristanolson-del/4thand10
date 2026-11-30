@@ -256,6 +256,7 @@ export async function fetchPolymarket(): Promise<{
   };
 }
 
+/** Fetch live sources and re-rank all groups from scratch. Nothing is pinned for the day. */
 export async function buildTicker(): Promise<TickerPayload> {
   const stocksResult = await Promise.allSettled([fetchStocks()]);
   const polyResult = await Promise.allSettled([fetchPolymarket()]);

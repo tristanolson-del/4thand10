@@ -17,6 +17,8 @@ export const GET: APIRoute = async () => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': hasItems ? LONG_CACHE : SHORT_CACHE,
+        'CDN-Cache-Control': hasItems ? LONG_CACHE : SHORT_CACHE,
+        'Vercel-CDN-Cache-Control': hasItems ? LONG_CACHE : SHORT_CACHE,
       },
     });
   } catch {
@@ -33,6 +35,8 @@ export const GET: APIRoute = async () => {
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': SHORT_CACHE,
+          'CDN-Cache-Control': SHORT_CACHE,
+          'Vercel-CDN-Cache-Control': SHORT_CACHE,
         },
       },
     );
