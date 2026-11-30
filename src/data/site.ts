@@ -15,7 +15,7 @@ export const site = {
    * Public contact email. Leave empty until a real inbox exists —
    * the contact page will show a clearly labeled placeholder.
    */
-  contactEmail: 'budfumble@4thand10.com',
+  contactEmail: 'buttfumble@4thand10.com',
   socials: [
     {
       network: 'instagram',
