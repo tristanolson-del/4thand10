@@ -40,28 +40,28 @@ export const sports = {
     label: 'College Football',
     shortLabel: 'CFB',
     href: '/college-football',
-    description: 'College football coverage from the 4th and 10 desk.',
+    description: 'College football coverage from 4th and 10.',
   },
   nfl: {
     id: 'nfl',
     label: 'NFL',
     shortLabel: 'NFL',
     href: '/nfl',
-    description: 'NFL coverage from the 4th and 10 desk.',
+    description: 'NFL coverage from 4th and 10.',
   },
   nba: {
     id: 'nba',
     label: 'NBA',
     shortLabel: 'NBA',
     href: '/nba',
-    description: 'NBA coverage from the 4th and 10 desk.',
+    description: 'NBA coverage from 4th and 10.',
   },
   reality: {
     id: 'reality',
     label: 'Reality TV',
     shortLabel: 'Reality TV',
     href: '/reality-tv',
-    description: 'Competitive reality television from the 4th and 10 desk.',
+    description: 'Competitive reality television from 4th and 10.',
   },
 } as const;
 
