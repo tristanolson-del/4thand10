@@ -1,0 +1,52 @@
+---
+import { primaryNav, site } from '../data/site';
+import Logo from './Logo.astro';
+import InstagramIcon from './InstagramIcon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" href="/">
+          <Logo size={32} />
+          <span class="footer-wordmark">{site.name}</span>
+        </a>
+        <p class="footer-copy">
+          {site.tagline} College football, the NFL, the NBA, and reality TV.
+        </p>
+      </div>
+      <div>
+        <p class="footer-label">Sections</p>
+        <ul class="footer-links">
+          {primaryNav.map((item) => (
+            <li>
+              <a href={item.href}>{'longLabel' in item ? item.longLabel : item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Follow</p>
+        <ul class="footer-socials">
+          {site.socials.map((social) => (
+            <li>
+              <a href={social.href} rel="me noopener noreferrer" target="_blank">
+                <InstagramIcon size={16} />
+                <span>
+                  {social.name} {social.handle}
+                </span>
+                <span class="visually-hidden">(official)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="legal">
+      © {year} {site.name}. All rights reserved.
+    </p>
+  </div>
+</footer>

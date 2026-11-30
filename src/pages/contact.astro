@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DraftBanner from '../components/DraftBanner.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import { site } from '../data/site';
+
+const officialSocial = site.socials[0];
+const email = site.contactEmail.trim();
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with the 4th and 10 desk."
+  canonicalPath="/contact"
+>
+  <div class="wrap page-hero">
+    <p class="kicker">Contact</p>
+    <h1 class="display">Get in touch</h1>
+  </div>
+  <div class="wrap contact-block">
+    {!email && (
+      <DraftBanner text="No public contact email is set yet. Add one in src/data/site.ts (contactEmail) when an inbox is ready. Until then, use the official Instagram." />
+    )}
+    <p>
+      The best way to reach the desk right now is the official Instagram,
+      {officialSocial.handle}.
+    </p>
+    <p>
+      <a
+        class="btn"
+        href={officialSocial.href}
+        rel="me noopener noreferrer"
+        target="_blank"
+      >
+        <InstagramIcon size={16} />
+        {officialSocial.handle}
+      </a>
+    </p>
+    {email ? (
+      <p>
+        Or email <a class="mailto-btn" href={`mailto:${email}`}>{email}</a>.
+      </p>
+    ) : (
+      <p>
+        A mailto contact address will appear here once it is added to the site config.
+        This is a placeholder, not a broken form.
+      </p>
+    )}
+  </div>
+</BaseLayout>

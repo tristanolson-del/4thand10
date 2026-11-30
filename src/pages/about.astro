@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DraftBanner from '../components/DraftBanner.astro';
+import { defaultAuthor, site } from '../data/site';
+---
+
+<BaseLayout
+  title="About"
+  description="About the 4th and 10 desk."
+  canonicalPath="/about"
+>
+  <div class="wrap page-hero">
+    <p class="kicker">About</p>
+    <h1 class="display">The desk</h1>
+    <div style="margin-top: 1.25rem; max-width: 42rem;">
+      <DraftBanner text="This About page is generic placeholder copy. Replace it with a real bio and mission before launch." />
+    </div>
+  </div>
+  <div class="wrap prose">
+    <p>
+      <strong>{site.name}</strong> is a late-window desk covering college football, the NFL,
+      the NBA, and competitive reality TV. We plan to publish a few pieces a week. NFL
+      coverage includes a dynasty fantasy angle, filed under the NFL section rather than
+      as its own top-level category.
+    </p>
+    <p>
+      {defaultAuthor.name} is the main voice of the desk — article bylines, publishing,
+      and on-camera work. A short author page lives at
+      <a href={`/authors/${defaultAuthor.slug}`}>{defaultAuthor.name}'s profile</a>.
+    </p>
+    <p>
+      The official account is
+      <a href={site.socials[0].href} rel="me noopener noreferrer" target="_blank">
+        {site.socials[0].name} {site.socials[0].handle}
+      </a>. Personal social links, when they exist, stay on individual author profiles.
+    </p>
+    <p>
+      This site is just getting started. Sections and topic tags (including Oregon Ducks,
+      Trail Blazers, and Reality TV) are in the nav so stories have a place to land. They
+      will stay empty until there is something to publish.
+    </p>
+  </div>
+</BaseLayout>

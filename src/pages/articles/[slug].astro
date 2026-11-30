@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagChips from '../../components/TagChips.astro';
+import { getAuthor, ogImageUrl } from '../../data/site';
+import { formatDate, getPublishedPosts, postPath, postSlug, postSport, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const sport = postSport(post);
+const author = getAuthor(post.data.author);
+const path = postPath(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={path}
+  ogImage={ogImageUrl(postSlug(post))}
+  type="article"
+  publishedTime={post.data.date}
+>
+  <article>
+    <header class="wrap article-hero">
+      <p class="kicker">{sport ? sport.label : 'Desk'}</p>
+      <h1 class="display">{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <div class="meta" style="margin-top: 1rem;">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {sport && <a href={sport.href}>{sport.label}</a>}
+        {author ? (
+          <a href={`/authors/${author.slug}`}>{author.name}</a>
+        ) : (
+          <span>{post.data.author}</span>
+        )}
+      </div>
+      {post.data.tags.length > 0 && <TagChips tags={post.data.tags} />}
+    </header>
+    {post.data.heroImage && (
+      <div class="wrap" style="padding-top: 1.5rem;">
+        <img src={post.data.heroImage} alt="" />
+      </div>
+    )}
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

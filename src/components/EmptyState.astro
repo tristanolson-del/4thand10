@@ -1,0 +1,16 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+}
+const {
+  title = 'Nothing here yet',
+  message = 'No stories in this section yet. Check back soon, or browse the latest articles.',
+} = Astro.props;
+---
+
+<div class="empty-state" role="status">
+  <h2>{title}</h2>
+  <p>{message}</p>
+  <p><a href="/articles">View all articles</a></p>
+</div>

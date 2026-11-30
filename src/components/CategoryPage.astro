@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from './EmptyState.astro';
+import FeaturedPost from './FeaturedPost.astro';
+import PostCard from './PostCard.astro';
+import TagChips from './TagChips.astro';
+import { featuredTagsBySport, sports, type SportId } from '../data/site';
+import { getFeaturedPosts, getPublishedPosts, postsBySport } from '../lib/posts';
+
+interface Props {
+  sport: SportId;
+}
+
+const { sport } = Astro.props;
+const config = sports[sport];
+const all = await getPublishedPosts();
+const posts = postsBySport(all, sport);
+const featured = (await getFeaturedPosts(posts))[0] ?? posts[0];
+const latest = posts.filter((post) => post.id !== featured?.id);
+const chips = featuredTagsBySport[sport];
+---
+
+<BaseLayout title={config.label} description={config.description} canonicalPath={config.href}>
+  <div class="wrap page-hero">
+    <p class="kicker">Section</p>
+    <h1 class="display">{config.label}</h1>
+    <p class="lede">{config.description}</p>
+    {chips.length > 0 && (
+      <div>
+        <p class="visually-hidden">Featured tags in this section</p>
+        <TagChips tags={chips} />
+      </div>
+    )}
+  </div>
+
+  {featured ? (
+    <div class="wrap section">
+      <FeaturedPost post={featured} />
+    </div>
+  ) : (
+    <div class="wrap section">
+      <EmptyState
+        title={`No ${config.label} stories yet`}
+        message="This section is ready for posts. Nothing has been published here yet — that is intentional, not a missing page."
+      />
+    </div>
+  )}
+
+  {latest.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head">
+        <h2>Latest</h2>
+      </div>
+      <div class="post-grid">
+        {latest.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

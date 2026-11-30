@@ -1,0 +1,123 @@
+export const site = {
+  name: '4th and 10',
+  shortName: '4th & 10',
+  url: 'https://4thand10.com',
+  description:
+    'A late-window desk covering college football, the NFL, the NBA, and reality TV.',
+  tagline: 'The late window desk.',
+  locale: 'en_US',
+  /**
+   * Public contact email. Leave empty until a real inbox exists —
+   * the contact page will show a clearly labeled placeholder.
+   */
+  contactEmail: '',
+  socials: [
+    {
+      name: 'Instagram',
+      handle: '@fourthandtenpodcast',
+      href: 'https://www.instagram.com/fourthandtenpodcast/',
+    },
+  ],
+} as const;
+
+export type SocialLink = (typeof site.socials)[number];
+
+export const sports = {
+  cfb: {
+    id: 'cfb',
+    label: 'College Football',
+    shortLabel: 'CFB',
+    href: '/college-football',
+    description: 'College football coverage from the 4th and 10 desk.',
+  },
+  nfl: {
+    id: 'nfl',
+    label: 'NFL',
+    shortLabel: 'NFL',
+    href: '/nfl',
+    description: 'NFL coverage, including a dynasty fantasy angle.',
+  },
+  nba: {
+    id: 'nba',
+    label: 'NBA',
+    shortLabel: 'NBA',
+    href: '/nba',
+    description: 'NBA coverage from the 4th and 10 desk.',
+  },
+  reality: {
+    id: 'reality',
+    label: 'Reality TV',
+    shortLabel: 'Reality TV',
+    href: '/reality-tv',
+    description: 'Competitive reality television from the 4th and 10 desk.',
+  },
+} as const;
+
+export type SportId = keyof typeof sports;
+
+export const featuredTagsBySport: Record<
+  SportId,
+  ReadonlyArray<{ slug: string; label: string }>
+> = {
+  cfb: [{ slug: 'oregon-ducks', label: 'Oregon Ducks' }],
+  nfl: [{ slug: 'dynasty', label: 'Dynasty Fantasy' }],
+  nba: [{ slug: 'trail-blazers', label: 'Trail Blazers' }],
+  reality: [],
+};
+
+export const authors = {
+  'mehdi-sianaki': {
+    slug: 'mehdi-sianaki',
+    name: 'Mehdi Sianaki',
+    role: 'Writer',
+    bio: '',
+    instagram: 'https://www.instagram.com/mehdisianaki444/',
+    instagramHandle: '@mehdisianaki444',
+  },
+} as const;
+
+export type AuthorSlug = keyof typeof authors;
+export type Author = (typeof authors)[AuthorSlug];
+
+export const defaultAuthor = authors['mehdi-sianaki'];
+
+export const primaryNav = [
+  { href: '/articles', label: 'Articles' },
+  { href: '/college-football', label: 'CFB', longLabel: 'College Football' },
+  { href: '/nfl', label: 'NFL', longLabel: 'NFL' },
+  { href: '/nba', label: 'NBA', longLabel: 'NBA' },
+  { href: '/reality-tv', label: 'Reality TV', longLabel: 'Reality TV' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
+export function getAuthor(slug: string): Author | undefined {
+  return authors[slug as AuthorSlug];
+}
+
+export function sportById(id: string | undefined) {
+  if (!id) return undefined;
+  if (id in sports) return sports[id as SportId];
+  return undefined;
+}
+
+export function tagLabel(slug: string): string {
+  for (const list of Object.values(featuredTagsBySport)) {
+    const match = list.find((tag) => tag.slug === slug);
+    if (match) return match.label;
+  }
+  return slug
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+export function absoluteUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (normalized === '/') return site.url;
+  return `${site.url}${normalized}`;
+}
+
+export function ogImageUrl(slug: string): string {
+  return absoluteUrl(`/og/${slug}.png`);
+}

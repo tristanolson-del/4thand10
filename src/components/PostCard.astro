@@ -1,0 +1,25 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate, postAuthorName, postPath, postSport } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const href = postPath(post);
+const sport = postSport(post);
+---
+
+<article>
+  <div class="post-card-wrap">
+    <a class="post-card" href={href}>
+      <div class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {sport && <span>{sport.label}</span>}
+        <span>{postAuthorName(post)}</span>
+      </div>
+      <h3 class="post-card-title">{post.data.title}</h3>
+      <p>{post.data.description}</p>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,25 @@
+---
+import { tagLabel } from '../data/site';
+
+interface Props {
+  tags: ReadonlyArray<{ slug: string; label?: string } | string>;
+  emptyLabel?: string;
+}
+
+const { tags, emptyLabel } = Astro.props;
+const items = tags.map((tag) =>
+  typeof tag === 'string' ? { slug: tag, label: tagLabel(tag) } : { slug: tag.slug, label: tag.label ?? tagLabel(tag.slug) },
+);
+---
+
+{items.length > 0 ? (
+  <div class="tag-row" aria-label="Tags">
+    {items.map((tag) => (
+      <a class="tag-chip" href={`/tags/${tag.slug}`}>
+        {tag.label}
+      </a>
+    ))}
+  </div>
+) : (
+  emptyLabel && <p class="meta">{emptyLabel}</p>
+)}

@@ -1,0 +1,14 @@
+---
+import { sportById } from '../data/site';
+
+interface Props {
+  sport?: string;
+}
+const sport = sportById(Astro.props.sport);
+---
+
+{sport && (
+  <a class="badge" href={sport.href}>
+    {sport.label}
+  </a>
+)}

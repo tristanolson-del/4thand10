@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import PostCard from '../../components/PostCard.astro';
+import InstagramIcon from '../../components/InstagramIcon.astro';
+import { authors, type Author } from '../../data/site';
+import { getPublishedPosts, postsByAuthor } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return Object.values(authors).map((author) => ({
+    params: { slug: author.slug },
+    props: { author },
+  }));
+}
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+const posts = postsByAuthor(await getPublishedPosts(), author.slug);
+---
+
+<BaseLayout
+  title={author.name}
+  description={`${author.name} at 4th and 10.`}
+  canonicalPath={`/authors/${author.slug}`}
+>
+  <div class="wrap page-hero">
+    <p class="kicker">Author</p>
+    <h1 class="display">{author.name}</h1>
+    {author.role && <p class="lede">{author.role} at 4th and 10.</p>}
+    {author.instagram && (
+      <p style="margin: 1rem 0 0;">
+        <a class="tag-chip" href={author.instagram} rel="me noopener noreferrer" target="_blank">
+          <InstagramIcon size={14} />
+          <span style="margin-left: 0.35rem;">{author.instagramHandle}</span>
+        </a>
+      </p>
+    )}
+  </div>
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Stories</h2>
+    </div>
+    {posts.length > 0 ? (
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <EmptyState title={`No stories by ${author.name} yet`} />
+    )}
+  </section>
+</BaseLayout>

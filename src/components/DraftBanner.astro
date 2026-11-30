@@ -1,0 +1,10 @@
+---
+interface Props {
+  text?: string;
+}
+const {
+  text = 'This page is a draft for the desk to edit before launch. It is not final copy.',
+} = Astro.props;
+---
+
+<p class="draft-banner" role="note"><strong>Draft.</strong> {text}</p>

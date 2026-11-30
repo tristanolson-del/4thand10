@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import FeaturedPost from '../components/FeaturedPost.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, sports } from '../data/site';
+import { getFeaturedPosts, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const featured = (await getFeaturedPosts(posts))[0] ?? posts[0];
+const latest = posts.filter((post) => post.id !== featured?.id);
+---
+
+<BaseLayout title={site.name} description={site.description} canonicalPath="/">
+  <div class="wrap page-hero">
+    <p class="kicker">{site.tagline}</p>
+    <h1 class="display">{site.name}</h1>
+    <p class="lede">
+      College football, the NFL, the NBA, and reality TV — a few pieces a week from the desk.
+    </p>
+    <nav class="tag-row" aria-label="Sections">
+      {Object.values(sports).map((sport) => (
+        <a class="tag-chip" href={sport.href}>{sport.label}</a>
+      ))}
+    </nav>
+  </div>
+
+  {featured ? (
+    <div class="wrap section">
+      <FeaturedPost post={featured} />
+    </div>
+  ) : (
+    <div class="wrap section">
+      <EmptyState title="No stories published yet" />
+    </div>
+  )}
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Latest</h2>
+      <a href="/articles">All articles</a>
+    </div>
+    {latest.length > 0 ? (
+      <div class="post-grid">
+        {latest.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">
+        No other stories yet — just the intro post above. This empty list is a placeholder,
+        not missing content.
+      </p>
+    )}
+  </section>
+</BaseLayout>

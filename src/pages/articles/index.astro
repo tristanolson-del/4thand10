@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Articles"
+  description="Every story from the 4th and 10 desk."
+  canonicalPath="/articles"
+>
+  <div class="wrap page-hero">
+    <p class="kicker">Index</p>
+    <h1 class="display">Articles</h1>
+    <p class="lede">Every published piece, newest first.</p>
+  </div>
+  <section class="wrap section">
+    {posts.length > 0 ? (
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <EmptyState title="No articles yet" />
+    )}
+  </section>
+</BaseLayout>

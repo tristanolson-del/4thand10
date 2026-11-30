@@ -1,0 +1,37 @@
+---
+import { getAuthor } from '../data/site';
+import type { Post } from '../lib/posts';
+import { formatDate, postAuthorName, postPath, postSport } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const href = postPath(post);
+const sport = postSport(post);
+const author = getAuthor(post.data.author);
+---
+
+<article class="featured">
+  <div>
+    <p class="kicker">Featured</p>
+    <h2 class="display featured-title">
+      <a href={href}>{post.data.title}</a>
+    </h2>
+    <p class="featured-copy">{post.data.description}</p>
+  </div>
+  <div>
+    <div class="meta">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      {sport && <a href={sport.href}>{sport.label}</a>}
+      {author ? (
+        <a href={`/authors/${author.slug}`}>{author.name}</a>
+      ) : (
+        <span>{postAuthorName(post)}</span>
+      )}
+    </div>
+    {post.data.heroImage && (
+      <img src={post.data.heroImage} alt="" style="margin-top: 1.25rem; width: 100%;" />
+    )}
+  </div>
+</article>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import PostCard from '../../components/PostCard.astro';
+import { tagLabel } from '../../data/site';
+import { getPublishedPosts, postsByTag } from '../../lib/posts';
+import { tagsForStaticPaths } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return tagsForStaticPaths(posts).map((tag) => ({
+    params: { tag },
+  }));
+}
+
+const { tag } = Astro.params;
+if (!tag) {
+  throw new Error('Missing tag');
+}
+const label = tagLabel(tag);
+const posts = postsByTag(await getPublishedPosts(), tag);
+---
+
+<BaseLayout
+  title={label}
+  description={`Stories tagged ${label} from the 4th and 10 desk.`}
+  canonicalPath={`/tags/${tag}`}
+>
+  <div class="wrap page-hero">
+    <p class="kicker">Tag</p>
+    <h1 class="display">{label}</h1>
+    <p class="lede">
+      A topic tag. {posts.length === 0
+        ? 'No stories are filed here yet — this page is an empty placeholder, not a missing section.'
+        : `${posts.length} ${posts.length === 1 ? 'story' : 'stories'}.`}
+    </p>
+  </div>
+  <section class="wrap section">
+    {posts.length > 0 ? (
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <EmptyState title={`No ${label} stories yet`} />
+    )}
+  </section>
+</BaseLayout>
