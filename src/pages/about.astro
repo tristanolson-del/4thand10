@@ -1,24 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DraftBanner from '../components/DraftBanner.astro';
 import AuthorStrip from '../components/AuthorStrip.astro';
 import { defaultAuthor, site } from '../data/site';
 ---
 
 <BaseLayout
   title="About"
-  description="About the 4th and 10 desk."
+  description="Every fan base has that friend who won't shut up about their team. We handed them the mic."
   canonicalPath="/about"
 >
   <div class="wrap page-hero">
     <p class="kicker">About</p>
-    <h1 class="display">The desk</h1>
+    <h1 class="display">No desk. Just the games.</h1>
   </div>
   <div class="wrap prose">
-    <DraftBanner text="The site mission copy below is still a draft and can be edited before launch." />
     <p>
-      <strong>{site.name}</strong> is a late-window desk covering college football, the NFL,
-      the NBA, and competitive reality TV. We plan to publish a few pieces a week.
+      Two friends running this thing from wherever life takes them. No desk, no studio, just the games.
+    </p>
+    <p>
+      Every fan base has that friend who won't shut up about their team. We handed them the mic. Tristan Olson and Mehdi Sianaki, two diehard Oregon Ducks fans, built 4th and 10 to give those fans a home, covering college football, the NFL and the NBA one honest take at a time. We're never ones to punt. Always going for it.
     </p>
     <p>
       Official accounts are{' '}
@@ -30,12 +30,7 @@ import { defaultAuthor, site } from '../data/site';
           </a>
         </span>
       ))}
-      . Personal social links, when they exist, stay on individual author profiles.
-    </p>
-    <p>
-      This site is just getting started. Sections and topic tags (including Oregon Ducks,
-      Trail Blazers, and Reality TV) are in the nav so stories have a place to land. They
-      will stay empty until there is something to publish.
+      . We post there weekly.
     </p>
   </div>
   <div class="wrap" style="padding-bottom: 3rem;">
