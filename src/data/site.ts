@@ -46,7 +46,7 @@ export const sports = {
     label: 'NFL',
     shortLabel: 'NFL',
     href: '/nfl',
-    description: 'NFL coverage, including a dynasty fantasy angle.',
+    description: 'NFL coverage from the 4th and 10 desk.',
   },
   nba: {
     id: 'nba',
@@ -71,7 +71,7 @@ export const featuredTagsBySport: Record<
   ReadonlyArray<{ slug: string; label: string }>
 > = {
   cfb: [{ slug: 'oregon-ducks', label: 'Oregon Ducks' }],
-  nfl: [{ slug: 'dynasty', label: 'Dynasty Fantasy' }],
+  nfl: [],
   nba: [{ slug: 'trail-blazers', label: 'Trail Blazers' }],
   reality: [],
 };

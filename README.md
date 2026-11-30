@@ -27,7 +27,7 @@ Add an `.mdx` file in `src/content/posts/`. Frontmatter:
 | `description` | yes | Used for SEO and cards |
 | `author` | yes | Author slug from `src/data/site.ts` (currently `mehdi-sianaki`) |
 | `sport` | no | `cfb`, `nfl`, `nba`, or `reality` |
-| `tags` | no | e.g. `oregon-ducks`, `trail-blazers`, `dynasty` |
+| `tags` | no | e.g. `oregon-ducks`, `trail-blazers` |
 | `draft` | no | Defaults to `false`. Drafts are not published |
 | `heroImage` | no | Public path, e.g. `/images/example.jpg` |
 | `featured` | no | If `true`, may appear in the home featured slot |
@@ -37,7 +37,7 @@ Site name, official social links, authors, and featured tags are configured in `
 ## What's still a placeholder
 
 - The welcome post is a sample intro, clearly labeled, and should be edited or replaced before launch.
-- Category pages, and the Oregon Ducks / Trail Blazers / Dynasty Fantasy tag pages, are empty until real stories are written. No invented recaps or stats.
+- Category pages, and the Oregon Ducks / Trail Blazers tag pages, are empty until real stories are written. No invented recaps or stats.
 - The About page is draft copy.
 - The contact page has no email until `site.contactEmail` is set. Official Instagram and YouTube are the current contact path.
 - Custom domain attachment is a separate go-live step and is not done in this repo.
