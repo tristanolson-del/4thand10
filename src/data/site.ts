@@ -3,12 +3,13 @@ export const site = {
   shortName: '4th & 10',
   url: 'https://4thand10.com',
   description:
-    'A late-window desk covering college football, the NFL, the NBA, and reality TV.',
-  // Current site tagline (hero eyebrow + footer). Tristan may change this.
-  // Candidates: Beyond the scoreboard. / Bold takes. Smart football. No punting. /
-  // Breaking down the game, challenging the narrative. / Where passion meets football IQ. /
-  // The game within the game.
+    'Fourth and 10? We’re going for it. Real fans, real takes, from coast to coast.',
+  // Footer eyebrow. Homepage hero uses heroTagline + heroSubhead.
   tagline: 'Always going for it.',
+  heroTaglineLead: 'Fourth and 10? We’re',
+  heroTaglineAccent: 'going for it.',
+  heroTaglineRest: 'Real fans, real takes, from coast to coast.',
+  heroSubhead: 'Every fan base has that friend. We handed them the mic.',
   locale: 'en_US',
   /**
    * Public contact email. Leave empty until a real inbox exists —

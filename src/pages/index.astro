@@ -13,11 +13,14 @@ const latest = posts.filter((post) => post.id !== featured?.id);
 
 <BaseLayout title={site.name} description={site.description} canonicalPath="/">
   <div class="wrap page-hero">
-    <p class="kicker">{site.tagline}</p>
-    <h1 class="display">{site.name}</h1>
-    <p class="lede">
-      College football, the NFL, the NBA, and reality TV — a few pieces a week from the desk.
-    </p>
+    <h1 class="display hero-tagline">
+      {site.heroTaglineLead}{' '}
+      <span class="hero-accent">{site.heroTaglineAccent}</span>
+      <br />
+      {site.heroTaglineRest}
+    </h1>
+    <span class="hero-rule" aria-hidden="true"></span>
+    <p class="hero-subhead">{site.heroSubhead}</p>
     <nav class="tag-row" aria-label="Sections">
       {Object.values(sports).map((sport) => (
         <a class="tag-chip" href={sport.href}>{sport.label}</a>
