@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
         <ul class="footer-links">
           {primaryNav.map((item) => (
             <li>
-              <a href={item.href}>{'longLabel' in item ? item.longLabel : item.label}</a>
+              <a href={item.href}>{item.label}</a>
             </li>
           ))}
         </ul>

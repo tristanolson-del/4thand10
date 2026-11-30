@@ -29,8 +29,20 @@ export function postsByTag(posts: Post[], tag: string): Post[] {
   return posts.filter((post) => post.data.tags.includes(tag));
 }
 
+export function postAuthorSlugs(post: Post): string[] {
+  const value = post.data.author;
+  return Array.isArray(value) ? value : [value];
+}
+
+export function postAuthorEntries(post: Post): { slug: string; name: string; linked: boolean }[] {
+  return postAuthorSlugs(post).map((slug) => {
+    const author = getAuthor(slug);
+    return { slug, name: author?.name ?? slug, linked: Boolean(author) };
+  });
+}
+
 export function postsByAuthor(posts: Post[], authorSlug: string): Post[] {
-  return posts.filter((post) => post.data.author === authorSlug);
+  return posts.filter((post) => postAuthorSlugs(post).includes(authorSlug));
 }
 
 export function allTags(posts: Post[]): string[] {
@@ -47,7 +59,10 @@ export function formatDate(date: Date): string {
 }
 
 export function postAuthorName(post: Post): string {
-  return getAuthor(post.data.author)?.name ?? post.data.author;
+  const names = postAuthorEntries(post).map((author) => author.name);
+  if (names.length <= 1) return names[0] ?? '';
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
 }
 
 export function postSport(post: Post) {

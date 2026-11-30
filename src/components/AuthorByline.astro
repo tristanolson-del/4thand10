@@ -1,0 +1,30 @@
+---
+import type { Post } from '../lib/posts';
+import { postAuthorEntries } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const authors = postAuthorEntries(post);
+
+function separator(index: number): string {
+  if (index === 0) return '';
+  if (authors.length === 2 || index === authors.length - 1) return ' and ';
+  return ', ';
+}
+---
+
+{
+  authors.map((author, index) => (
+    <>
+      {separator(index)}
+      {author.linked ? (
+        <a href={`/authors/${author.slug}`}>{author.name}</a>
+      ) : (
+        <span>{author.name}</span>
+      )}
+    </>
+  ))
+}

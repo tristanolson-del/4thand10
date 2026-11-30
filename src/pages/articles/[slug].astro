@@ -2,9 +2,10 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagChips from '../../components/TagChips.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import { getAuthor, ogImageUrl } from '../../data/site';
-import { formatDate, getPublishedPosts, postPath, postSlug, postSport, type Post } from '../../lib/posts';
+import { formatDate, getPublishedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -21,7 +22,10 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const sport = postSport(post);
-const author = getAuthor(post.data.author);
+const authors = postAuthorSlugs(post).flatMap((slug) => {
+  const author = getAuthor(slug);
+  return author ? [author] : [];
+});
 const path = postPath(post);
 ---
 
@@ -41,11 +45,7 @@ const path = postPath(post);
       <div class="meta" style="margin-top: 1rem;">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         {sport && <a href={sport.href}>{sport.label}</a>}
-        {author ? (
-          <a href={`/authors/${author.slug}`}>{author.name}</a>
-        ) : (
-          <span>{post.data.author}</span>
-        )}
+        <AuthorByline post={post} />
       </div>
       {post.data.tags.length > 0 && <TagChips tags={post.data.tags} />}
     </header>
@@ -58,9 +58,9 @@ const path = postPath(post);
       <div class="prose">
         <Content />
       </div>
-      {author && (
+      {authors.map((author) => (
         <AuthorStrip author={author} compact kicker="Written by" />
-      )}
+      ))}
     </div>
   </article>
 </BaseLayout>

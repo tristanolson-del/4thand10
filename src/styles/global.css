@@ -826,6 +826,19 @@ a:hover {
   gap: 0.4rem;
 }
 
+.footer-links {
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  column-gap: 1.15rem;
+  row-gap: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .footer-links {
+    column-gap: 0.85rem;
+  }
+}
+
 .footer-links a,
 .footer-socials a {
   text-decoration: none;

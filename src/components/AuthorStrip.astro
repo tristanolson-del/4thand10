@@ -68,11 +68,11 @@ const sizes = compact
       <p class="author-strip-bio">{paragraph}</p>
     ))}
     {excerpt && <p class="author-strip-bio">{excerpt}</p>}
-    {author.instagram && (
+    {'instagram' in author && author.instagram && (
       <p class="author-strip-social">
         <a href={author.instagram} rel="me noopener noreferrer" target="_blank">
           <SocialIcon network="instagram" size={14} />
-          <span>{author.instagramHandle}</span>
+          <span>{'instagramHandle' in author ? author.instagramHandle : author.instagram}</span>
         </a>
       </p>
     )}

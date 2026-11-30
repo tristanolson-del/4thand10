@@ -10,7 +10,7 @@ const posts = defineCollection({
     description: z.string(),
     sport: z.enum(['cfb', 'nfl', 'nba', 'reality']).optional(),
     tags: z.array(z.string()).default([]),
-    author: z.string(),
+    author: z.union([z.string(), z.array(z.string()).min(1)]),
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
     featured: z.boolean().default(false),

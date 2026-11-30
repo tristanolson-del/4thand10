@@ -99,6 +99,20 @@ export const authors = {
       widths: [400, 662, 800],
     },
   },
+  'tristan-olson': {
+    slug: 'tristan-olson',
+    name: 'Tristan Olson',
+    role: 'Co-owner of 4th and 10',
+    bio: ['Co-owner of 4th and 10.'],
+    bioExcerpt: 'Co-owner of 4th and 10.',
+  },
+  'the-crew': {
+    slug: 'the-crew',
+    name: 'The 4th and 10 Crew',
+    role: '4th and 10',
+    bio: ['Real fans, real takes, from coast to coast.'],
+    bioExcerpt: 'Real fans, real takes, from coast to coast.',
+  },
 } as const;
 
 export type AuthorSlug = keyof typeof authors;

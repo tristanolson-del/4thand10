@@ -1,7 +1,7 @@
 ---
-import { getAuthor } from '../data/site';
+import AuthorByline from './AuthorByline.astro';
 import type { Post } from '../lib/posts';
-import { formatDate, postAuthorName, postPath, postSport } from '../lib/posts';
+import { formatDate, postPath, postSport } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -9,7 +9,6 @@ interface Props {
 const { post } = Astro.props;
 const href = postPath(post);
 const sport = postSport(post);
-const author = getAuthor(post.data.author);
 ---
 
 <article class="featured">
@@ -24,11 +23,7 @@ const author = getAuthor(post.data.author);
     <div class="meta">
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       {sport && <a href={sport.href}>{sport.label}</a>}
-      {author ? (
-        <a href={`/authors/${author.slug}`}>{author.name}</a>
-      ) : (
-        <span>{postAuthorName(post)}</span>
-      )}
+      <AuthorByline post={post} />
     </div>
     {post.data.heroImage && (
       <img src={post.data.heroImage} alt="" style="margin-top: 1.25rem; width: 100%;" />

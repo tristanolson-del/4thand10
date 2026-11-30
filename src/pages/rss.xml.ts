@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
-import { getAuthor, site } from '../data/site';
-import { getPublishedPosts, postPath } from '../lib/posts';
+import { site } from '../data/site';
+import { getPublishedPosts, postAuthorName, postPath } from '../lib/posts';
 import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
       description: post.data.description,
       pubDate: post.data.date,
       link: postPath(post),
-      author: getAuthor(post.data.author)?.name ?? post.data.author,
+      author: postAuthorName(post),
     })),
     customData: `<language>en-us</language>`,
     trailingSlash: false,
