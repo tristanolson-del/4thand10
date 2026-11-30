@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DraftBanner from '../components/DraftBanner.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { site } from '../data/site';
 
@@ -9,19 +8,16 @@ const email = site.contactEmail.trim();
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with 4th and 10."
+  description="Got a take or a team you can't shut up about? Holler at 4th and 10."
   canonicalPath="/contact"
 >
   <div class="wrap page-hero">
     <p class="kicker">Contact</p>
-    <h1 class="display">Get in touch</h1>
+    <h1 class="display">Holler at us</h1>
   </div>
   <div class="wrap contact-block">
-    {!email && (
-      <DraftBanner text="No public contact email is set yet. Add one in src/data/site.ts (contactEmail) when an inbox is ready. Until then, use the official Instagram or YouTube accounts." />
-    )}
     <p>
-      The best way to reach the desk right now is through the official accounts.
+      Got a take, a team you can't shut up about, or a story we missed? We want it. Hit us up, and if you want to cover your team for 4th and 10, tell us who you root for and why.
     </p>
     <p class="tag-row" style="margin-top: 0.75rem;">
       {site.socials.map((social) => (
@@ -36,15 +32,11 @@ const email = site.contactEmail.trim();
         </a>
       ))}
     </p>
-    {email ? (
+    {email && (
       <p>
         Or email <a class="mailto-btn" href={`mailto:${email}`}>{email}</a>.
       </p>
-    ) : (
-      <p>
-        A mailto contact address will appear here once it is added to the site config.
-        This is a placeholder, not a broken form.
-      </p>
     )}
+    <p><strong>Always going for it.</strong></p>
   </div>
 </BaseLayout>
