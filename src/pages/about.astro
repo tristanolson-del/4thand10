@@ -29,10 +29,16 @@ import { defaultAuthor, site } from '../data/site';
       <a href={`/authors/${defaultAuthor.slug}`}>{defaultAuthor.name}'s profile</a>.
     </p>
     <p>
-      The official account is
-      <a href={site.socials[0].href} rel="me noopener noreferrer" target="_blank">
-        {site.socials[0].name} {site.socials[0].handle}
-      </a>. Personal social links, when they exist, stay on individual author profiles.
+      Official accounts are
+      {site.socials.map((social, i) => (
+        <span>
+          {i > 0 ? (i === site.socials.length - 1 ? ', and ' : ', ') : ''}
+          <a href={social.href} rel="me noopener noreferrer" target="_blank">
+            {social.name} {social.handle}
+          </a>
+        </span>
+      ))}
+      . Personal social links, when they exist, stay on individual author profiles.
     </p>
     <p>
       This site is just getting started. Sections and topic tags (including Oregon Ducks,

@@ -1,7 +1,7 @@
 ---
 import { primaryNav, site } from '../data/site';
 import Logo from './Logo.astro';
-import InstagramIcon from './InstagramIcon.astro';
+import SocialIcon from './SocialIcon.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
           {site.socials.map((social) => (
             <li>
               <a href={social.href} rel="me noopener noreferrer" target="_blank">
-                <InstagramIcon size={16} />
+                <SocialIcon network={social.network} size={16} />
                 <span>
                   {social.name} {social.handle}
                 </span>

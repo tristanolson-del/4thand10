@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DraftBanner from '../components/DraftBanner.astro';
-import InstagramIcon from '../components/InstagramIcon.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { site } from '../data/site';
 
-const officialSocial = site.socials[0];
 const email = site.contactEmail.trim();
 ---
 
@@ -19,22 +18,23 @@ const email = site.contactEmail.trim();
   </div>
   <div class="wrap contact-block">
     {!email && (
-      <DraftBanner text="No public contact email is set yet. Add one in src/data/site.ts (contactEmail) when an inbox is ready. Until then, use the official Instagram." />
+      <DraftBanner text="No public contact email is set yet. Add one in src/data/site.ts (contactEmail) when an inbox is ready. Until then, use the official Instagram or YouTube accounts." />
     )}
     <p>
-      The best way to reach the desk right now is the official Instagram,
-      {officialSocial.handle}.
+      The best way to reach the desk right now is through the official accounts.
     </p>
-    <p>
-      <a
-        class="btn"
-        href={officialSocial.href}
-        rel="me noopener noreferrer"
-        target="_blank"
-      >
-        <InstagramIcon size={16} />
-        {officialSocial.handle}
-      </a>
+    <p class="tag-row" style="margin-top: 0.75rem;">
+      {site.socials.map((social) => (
+        <a
+          class="btn"
+          href={social.href}
+          rel="me noopener noreferrer"
+          target="_blank"
+        >
+          <SocialIcon network={social.network} size={16} />
+          {social.name} {social.handle}
+        </a>
+      ))}
     </p>
     {email ? (
       <p>

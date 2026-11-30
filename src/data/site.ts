@@ -13,9 +13,16 @@ export const site = {
   contactEmail: '',
   socials: [
     {
+      network: 'instagram',
       name: 'Instagram',
       handle: '@fourthandtenpodcast',
       href: 'https://www.instagram.com/fourthandtenpodcast/',
+    },
+    {
+      network: 'youtube',
+      name: 'YouTube',
+      handle: '@FourthandTenPodcast',
+      href: 'https://www.youtube.com/@FourthandTenPodcast',
     },
   ],
 } as const;

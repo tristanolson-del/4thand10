@@ -1,9 +1,8 @@
 ---
 import { primaryNav, site } from '../data/site';
 import Logo from './Logo.astro';
-import InstagramIcon from './InstagramIcon.astro';
+import SocialIcon from './SocialIcon.astro';
 
-const officialSocial = site.socials[0];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isCurrent(href: string) {
@@ -32,21 +31,22 @@ function isCurrent(href: string) {
         ))
       }
     </nav>
-    {
-      officialSocial && (
-        <a
-          class="header-social"
-          href={officialSocial.href}
-          rel="me noopener noreferrer"
-          target="_blank"
-        >
-          <InstagramIcon />
-          <span class="header-social-handle">{officialSocial.handle}</span>
-          <span class="visually-hidden">
-            {site.name} on {officialSocial.name} (official)
-          </span>
-        </a>
-      )
-    }
+    <div class="header-socials">
+      {
+        site.socials.map((social) => (
+          <a
+            class="header-social"
+            href={social.href}
+            rel="me noopener noreferrer"
+            target="_blank"
+          >
+            <SocialIcon network={social.network} />
+            <span class="visually-hidden">
+              {site.name} on {social.name} {social.handle} (official)
+            </span>
+          </a>
+        ))
+      }
+    </div>
   </div>
 </header>
