@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import PostCard from '../../components/PostCard.astro';
-import InstagramIcon from '../../components/InstagramIcon.astro';
+import AuthorStrip from '../../components/AuthorStrip.astro';
 import { authors, type Author } from '../../data/site';
 import { getPublishedPosts, postsByAuthor } from '../../lib/posts';
 
@@ -27,17 +27,7 @@ const posts = postsByAuthor(await getPublishedPosts(), author.slug);
   canonicalPath={`/authors/${author.slug}`}
 >
   <div class="wrap page-hero">
-    <p class="kicker">Author</p>
-    <h1 class="display">{author.name}</h1>
-    {author.role && <p class="lede">{author.role} at 4th and 10.</p>}
-    {author.instagram && (
-      <p style="margin: 1rem 0 0;">
-        <a class="tag-chip" href={author.instagram} rel="me noopener noreferrer" target="_blank">
-          <InstagramIcon size={14} />
-          <span style="margin-left: 0.35rem;">{author.instagramHandle}</span>
-        </a>
-      </p>
-    )}
+    <AuthorStrip author={author} heading="h1" nameLinksToProfile={false} kicker="Author" />
   </div>
   <section class="wrap section">
     <div class="section-head">

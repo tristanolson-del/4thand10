@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagChips from '../../components/TagChips.astro';
+import AuthorStrip from '../../components/AuthorStrip.astro';
 import { getAuthor, ogImageUrl } from '../../data/site';
 import { formatDate, getPublishedPosts, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
@@ -57,6 +58,9 @@ const path = postPath(post);
       <div class="prose">
         <Content />
       </div>
+      {author && (
+        <AuthorStrip author={author} compact kicker="Written by" />
+      )}
     </div>
   </article>
 </BaseLayout>

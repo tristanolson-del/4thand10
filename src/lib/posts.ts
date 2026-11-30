@@ -42,7 +42,7 @@ export function formatDate(date: Date): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'America/Chicago',
+    timeZone: 'UTC',
   }).format(date);
 }
 

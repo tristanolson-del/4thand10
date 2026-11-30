@@ -80,6 +80,14 @@ export const authors = {
     bio: '',
     instagram: 'https://www.instagram.com/mehdisianaki444/',
     instagramHandle: '@mehdisianaki444',
+    // Full-frame portrait, uncropped. Source aspect is 1035×1600 (≈ 662×1024).
+    photo: {
+      alt: 'Mehdi Sianaki',
+      width: 662,
+      height: 1023,
+      dir: '/images/authors/mehdi-sianaki',
+      widths: [400, 662, 800],
+    },
   },
 } as const;
 

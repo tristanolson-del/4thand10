@@ -1,0 +1,71 @@
+---
+import type { Author } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  author: Author;
+  compact?: boolean;
+  heading?: 'h1' | 'h2';
+  nameLinksToProfile?: boolean;
+  kicker?: string;
+}
+
+const {
+  author,
+  compact = false,
+  heading = 'h2',
+  nameLinksToProfile = true,
+  kicker = compact ? 'Author' : 'The desk',
+} = Astro.props;
+const photo = 'photo' in author ? author.photo : undefined;
+const HeadingTag = heading;
+
+function srcset(ext: 'webp' | 'jpg') {
+  if (!photo) return '';
+  return photo.widths.map((w) => `${photo.dir}-${w}.${ext} ${w}w`).join(', ');
+}
+
+const sizes = compact
+  ? '(max-width: 720px) 12rem, 14rem'
+  : '(max-width: 720px) min(18rem, 70vw), 20rem';
+---
+
+<section class:list={['author-strip', compact && 'author-strip-compact']}>
+  {photo && (
+    <figure class="author-photo-frame">
+      <picture>
+        <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+        <img
+          src={`${photo.dir}-${photo.width}.jpg`}
+          srcset={srcset('jpg')}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          decoding="async"
+          loading="lazy"
+        />
+      </picture>
+    </figure>
+  )}
+  <div class="author-strip-copy">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <HeadingTag class="author-strip-name">
+      {nameLinksToProfile ? (
+        <a href={`/authors/${author.slug}`}>{author.name}</a>
+      ) : (
+        author.name
+      )}
+    </HeadingTag>
+    {author.role && <p class="author-strip-role">{author.role} at 4th and 10.</p>}
+    {author.bio && <p class="author-strip-bio">{author.bio}</p>}
+    {author.instagram && (
+      <p class="author-strip-social">
+        <a href={author.instagram} rel="me noopener noreferrer" target="_blank">
+          <SocialIcon network="instagram" size={14} />
+          <span>{author.instagramHandle}</span>
+        </a>
+      </p>
+    )}
+  </div>
+</section>

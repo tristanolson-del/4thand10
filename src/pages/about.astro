@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DraftBanner from '../components/DraftBanner.astro';
+import AuthorStrip from '../components/AuthorStrip.astro';
 import { defaultAuthor, site } from '../data/site';
 ---
 
@@ -25,8 +26,7 @@ import { defaultAuthor, site } from '../data/site';
     </p>
     <p>
       {defaultAuthor.name} is the main voice of the desk — article bylines, publishing,
-      and on-camera work. A short author page lives at
-      <a href={`/authors/${defaultAuthor.slug}`}>{defaultAuthor.name}'s profile</a>.
+      and on-camera work.
     </p>
     <p>
       Official accounts are
@@ -45,5 +45,8 @@ import { defaultAuthor, site } from '../data/site';
       Trail Blazers, and Reality TV) are in the nav so stories have a place to land. They
       will stay empty until there is something to publish.
     </p>
+  </div>
+  <div class="wrap" style="padding-bottom: 3rem;">
+    <AuthorStrip author={defaultAuthor} kicker="Writer" />
   </div>
 </BaseLayout>

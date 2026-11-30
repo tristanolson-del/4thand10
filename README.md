@@ -32,7 +32,7 @@ Add an `.mdx` file in `src/content/posts/`. Frontmatter:
 | `heroImage` | no | Public path, e.g. `/images/example.jpg` |
 | `featured` | no | If `true`, may appear in the home featured slot |
 
-Site name, official social links, authors, and featured tags are configured in `src/data/site.ts`. Official Instagram and YouTube belong in `site.socials` (header and footer). Personal social links belong only on author profiles.
+Site name, official social links, authors, and featured tags are configured in `src/data/site.ts`. Author portraits are full-frame and uncropped (`object-fit: contain`); files live in `public/images/authors/`. Official Instagram and YouTube belong in `site.socials` (header and footer). Personal social links belong only on author profiles.
 
 ## What's still a placeholder
 
