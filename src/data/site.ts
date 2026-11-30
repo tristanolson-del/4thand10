@@ -4,7 +4,11 @@ export const site = {
   url: 'https://4thand10.com',
   description:
     'A late-window desk covering college football, the NFL, the NBA, and reality TV.',
-  tagline: 'The late window desk.',
+  // Current site tagline (hero eyebrow + footer). Tristan may change this.
+  // Candidates: Beyond the scoreboard. / Bold takes. Smart football. No punting. /
+  // Breaking down the game, challenging the narrative. / Where passion meets football IQ. /
+  // The game within the game.
+  tagline: 'Always going for it.',
   locale: 'en_US',
   /**
    * Public contact email. Leave empty until a real inbox exists —
@@ -76,8 +80,13 @@ export const authors = {
   'mehdi-sianaki': {
     slug: 'mehdi-sianaki',
     name: 'Mehdi Sianaki',
-    role: 'Writer',
-    bio: '',
+    role: 'Host of 4th and 10',
+    bio: [
+      'Pacific Northwest native, lifelong sports enthusiast, and passionate Oregon Ducks fan. I’ve always been fascinated by the strategy, psychology, and unpredictability of college football. Beyond the scoreboard, I love breaking down coaching decisions, team dynamics, recruiting, and the narratives that shape the game.',
+      'As the host of 4th and 10, I bring an analytical perspective, bold takes, humor, and a genuine passion for college football. I’m here to challenge conventional narratives, spark meaningful debates, and connect with fans who love the game as much as I do.',
+      'Because football is more than a game. It’s strategy, culture, and a way of life.',
+    ],
+    bioExcerpt: 'Pacific Northwest native, lifelong sports enthusiast, and passionate Oregon Ducks fan.',
     instagram: 'https://www.instagram.com/mehdisianaki444/',
     instagramHandle: '@mehdisianaki444',
     // Full-frame portrait, uncropped. Source aspect is 1035×1600 (≈ 662×1024).

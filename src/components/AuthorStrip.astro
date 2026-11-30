@@ -8,6 +8,8 @@ interface Props {
   heading?: 'h1' | 'h2';
   nameLinksToProfile?: boolean;
   kicker?: string;
+  /** Full verbatim bio (About + author page) vs first-sentence excerpt (strips). */
+  fullBio?: boolean;
 }
 
 const {
@@ -15,10 +17,14 @@ const {
   compact = false,
   heading = 'h2',
   nameLinksToProfile = true,
-  kicker = compact ? 'Author' : 'The desk',
+  kicker,
+  fullBio = false,
 } = Astro.props;
 const photo = 'photo' in author ? author.photo : undefined;
 const HeadingTag = heading;
+const resolvedKicker = kicker ?? (compact ? 'Author' : 'Host');
+const bioParagraphs = fullBio ? [...author.bio] : [];
+const excerpt = !fullBio ? author.bioExcerpt : undefined;
 
 function srcset(ext: 'webp' | 'jpg') {
   if (!photo) return '';
@@ -49,7 +55,7 @@ const sizes = compact
     </figure>
   )}
   <div class="author-strip-copy">
-    {kicker && <p class="kicker">{kicker}</p>}
+    {resolvedKicker && <p class="kicker">{resolvedKicker}</p>}
     <HeadingTag class="author-strip-name">
       {nameLinksToProfile ? (
         <a href={`/authors/${author.slug}`}>{author.name}</a>
@@ -57,8 +63,11 @@ const sizes = compact
         author.name
       )}
     </HeadingTag>
-    {author.role && <p class="author-strip-role">{author.role} at 4th and 10.</p>}
-    {author.bio && <p class="author-strip-bio">{author.bio}</p>}
+    {author.role && <p class="author-strip-role">{author.role}</p>}
+    {bioParagraphs.map((paragraph) => (
+      <p class="author-strip-bio">{paragraph}</p>
+    ))}
+    {excerpt && <p class="author-strip-bio">{excerpt}</p>}
     {author.instagram && (
       <p class="author-strip-social">
         <a href={author.instagram} rel="me noopener noreferrer" target="_blank">

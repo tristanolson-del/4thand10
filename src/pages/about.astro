@@ -13,20 +13,14 @@ import { defaultAuthor, site } from '../data/site';
   <div class="wrap page-hero">
     <p class="kicker">About</p>
     <h1 class="display">The desk</h1>
-    <div style="margin-top: 1.25rem; max-width: 42rem;">
-      <DraftBanner text="This About page is generic placeholder copy. Replace it with a real bio and mission before launch." />
-    </div>
   </div>
   <div class="wrap prose">
+    <DraftBanner text="The site mission copy below is still a draft and can be edited before launch." />
     <p>
       <strong>{site.name}</strong> is a late-window desk covering college football, the NFL,
       the NBA, and competitive reality TV. We plan to publish a few pieces a week. NFL
       coverage includes a dynasty fantasy angle, filed under the NFL section rather than
       as its own top-level category.
-    </p>
-    <p>
-      {defaultAuthor.name} is the main voice of the desk — article bylines, publishing,
-      and on-camera work.
     </p>
     <p>
       Official accounts are{' '}
@@ -47,6 +41,6 @@ import { defaultAuthor, site } from '../data/site';
     </p>
   </div>
   <div class="wrap" style="padding-bottom: 3rem;">
-    <AuthorStrip author={defaultAuthor} kicker="Writer" />
+    <AuthorStrip author={defaultAuthor} fullBio kicker="Host" />
   </div>
 </BaseLayout>
