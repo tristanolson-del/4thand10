@@ -1,0 +1,140 @@
+---
+---
+
+<div class="ticker" id="markets-ticker" hidden role="region" aria-label="Markets ticker">
+  <div class="wrap ticker-inner">
+    <div class="ticker-rail">
+      <span class="ticker-live"><span class="ticker-pulse" aria-hidden="true"></span> Live</span>
+      <span class="ticker-updated" data-ticker-updated></span>
+    </div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" data-ticker-track></div>
+    </div>
+    <div class="ticker-meta">
+      <span class="ticker-sources" data-ticker-sources></span>
+      <span class="ticker-disclaimer">Not betting advice · 21+</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  type StockItem = { symbol: string; changePct: number };
+  type MarketItem = { label: string; priceCents: number; changeCents: number | null };
+  type TickerPayload = {
+    updatedAt: string;
+    stocks: StockItem[];
+    prediction: MarketItem[];
+    sports: MarketItem[];
+    sources: { stocks?: string; prediction?: string; sports?: string };
+  };
+
+  const root = document.getElementById('markets-ticker');
+  const track = document.querySelector('[data-ticker-track]');
+  const updated = document.querySelector('[data-ticker-updated]');
+  const sources = document.querySelector('[data-ticker-sources]');
+
+  function formatTime(iso: string): string {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    const clock = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    }).format(date);
+    return `Updated ${clock} CT`;
+  }
+
+  function formatPct(value: number): string {
+    return `${Math.abs(value).toFixed(2)}%`;
+  }
+
+  function changeClass(value: number | null): string {
+    if (value === null || value === 0) return 'ticker-chg';
+    return value > 0 ? 'ticker-chg up' : 'ticker-chg down';
+  }
+
+  function arrow(value: number | null): string {
+    if (value === null || value === 0) return '';
+    return `<span class="ticker-arrow">${value > 0 ? '▲' : '▼'}</span>`;
+  }
+
+  function formatCents(value: number): string {
+    if (value === 0) return '<1¢';
+    return `${value}¢`;
+  }
+
+  function stockItem(item: StockItem): string {
+    return `<span class="ticker-item"><span class="ticker-sym">${escapeHtml(item.symbol)}</span><span class="${changeClass(item.changePct)}">${arrow(item.changePct)}${formatPct(item.changePct)}</span></span>`;
+  }
+
+  function marketItem(item: MarketItem): string {
+    const change =
+      item.changeCents === null || item.changeCents === 0
+        ? ''
+        : `<span class="${changeClass(item.changeCents)}">${arrow(item.changeCents)}${Math.abs(item.changeCents)}</span>`;
+    return `<span class="ticker-item"><span class="ticker-name">${escapeHtml(item.label)}</span><span class="ticker-price">${formatCents(item.priceCents)}</span>${change}</span>`;
+  }
+
+  function group(label: string, items: string): string {
+    return `<div class="ticker-group"><span class="ticker-chip">${label}</span><div class="ticker-items">${items}</div></div>`;
+  }
+
+  function escapeHtml(value: string): string {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function sourceLine(payload: TickerPayload): string {
+    const names = [...new Set(Object.values(payload.sources).filter(Boolean))];
+    return names.join(' · ');
+  }
+
+  function render(payload: TickerPayload) {
+    if (!root || !track || !updated || !sources) return;
+
+    const groups: string[] = [];
+    if (payload.stocks.length) {
+      groups.push(group('Stocks', payload.stocks.map(stockItem).join('')));
+    }
+    if (payload.prediction.length) {
+      groups.push(group('Prediction Markets', payload.prediction.map(marketItem).join('')));
+    }
+    if (payload.sports.length) {
+      groups.push(group('Sports Bets', payload.sports.map(marketItem).join('')));
+    }
+    if (!groups.length) {
+      root.hidden = true;
+      return;
+    }
+
+    const copy = `<div class="ticker-copy">${groups.join('')}</div>`;
+    track.innerHTML = copy + copy.replace('<div class="ticker-copy">', '<div class="ticker-copy" aria-hidden="true">');
+    updated.textContent = formatTime(payload.updatedAt);
+    sources.textContent = sourceLine(payload);
+    root.hidden = false;
+  }
+
+  async function loadTicker() {
+    try {
+      const response = await fetch('/api/ticker', { headers: { Accept: 'application/json' } });
+      if (!response.ok) return;
+      const payload = (await response.json()) as TickerPayload;
+      if (!payload || typeof payload !== 'object') return;
+      render({
+        updatedAt: typeof payload.updatedAt === 'string' ? payload.updatedAt : '',
+        stocks: Array.isArray(payload.stocks) ? payload.stocks : [],
+        prediction: Array.isArray(payload.prediction) ? payload.prediction : [],
+        sports: Array.isArray(payload.sports) ? payload.sports : [],
+        sources: payload.sources && typeof payload.sources === 'object' ? payload.sources : {},
+      });
+    } catch {
+      // Leave the strip hidden rather than inventing numbers.
+    }
+  }
+
+  loadTicker();
+</script>

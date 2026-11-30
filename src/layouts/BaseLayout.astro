@@ -5,6 +5,7 @@ import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
 import '@fontsource/oswald/700.css';
 import Header from '../components/Header.astro';
+import Ticker from '../components/Ticker.astro';
 import Footer from '../components/Footer.astro';
 import { absoluteUrl, ogImageUrl, site } from '../data/site';
 import '../styles/global.css';
@@ -63,6 +64,7 @@ const og = ogImage ?? ogImageUrl('default');
   </head>
   <body>
     <Header />
+    <Ticker />
     <main id="main">
       <slot />
     </main>
