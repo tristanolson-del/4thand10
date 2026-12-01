@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagChips from '../../components/TagChips.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
+import ArticleAudio from '../../components/ArticleAudio.astro';
 import { getAuthor, ogImageUrl } from '../../data/site';
 import { formatDate, getPublishedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
@@ -48,6 +49,13 @@ const path = postPath(post);
         <AuthorByline post={post} />
       </div>
       {post.data.tags.length > 0 && <TagChips tags={post.data.tags} />}
+      {post.data.audio && (
+        <ArticleAudio
+          src={post.data.audio}
+          title={post.data.audioTitle}
+          id={`audio-${postSlug(post)}`}
+        />
+      )}
     </header>
     {post.data.heroImage && (
       <div class="wrap" style="padding-top: 1.5rem;">

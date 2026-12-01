@@ -1,0 +1,245 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { TOPICS } from '../lib/submission';
+
+const params = Astro.url.searchParams;
+const sent = params.get('sent') === '1';
+const errorMessage = params.get('error') === '1'
+  ? (params.get('message') || "We couldn't send that. Check the form and try again.")
+  : '';
+---
+
+<BaseLayout
+  title="Submit"
+  description="Pitch 4th and 10 your take. Send a story, a clip, or both, and we'll take a look."
+  canonicalPath="/submit"
+>
+  <div class="wrap page-hero">
+    <p class="kicker">Submit</p>
+    <h1 class="display">Pitch us your take</h1>
+    <p class="lede">
+      Got a take, a team you can't shut up about, or a story we missed? Send it here. We'll read it, and if it fits, it goes on the site.
+    </p>
+  </div>
+  <div class="wrap submit-block">
+    {sent ? (
+      <div class="submit-banner ok" role="status">
+        <p>We got your pitch. We'll read it and be in touch if it's a fit.</p>
+        <p><strong>Always going for it.</strong></p>
+      </div>
+    ) : (
+      <>
+        {errorMessage && (
+          <div class="submit-banner err" role="alert">
+            <p>{errorMessage}</p>
+          </div>
+        )}
+        <form class="submit-form" id="submit-form" method="post" action="/api/submit" enctype="multipart/form-data" novalidate>
+          <div class="hp-field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="submit-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required maxlength="80" autocomplete="name" />
+          </div>
+
+          <div class="submit-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" />
+          </div>
+
+          <div class="submit-field">
+            <label for="topic">Team or topic</label>
+            <select id="topic" name="topic" required>
+              <option value="" disabled selected>Pick one</option>
+              {TOPICS.map((topic) => (
+                <option value={topic}>{topic}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="submit-field">
+            <label for="headline">Headline</label>
+            <input type="text" id="headline" name="headline" required maxlength="200" />
+          </div>
+
+          <div class="submit-field">
+            <label for="subhead">Subhead (optional)</label>
+            <input type="text" id="subhead" name="subhead" maxlength="240" />
+          </div>
+
+          <div class="submit-field">
+            <label for="body">Your article</label>
+            <textarea id="body" name="body" required minlength="20" maxlength="50000" rows="18"></textarea>
+          </div>
+
+          <div class="submit-field">
+            <label for="link">Link to a Google Doc or images (optional)</label>
+            <input type="url" id="link" name="link" inputmode="url" placeholder="https://" maxlength="500" />
+          </div>
+
+          <div class="submit-field">
+            <label for="audio">Audio clip (optional)</label>
+            <p class="hint">MP3, M4A, WAV, AAC, or OGG, up to 25 MB. iPhone Voice Memos work (M4A).</p>
+            <input
+              type="file"
+              id="audio"
+              name="audio"
+              accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg"
+            />
+            <p class="submit-file-name" id="audio-filename" hidden></p>
+          </div>
+
+          <div class="submit-check">
+            <input type="checkbox" id="original" name="original" value="on" required />
+            <label for="original">This is my original work, and I want 4th and 10 to consider publishing it.</label>
+          </div>
+
+          <p id="submit-live" class="submit-banner err" role="alert" hidden></p>
+
+          <button class="btn" type="submit" id="submit-button">Send it in</button>
+        </form>
+        <p class="submit-close"><strong>Always going for it.</strong></p>
+      </>
+    )}
+    {!sent && site.contactEmail && (
+      <p class="hint">
+        Stuck? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+      </p>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  import { upload } from '@vercel/blob/client';
+  import { isAllowedAudioType, MAX_AUDIO_BYTES } from '../lib/submission';
+
+  const form = document.getElementById('submit-form') as HTMLFormElement | null;
+  const fileInput = document.getElementById('audio') as HTMLInputElement | null;
+  const fileName = document.getElementById('audio-filename');
+  const button = document.getElementById('submit-button') as HTMLButtonElement | null;
+  const live = document.getElementById('submit-live');
+
+  function formatSize(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function showError(message: string) {
+    if (!live) return;
+    live.hidden = false;
+    live.textContent = message;
+  }
+
+  function clearError() {
+    if (!live) return;
+    live.hidden = true;
+    live.textContent = '';
+  }
+
+  function chosenFile(): File | null {
+    const file = fileInput?.files?.[0];
+    return file && file.size > 0 ? file : null;
+  }
+
+  fileInput?.addEventListener('change', () => {
+    const file = chosenFile();
+    if (!fileName) return;
+    if (!file) {
+      fileName.hidden = true;
+      fileName.textContent = '';
+      return;
+    }
+    fileName.hidden = false;
+    fileName.textContent = `${file.name} (${formatSize(file.size)})`;
+    if (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name)) {
+      showError('That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
+    } else {
+      clearError();
+    }
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearError();
+
+    if (!form.reportValidity()) return;
+
+    const file = chosenFile();
+    if (file && (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name))) {
+      showError('That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
+      return;
+    }
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending';
+    }
+
+    const fields = new FormData(form);
+    fields.delete('audio');
+
+    try {
+      if (file) {
+        button && (button.textContent = 'Uploading clip');
+        try {
+          const pathname = `submissions/${file.name}`;
+          const blob = await upload(pathname, file, {
+            access: 'private',
+            handleUploadUrl: '/api/submit-audio',
+          });
+          fields.set('audioUrl', blob.url);
+          fields.set('audioPathname', blob.pathname);
+          fields.set('audioContentType', file.type || blob.contentType || '');
+          fields.set('audioSize', String(file.size));
+          fields.set('audioOriginalName', file.name);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : '';
+          const unconfigured = message.includes('not configured') || message.includes('503');
+          if (!unconfigured) {
+            showError(message || 'That clip did not finish uploading. Try again.');
+            if (button) {
+              button.disabled = false;
+              button.textContent = 'Send it in';
+            }
+            return;
+          }
+          fields.set('audio', file);
+        }
+      }
+
+      const body = fields.has('audio') ? fields : Object.fromEntries(fields.entries());
+      const response = await fetch('/api/submit', {
+        method: 'POST',
+        headers: fields.has('audio')
+          ? { Accept: 'application/json' }
+          : { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: fields.has('audio') ? (body as FormData) : JSON.stringify(body),
+      });
+
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
+        showError(result.error || "We couldn't send that. Check the form and try again.");
+        if (button) {
+          button.disabled = false;
+          button.textContent = 'Send it in';
+        }
+        return;
+      }
+
+      window.location.assign('/submit?sent=1');
+    } catch {
+      showError("We couldn't send that. Check the form and try again.");
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Send it in';
+      }
+    }
+  });
+</script>

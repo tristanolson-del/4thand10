@@ -1,0 +1,21 @@
+---
+import { audioMimeFromSrc } from '../lib/submission';
+
+interface Props {
+  src: string;
+  title?: string;
+  id?: string;
+}
+
+const { src, title = 'Listen to the clip', id = 'article-audio' } = Astro.props;
+const type = audioMimeFromSrc(src);
+const captionId = `${id}-label`;
+---
+
+<figure class="article-audio">
+  <figcaption class="article-audio-label" id={captionId}>{title}</figcaption>
+  <audio controls preload="metadata" aria-labelledby={captionId}>
+    {type ? <source src={src} type={type} /> : <source src={src} />}
+    <a href={src}>Download the audio clip</a>
+  </audio>
+</figure>

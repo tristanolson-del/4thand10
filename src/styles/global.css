@@ -1048,3 +1048,155 @@ a:hover {
     max-width: 18rem;
   }
 }
+
+
+button.btn {
+  border: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+button.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.submit-block {
+  max-width: 42rem;
+  padding: 2rem 0 3.5rem;
+}
+
+.submit-block > p,
+.submit-close {
+  color: var(--text-muted);
+}
+
+.submit-form {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.35rem 0 1.25rem;
+}
+
+.submit-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.submit-field label,
+.submit-check label {
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.submit-field .hint,
+.submit-block .hint,
+.submit-file-name {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.submit-file-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.submit-form input[type="text"],
+.submit-form input[type="email"],
+.submit-form input[type="url"],
+.submit-form input[type="file"],
+.submit-form select,
+.submit-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.submit-form textarea {
+  min-height: 22rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.submit-form input[type="file"] {
+  padding: 0.55rem 0.6rem;
+}
+
+.submit-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.submit-check input {
+  margin-top: 0.3rem;
+  flex: none;
+  accent-color: var(--accent);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.submit-banner p {
+  margin: 0 0 0.55rem;
+  color: var(--text);
+}
+
+.submit-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.submit-banner.ok {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+.submit-banner.err {
+  border-color: #8a4a4a;
+}
+
+.article-audio {
+  max-width: min(42rem, 100%);
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.article-audio-label {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.article-audio audio {
+  display: block;
+  width: 100%;
+  height: 2.55rem;
+  accent-color: var(--accent);
+}
+
+.article-audio a {
+  color: var(--accent);
+}
