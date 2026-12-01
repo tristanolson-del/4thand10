@@ -14,6 +14,9 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
     featured: z.boolean().default(false),
+    // Public path (/audio/slug.m4a) or a public URL. Unpublished clips stay in the private Blob store.
+    audio: z.string().optional(),
+    audioTitle: z.string().optional(),
   }),
 });
 

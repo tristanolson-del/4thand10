@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 .vercel
 .env*
+
+# local submit-page dev fallback (no GitHub token)
+.submissions/
