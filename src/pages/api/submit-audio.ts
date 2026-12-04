@@ -3,9 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import {
-  AUDIO_MIME_TYPES,
-  MAX_AUDIO_BYTES,
-  audioExtension,
+  blobClientUploadOptions,
   isAllowedSubmitOrigin,
 } from '../../lib/submission';
 
@@ -37,18 +35,8 @@ export const POST: APIRoute = async ({ request }) => {
         if (!isAllowedSubmitOrigin(request)) {
           throw new Error('That request did not look right.');
         }
-        const ext = audioExtension(pathname);
-        if (!ext) {
-          throw new Error('That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
-        }
-        return {
-          allowedContentTypes: [...AUDIO_MIME_TYPES],
-          maximumSizeInBytes: MAX_AUDIO_BYTES,
-          addRandomSuffix: true,
-          validUntil: Date.now() + 10 * 60 * 1000,
-          // Private client uploads: official docs accept access on upload() and here when the SDK supports it.
-          access: 'private' as const,
-        };
+        // Private client uploads: official docs accept access on upload() and here when the SDK supports it.
+        return blobClientUploadOptions(pathname);
       },
     });
 

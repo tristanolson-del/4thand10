@@ -10,7 +10,10 @@ export const TOPICS = [
 export type Topic = (typeof TOPICS)[number];
 
 export const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
-export const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.aac', '.ogg'] as const;
+export const MAX_RECORDING_MS = 10 * 60 * 1000;
+export const AUDIO_TYPE_ERROR =
+  'That clip has to be an MP3, M4A, WAV, AAC, OGG, or WebM file under 25 MB.';
+export const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.aac', '.ogg', '.webm'] as const;
 export const AUDIO_MIME_TYPES = [
   'audio/mpeg',
   'audio/mp3',
@@ -27,6 +30,8 @@ export const AUDIO_MIME_TYPES = [
   'audio/vorbis',
   'audio/opus',
   'application/ogg',
+  'audio/webm',
+  'video/webm',
 ] as const;
 
 export type ValidSubmission = {
@@ -86,10 +91,14 @@ export function audioExtension(filename: string): (typeof AUDIO_EXTENSIONS)[numb
   return match ?? null;
 }
 
+export function normalizeAudioMime(mime: string): string {
+  return mime.trim().toLowerCase().split(';', 1)[0] ?? '';
+}
+
 export function isAllowedAudioType(mime: string, filename: string): boolean {
   const ext = audioExtension(filename);
   if (!ext) return false;
-  const type = mime.trim().toLowerCase();
+  const type = normalizeAudioMime(mime);
   if (!type || type === 'application/octet-stream') return true;
   return (AUDIO_MIME_TYPES as readonly string[]).includes(type);
 }
@@ -107,9 +116,47 @@ export function audioMimeFromSrc(src: string): string | undefined {
       return 'audio/aac';
     case '.ogg':
       return 'audio/ogg';
+    case '.webm':
+      return 'audio/webm';
     default:
       return undefined;
   }
+}
+
+export function recordedAudioFilename(mime: string): string {
+  const type = normalizeAudioMime(mime);
+  if (type === 'audio/mp4' || type === 'audio/x-m4a' || type === 'audio/m4a' || type === 'audio/x-mp4') {
+    return 'take.m4a';
+  }
+  if (type === 'audio/ogg' || type === 'audio/vorbis' || type === 'audio/opus' || type === 'application/ogg') {
+    return 'take.ogg';
+  }
+  if (type === 'audio/wav' || type === 'audio/wave' || type === 'audio/x-wav') {
+    return 'take.wav';
+  }
+  if (type === 'audio/mpeg' || type === 'audio/mp3') return 'take.mp3';
+  if (type === 'audio/aac' || type === 'audio/x-aac') return 'take.aac';
+  return 'take.webm';
+}
+
+export function cleanAudioMime(mime: string): string {
+  const type = normalizeAudioMime(mime);
+  if (type === 'video/webm') return 'audio/webm';
+  return type || 'audio/webm';
+}
+
+export function blobClientUploadOptions(pathname: string) {
+  const ext = audioExtension(pathname);
+  if (!ext) {
+    throw new Error(AUDIO_TYPE_ERROR);
+  }
+  return {
+    allowedContentTypes: [...AUDIO_MIME_TYPES],
+    maximumSizeInBytes: MAX_AUDIO_BYTES,
+    addRandomSuffix: true,
+    validUntil: Date.now() + 10 * 60 * 1000,
+    access: 'private' as const,
+  };
 }
 
 function parseAudioMeta(raw: Record<string, unknown>): { ok: true; audio: AudioAttachment | null } | { ok: false; error: string } {
@@ -144,10 +191,10 @@ function parseAudioMeta(raw: Record<string, unknown>): { ok: true; audio: AudioA
   }
 
   if (!isAllowedAudioType(contentType, originalName) && !isAllowedAudioType(contentType, pathname || originalName)) {
-    return { ok: false, error: 'That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.' };
+    return { ok: false, error: AUDIO_TYPE_ERROR };
   }
   if (!Number.isFinite(size) || size <= 0 || size > MAX_AUDIO_BYTES) {
-    return { ok: false, error: 'That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.' };
+    return { ok: false, error: AUDIO_TYPE_ERROR };
   }
 
   return {
@@ -241,7 +288,7 @@ export function issueBody(data: ValidSubmission, submittedAt: string): string {
       `Audio path: ${data.audio.pathname || '(none)'}`,
       `Audio type: ${data.audio.contentType || '(unknown)'}`,
       `Audio size: ${data.audio.size} bytes`,
-      'Audio note: This clip is in the private Blob store. Before publishing, copy it into public/audio/ and set the post audio field to that public path.',
+      'Audio note: This clip is in the private Blob store. Before publishing, copy it into public/audio/ and set the post audio field to that public path. If the clip is WebM, convert it to MP3 or M4A with ffmpeg first so it plays in Safari.',
     );
   } else {
     fields.push('Audio: (none)');

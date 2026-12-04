@@ -1062,6 +1062,115 @@ button.btn:disabled {
   cursor: wait;
 }
 
+button.btn.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+button.btn.btn-secondary:hover {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.recorder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recorder > #record-btn,
+.recorder > .recorder-live {
+  order: 1;
+}
+
+.recorder > .recorder-review {
+  order: 1;
+  flex: 1 1 100%;
+}
+
+.recorder > input[type="file"] {
+  order: 2;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.recorder > .submit-file-name,
+.recorder > .recorder-msg {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+.recorder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recorder .btn,
+.recorder-live .btn {
+  margin-top: 0;
+}
+
+.recorder-live {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.7rem;
+}
+
+.recorder-dot {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: ticker-pulse 1.6s ease-out infinite;
+  flex: none;
+}
+
+.recorder-timer {
+  margin: 0;
+  flex: 1 1 auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.recorder-review {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.recorder-review audio {
+  display: block;
+  width: 100%;
+  height: 2.55rem;
+  accent-color: var(--accent);
+}
+
+.recorder-msg {
+  color: var(--text);
+}
+
+.recorder-row[hidden],
+.recorder-live[hidden],
+.recorder-review[hidden],
+.recorder-msg[hidden],
+.recorder input[type="file"][hidden],
+.recorder .btn[hidden] {
+  display: none !important;
+}
+
 .submit-block {
   max-width: 42rem;
   padding: 2rem 0 3.5rem;
@@ -1084,6 +1193,7 @@ button.btn:disabled {
 }
 
 .submit-field label,
+.submit-field .submit-audio-label,
 .submit-check label {
   font-weight: 650;
   font-size: 0.92rem;

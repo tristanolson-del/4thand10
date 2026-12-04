@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import {
+  AUDIO_TYPE_ERROR,
   MAX_AUDIO_BYTES,
   audioExtension,
   isAllowedAudioType,
@@ -175,7 +176,7 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
     if (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name)) {
-      return failure(request, 'That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
+      return failure(request, AUDIO_TYPE_ERROR);
     }
   }
 

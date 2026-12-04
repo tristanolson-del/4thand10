@@ -83,16 +83,34 @@ const errorMessage = params.get('error') === '1'
             <input type="url" id="link" name="link" inputmode="url" placeholder="https://" maxlength="500" />
           </div>
 
-          <div class="submit-field">
-            <label for="audio">Audio clip (optional)</label>
-            <p class="hint">MP3, M4A, WAV, AAC, or OGG, up to 25 MB. iPhone Voice Memos work (M4A).</p>
-            <input
-              type="file"
-              id="audio"
-              name="audio"
-              accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg"
-            />
-            <p class="submit-file-name" id="audio-filename" hidden></p>
+          <div class="submit-field" id="audio-field">
+            <span class="submit-audio-label" id="audio-label">Audio clip (optional)</span>
+            <p class="hint">Record your take right here or attach a file. MP3, M4A, WAV, AAC, OGG, or WebM, up to 25 MB. iPhone Voice Memos work (M4A). Recording stops at 10 minutes.</p>
+
+            <div class="recorder" id="recorder">
+              <button type="button" class="btn" id="record-btn">Record</button>
+              <div class="recorder-live" id="recorder-live" hidden>
+                <span class="recorder-dot" aria-hidden="true"></span>
+                <p class="recorder-timer" id="recorder-timer" aria-live="polite">0:00 of 10:00</p>
+                <button type="button" class="btn" id="stop-btn">Stop</button>
+              </div>
+              <div class="recorder-review" id="recorder-review" hidden>
+                <audio id="recorder-playback" controls preload="metadata"></audio>
+                <div class="recorder-row">
+                  <button type="button" class="btn" id="rerecord-btn">Record again</button>
+                  <button type="button" class="btn btn-secondary" id="remove-recording-btn">Remove</button>
+                </div>
+              </div>
+              <input
+                type="file"
+                id="audio"
+                name="audio"
+                accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.webm"
+                aria-labelledby="audio-label"
+              />
+              <p class="submit-file-name" id="audio-filename" hidden></p>
+              <p class="hint recorder-msg" id="recorder-msg" hidden></p>
+            </div>
           </div>
 
           <div class="submit-check">
@@ -117,18 +135,54 @@ const errorMessage = params.get('error') === '1'
 
 <script>
   import { upload } from '@vercel/blob/client';
-  import { isAllowedAudioType, MAX_AUDIO_BYTES } from '../lib/submission';
+  import {
+    AUDIO_TYPE_ERROR,
+    MAX_AUDIO_BYTES,
+    MAX_RECORDING_MS,
+    cleanAudioMime,
+    isAllowedAudioType,
+    recordedAudioFilename,
+  } from '../lib/submission';
 
   const form = document.getElementById('submit-form') as HTMLFormElement | null;
   const fileInput = document.getElementById('audio') as HTMLInputElement | null;
   const fileName = document.getElementById('audio-filename');
   const button = document.getElementById('submit-button') as HTMLButtonElement | null;
   const live = document.getElementById('submit-live');
+  const recordBtn = document.getElementById('record-btn') as HTMLButtonElement | null;
+  const stopBtn = document.getElementById('stop-btn') as HTMLButtonElement | null;
+  const rerecordBtn = document.getElementById('rerecord-btn') as HTMLButtonElement | null;
+  const removeBtn = document.getElementById('remove-recording-btn') as HTMLButtonElement | null;
+  const livePanel = document.getElementById('recorder-live');
+  const review = document.getElementById('recorder-review');
+  const timerEl = document.getElementById('recorder-timer');
+  const playback = document.getElementById('recorder-playback') as HTMLAudioElement | null;
+  const recorderMsg = document.getElementById('recorder-msg');
+
+  const RECORDING_CAP = '10:00';
+
+  let mediaRecorder: MediaRecorder | null = null;
+  let mediaStream: MediaStream | null = null;
+  let chunks: Blob[] = [];
+  let recordedFile: File | null = null;
+  let recordedUrl: string | null = null;
+  let startedAt = 0;
+  let timerId = 0;
+  let capTimer = 0;
+  let starting = false;
 
   function formatSize(bytes: number): string {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function formatClock(ms: number): string {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const capped = Math.min(total, Math.floor(MAX_RECORDING_MS / 1000));
+    const m = Math.floor(capped / 60);
+    const s = capped % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
   }
 
   function showError(message: string) {
@@ -143,25 +197,275 @@ const errorMessage = params.get('error') === '1'
     live.textContent = '';
   }
 
-  function chosenFile(): File | null {
+  function showRecorderMessage(message: string) {
+    if (!recorderMsg) return;
+    recorderMsg.hidden = false;
+    recorderMsg.textContent = message;
+  }
+
+  function clearRecorderMessage() {
+    if (!recorderMsg) return;
+    recorderMsg.hidden = true;
+    recorderMsg.textContent = '';
+  }
+
+  function supportsRecording(): boolean {
+    return (
+      typeof MediaRecorder !== 'undefined' &&
+      !!navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === 'function'
+    );
+  }
+
+  function pickRecorderMimeType(): string {
+    const types = [
+      'audio/mp4',
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/ogg;codecs=opus',
+      'audio/ogg',
+    ];
+    if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+      return '';
+    }
+    return types.find((type) => MediaRecorder.isTypeSupported(type)) ?? '';
+  }
+
+  function pickedFile(): File | null {
     const file = fileInput?.files?.[0];
     return file && file.size > 0 ? file : null;
   }
 
-  fileInput?.addEventListener('change', () => {
-    const file = chosenFile();
-    if (!fileName) return;
-    if (!file) {
+  function chosenAudio(): File | null {
+    return recordedFile ?? pickedFile();
+  }
+
+  function clearPickedFile() {
+    if (fileInput) fileInput.value = '';
+    if (fileName) {
       fileName.hidden = true;
       fileName.textContent = '';
+    }
+  }
+
+  function revokeRecordingUrl() {
+    if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+    recordedUrl = null;
+    if (playback) {
+      playback.removeAttribute('src');
+      playback.load();
+    }
+  }
+
+  function clearRecording() {
+    recordedFile = null;
+    revokeRecordingUrl();
+    if (review) review.hidden = true;
+  }
+
+  function stopStream() {
+    mediaStream?.getTracks().forEach((track) => track.stop());
+    mediaStream = null;
+  }
+
+  function clearTimers() {
+    if (timerId) window.clearInterval(timerId);
+    if (capTimer) window.clearTimeout(capTimer);
+    timerId = 0;
+    capTimer = 0;
+  }
+
+  function setPhase(phase: 'idle' | 'recording' | 'review') {
+    if (recordBtn) recordBtn.hidden = phase !== 'idle';
+    if (livePanel) livePanel.hidden = phase !== 'recording';
+    if (review) review.hidden = phase !== 'review';
+    if (fileInput) fileInput.hidden = phase === 'recording';
+  }
+
+  function updateTimer() {
+    if (!timerEl) return;
+    timerEl.textContent = `${formatClock(Date.now() - startedAt)} of ${RECORDING_CAP}`;
+  }
+
+  function showRecording(file: File) {
+    recordedFile = file;
+    revokeRecordingUrl();
+    recordedUrl = URL.createObjectURL(file);
+    if (playback) {
+      playback.src = recordedUrl;
+    }
+    setPhase('review');
+    if (fileName) {
+      fileName.hidden = false;
+      fileName.textContent = `${file.name} (${formatSize(file.size)})`;
+    }
+  }
+
+  function finishRecording() {
+    const mime = cleanAudioMime(mediaRecorder?.mimeType || pickRecorderMimeType() || 'audio/webm');
+    const blob = new Blob(chunks, { type: mime });
+    chunks = [];
+    mediaRecorder = null;
+    if (blob.size <= 0) {
+      setPhase('idle');
+      showRecorderMessage('That recording was empty. Try again, or attach a file.');
       return;
     }
-    fileName.hidden = false;
-    fileName.textContent = `${file.name} (${formatSize(file.size)})`;
+    const file = new File([blob], recordedAudioFilename(mime), {
+      type: mime,
+      lastModified: Date.now(),
+    });
     if (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name)) {
-      showError('That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
-    } else {
-      clearError();
+      setPhase('idle');
+      showError(AUDIO_TYPE_ERROR);
+      return;
+    }
+    showRecording(file);
+  }
+
+  function stopRecording() {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+    try {
+      mediaRecorder.requestData();
+    } catch {
+      // Safari can throw if requestData is not available mid recording.
+    }
+    mediaRecorder.stop();
+  }
+
+  async function startRecording() {
+    if (starting || (mediaRecorder && mediaRecorder.state === 'recording')) return;
+    clearError();
+    clearRecorderMessage();
+    if (!supportsRecording()) {
+      showRecorderMessage("This browser can't record audio here. Attach a file instead.");
+      return;
+    }
+
+    starting = true;
+    if (recordBtn) recordBtn.disabled = true;
+
+    clearPickedFile();
+    clearRecording();
+
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (error) {
+      starting = false;
+      if (recordBtn) recordBtn.disabled = false;
+      const name = error instanceof DOMException ? error.name : '';
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+        showRecorderMessage('Mic access was denied. Attach a file, or allow the mic and try again.');
+      } else {
+        showRecorderMessage("We couldn't reach the mic. Attach a file, or check your settings and try again.");
+      }
+      return;
+    }
+
+    const mime = pickRecorderMimeType();
+    chunks = [];
+    try {
+      mediaRecorder = mime
+        ? new MediaRecorder(mediaStream, { mimeType: mime })
+        : new MediaRecorder(mediaStream);
+    } catch {
+      stopStream();
+      starting = false;
+      if (recordBtn) recordBtn.disabled = false;
+      showRecorderMessage("This browser can't record audio here. Attach a file instead.");
+      return;
+    }
+
+    mediaRecorder.addEventListener('dataavailable', (event) => {
+      if (event.data && event.data.size > 0) chunks.push(event.data);
+    });
+
+    mediaRecorder.addEventListener('stop', () => {
+      clearTimers();
+      stopStream();
+      starting = false;
+      if (recordBtn) recordBtn.disabled = false;
+      finishRecording();
+    });
+
+    try {
+      mediaRecorder.start(250);
+    } catch {
+      mediaRecorder.start();
+    }
+
+    startedAt = Date.now();
+    if (timerEl) timerEl.textContent = `0:00 of ${RECORDING_CAP}`;
+    setPhase('recording');
+    starting = false;
+    if (recordBtn) recordBtn.disabled = false;
+    timerId = window.setInterval(updateTimer, 200);
+    capTimer = window.setTimeout(() => {
+      if (timerEl) timerEl.textContent = `${RECORDING_CAP} of ${RECORDING_CAP}`;
+      stopRecording();
+    }, MAX_RECORDING_MS);
+  }
+
+  if (!supportsRecording()) {
+    if (recordBtn) {
+      recordBtn.hidden = true;
+      recordBtn.disabled = true;
+    }
+    showRecorderMessage("This browser can't record audio here. Attach a file instead.");
+  }
+
+  recordBtn?.addEventListener('click', () => {
+    void startRecording();
+  });
+  stopBtn?.addEventListener('click', () => {
+    stopRecording();
+  });
+  rerecordBtn?.addEventListener('click', () => {
+    void startRecording();
+  });
+  removeBtn?.addEventListener('click', () => {
+    clearRecording();
+    setPhase('idle');
+    clearRecorderMessage();
+    clearError();
+    if (fileName) {
+      fileName.hidden = true;
+      fileName.textContent = '';
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      try {
+        mediaRecorder.stop();
+      } catch {
+        // Ignore shutdown errors when leaving the page.
+      }
+    }
+    stopStream();
+    clearTimers();
+  });
+
+  fileInput?.addEventListener('change', () => {
+    const file = pickedFile();
+    if (file) {
+      clearRecording();
+      setPhase('idle');
+      if (fileName) {
+        fileName.hidden = false;
+        fileName.textContent = `${file.name} (${formatSize(file.size)})`;
+      }
+      if (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name)) {
+        showError(AUDIO_TYPE_ERROR);
+      } else {
+        clearError();
+        clearRecorderMessage();
+      }
+      return;
+    }
+    if (!recordedFile && fileName) {
+      fileName.hidden = true;
+      fileName.textContent = '';
     }
   });
 
@@ -171,9 +475,14 @@ const errorMessage = params.get('error') === '1'
 
     if (!form.reportValidity()) return;
 
-    const file = chosenFile();
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      showError('Stop the recording before sending.');
+      return;
+    }
+
+    const file = chosenAudio();
     if (file && (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name))) {
-      showError('That clip has to be an MP3, M4A, WAV, AAC, or OGG file under 25 MB.');
+      showError(AUDIO_TYPE_ERROR);
       return;
     }
 
