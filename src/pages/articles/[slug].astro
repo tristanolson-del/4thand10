@@ -53,6 +53,7 @@ const path = postPath(post);
         <ArticleAudio
           src={post.data.audio}
           title={post.data.audioTitle}
+          note={post.data.audioNote}
           id={`audio-${postSlug(post)}`}
         />
       )}

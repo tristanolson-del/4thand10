@@ -5,9 +5,10 @@ interface Props {
   src: string;
   title?: string;
   id?: string;
+  note?: string;
 }
 
-const { src, title = 'Listen to the clip', id = 'article-audio' } = Astro.props;
+const { src, title = 'Listen to the clip', id = 'article-audio', note } = Astro.props;
 const type = audioMimeFromSrc(src);
 const captionId = `${id}-label`;
 ---
@@ -18,4 +19,5 @@ const captionId = `${id}-label`;
     {type ? <source src={src} type={type} /> : <source src={src} />}
     <a href={src}>Download the audio clip</a>
   </audio>
+  {note && <p class="article-audio-note">{note}</p>}
 </figure>

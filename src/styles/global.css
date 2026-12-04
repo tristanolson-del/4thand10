@@ -782,7 +782,7 @@ a:hover {
 
 .footer-inner {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: 1fr 1.5fr 1fr;
   gap: 2rem;
 }
 
@@ -827,7 +827,8 @@ a:hover {
 }
 
 .footer-links {
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
+  white-space: nowrap;
   justify-content: start;
   column-gap: 1.15rem;
   row-gap: 0.4rem;
@@ -1195,6 +1196,12 @@ button.btn:disabled {
   width: 100%;
   height: 2.55rem;
   accent-color: var(--accent);
+}
+
+.article-audio-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 .article-audio a {

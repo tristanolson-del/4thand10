@@ -2,6 +2,7 @@ export const TOPICS = [
   'College Football',
   'NFL',
   'NBA',
+  'MLB',
   'Reality TV',
   'Other',
 ] as const;

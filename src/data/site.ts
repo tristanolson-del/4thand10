@@ -56,6 +56,13 @@ export const sports = {
     href: '/nba',
     description: 'NBA coverage from 4th and 10.',
   },
+  mlb: {
+    id: 'mlb',
+    label: 'MLB',
+    shortLabel: 'MLB',
+    href: '/mlb',
+    description: 'Baseball coverage from 4th and 10.',
+  },
   reality: {
     id: 'reality',
     label: 'Reality TV',
@@ -74,6 +81,7 @@ export const featuredTagsBySport: Record<
   cfb: [{ slug: 'oregon-ducks', label: 'Oregon Ducks' }],
   nfl: [],
   nba: [{ slug: 'trail-blazers', label: 'Trail Blazers' }],
+  mlb: [],
   reality: [],
 };
 
@@ -106,6 +114,13 @@ export const authors = {
     bio: ['Co-owner of 4th and 10.'],
     bioExcerpt: 'Co-owner of 4th and 10.',
   },
+  mike: {
+    slug: 'mike',
+    name: 'Mike',
+    role: 'Contributor',
+    bio: ['Contributor at 4th and 10.'],
+    bioExcerpt: 'Contributor at 4th and 10.',
+  },
   'the-crew': {
     slug: 'the-crew',
     name: 'The 4th and 10 Crew',
@@ -125,6 +140,7 @@ export const primaryNav = [
   { href: '/college-football', label: 'CFB', longLabel: 'College Football' },
   { href: '/nfl', label: 'NFL', longLabel: 'NFL' },
   { href: '/nba', label: 'NBA', longLabel: 'NBA' },
+  { href: '/mlb', label: 'MLB', longLabel: 'MLB' },
   { href: '/reality-tv', label: 'Reality TV', longLabel: 'Reality TV' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
