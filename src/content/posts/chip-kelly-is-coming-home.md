@@ -6,12 +6,12 @@ sport: cfb
 tags: [oregon-ducks]
 author: tristan-olson
 featured: false
-draft: true
+draft: false
 ---
 
 I'm so excited I can barely sit still. Chip Kelly is coming back to Oregon, and it took me right back to my college years. That was the offense that made Autzen a different planet. Chip Kelly does wonders, and the Ducks just brought him home.
 
-CBS Sports' Matt Zenitz reported Friday that Oregon was set to hire Kelly as offensive coordinator, pending approval from the Board of Trustees. The university later confirmed the hire at the board's meeting. The board voted 11 to 3 to approve a three year contract averaging $2.83 million a season. The three no votes were about the school budget, not about Chip Kelly himself. Under the contract, his pay comes from athletic department revenues or foundation funds made available to the department, not from state general fund money.
+CBS Sports' Matt Zenitz reported Friday that Oregon was set to hire Kelly as offensive coordinator, pending approval from the Board of Trustees. The university later confirmed the hire at the board's meeting. The board voted 11 to 3 to approve a three year contract averaging $2.83 million a season. The three no votes were about the school budget, not about Chip Kelly himself. I watched that vote live. Under the contract, his pay comes from athletic department revenues or foundation funds made available to the department, not from state general fund money.
 
 Kelly went 46 and 7 as Oregon's head coach from 2009 to 2012. He won three consecutive conference titles, posted three top five finishes, and took the Ducks to the 2010 BCS title game, where they lost to Auburn. If you were in Autzen in those years, you already know what it felt like. The pace. The noise. The sense that Oregon was a step ahead of everybody. I still remember what that place sounded like when the offense got rolling. It was loud in a way that felt personal, like the whole stadium was in on it and nobody else could line up in time. That's the version of this program I grew up on, and that's why this hire hits me the way it does.
 
