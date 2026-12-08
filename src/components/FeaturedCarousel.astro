@@ -1,0 +1,317 @@
+---
+import FeaturedPost from './FeaturedPost.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** Auto rotation interval in milliseconds. */
+  interval?: number;
+}
+const { posts, interval = 6000 } = Astro.props;
+const total = posts.length;
+---
+
+<section
+  class="featured-carousel"
+  aria-roledescription="carousel"
+  aria-label="Featured stories"
+  data-featured-carousel
+  data-interval={interval}
+>
+  <div class="featured-carousel-track">
+    {posts.map((post, index) => (
+      <div
+        class:list={['featured-carousel-slide', { 'is-active': index === 0 }]}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${index + 1} of ${total}`}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+        inert={index !== 0}
+        data-slide
+      >
+        <FeaturedPost post={post} />
+      </div>
+    ))}
+  </div>
+
+  {total > 1 && (
+    <div class="featured-carousel-controls">
+      <button type="button" class="featured-carousel-arrow" data-prev aria-label="Previous story">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+      <div class="featured-carousel-dots" role="group" aria-label="Choose a story">
+        {posts.map((post, index) => (
+          <button
+            type="button"
+            class:list={['featured-carousel-dot', { 'is-active': index === 0 }]}
+            data-dot={index}
+            aria-label={`Story ${index + 1}: ${post.data.title}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          />
+        ))}
+      </div>
+      <button type="button" class="featured-carousel-arrow" data-next aria-label="Next story">
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </div>
+  )}
+</section>
+
+<style>
+  .featured-carousel-track {
+    position: relative;
+    overflow: hidden;
+    transition: height 0.5s ease;
+  }
+
+  .featured-carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease,
+      visibility 0s linear 0.5s;
+    touch-action: pan-y;
+  }
+
+  /* Without JS the slides stack in normal flow instead of overlapping. */
+  .featured-carousel:not(.is-ready) .featured-carousel-slide {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .featured-carousel:not(.is-ready) .featured-carousel-slide + .featured-carousel-slide {
+    margin-top: 2rem;
+  }
+
+  .featured-carousel:not(.is-ready) .featured-carousel-controls {
+    display: none;
+  }
+
+  .featured-carousel-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.5s ease,
+      visibility 0s linear 0s;
+  }
+
+  .featured-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .featured-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .featured-carousel-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .featured-carousel-dot:hover {
+    border-color: var(--accent);
+  }
+
+  .featured-carousel-dot.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .featured-carousel-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .featured-carousel-arrow:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .featured-carousel-dot:focus-visible,
+  .featured-carousel-arrow:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-carousel-track,
+    .featured-carousel-slide,
+    .featured-carousel-slide.is-active,
+    .featured-carousel-dot {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-featured-carousel]');
+
+  roots.forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    if (slides.length < 2) return;
+
+    const interval = Number(root.dataset.interval) || 6000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer: number | undefined;
+    root.classList.add('is-ready');
+    const track = root.querySelector<HTMLElement>('.featured-carousel-track');
+
+    const fitHeight = () => {
+      if (track) track.style.height = `${slides[current].offsetHeight}px`;
+    };
+
+    let hovered = false;
+    let focused = false;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        slide.toggleAttribute('inert', !active);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === current);
+        dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+      });
+      fitHeight();
+    };
+
+    const stop = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const start = () => {
+      stop();
+      if (reduceMotion.matches || hovered || focused || document.hidden) return;
+      timer = window.setInterval(() => show(current + 1), interval);
+    };
+
+    prev?.addEventListener('click', () => {
+      show(current - 1);
+      start();
+    });
+    next?.addEventListener('click', () => {
+      show(current + 1);
+      start();
+    });
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        show(i);
+        start();
+      });
+    });
+
+    root.addEventListener('mouseenter', () => {
+      hovered = true;
+      stop();
+    });
+    root.addEventListener('mouseleave', () => {
+      hovered = false;
+      start();
+    });
+    root.addEventListener('focusin', () => {
+      focused = true;
+      stop();
+    });
+    root.addEventListener('focusout', (event) => {
+      if (!root.contains(event.relatedTarget as Node | null)) {
+        focused = false;
+        start();
+      }
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        show(current - 1);
+        start();
+      } else if (event.key === 'ArrowRight') {
+        show(current + 1);
+        start();
+      }
+    });
+
+    // Swipe on touch screens.
+    let touchX: number | null = null;
+    let touchY: number | null = null;
+    root.addEventListener(
+      'touchstart',
+      (event) => {
+        const touch = event.changedTouches[0];
+        touchX = touch.clientX;
+        touchY = touch.clientY;
+        stop();
+      },
+      { passive: true },
+    );
+    root.addEventListener(
+      'touchend',
+      (event) => {
+        if (touchX === null || touchY === null) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchX;
+        const dy = touch.clientY - touchY;
+        touchX = null;
+        touchY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          show(dx < 0 ? current + 1 : current - 1);
+        }
+        start();
+      },
+      { passive: true },
+    );
+
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(() => fitHeight());
+      slides.forEach((slide) => observer.observe(slide));
+    } else {
+      window.addEventListener('resize', fitHeight);
+    }
+    document.fonts?.ready.then(fitHeight);
+    fitHeight();
+
+    document.addEventListener('visibilitychange', start);
+    reduceMotion.addEventListener('change', start);
+
+    start();
+  });
+</script>
