@@ -136,6 +136,7 @@ export type Author = (typeof authors)[AuthorSlug];
 export const defaultAuthor = authors['mehdi-sianaki'];
 
 export const primaryNav = [
+  { href: '/', label: 'Home' },
   { href: '/podcast', label: 'Podcast' },
   { href: '/college-football', label: 'CFB', longLabel: 'College Football' },
   { href: '/nfl', label: 'NFL', longLabel: 'NFL' },
