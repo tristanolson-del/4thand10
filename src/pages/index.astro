@@ -30,7 +30,7 @@ const latest = posts.filter((post) => post.id !== featured?.id);
   </div>
 
   {carouselPosts.length > 0 ? (
-    <div class="wrap section">
+    <div class="wrap section featured-section">
       <FeaturedCarousel posts={carouselPosts} interval={6000} />
     </div>
   ) : (

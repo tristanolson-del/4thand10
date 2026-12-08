@@ -100,11 +100,59 @@ const total = posts.length;
       visibility 0s linear 0s;
   }
 
+
+  /* Compact featured card, only inside the homepage carousel. */
+  :global(.featured-section) {
+    padding: 2.5rem 0;
+  }
+
+  .featured-carousel :global(.featured) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .featured-carousel :global(.kicker) {
+    margin-bottom: 0.4rem;
+    font-size: 0.68rem;
+  }
+
+  .featured-carousel :global(.featured-title) {
+    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+    line-height: 0.98;
+    max-width: none;
+  }
+
+  .featured-carousel :global(.featured-copy) {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-top: 0.5rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    :global(.featured-section) {
+      padding: 1.15rem 0;
+    }
+
+    .featured-carousel :global(.featured) {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .featured-carousel :global(.featured-title) {
+      font-size: clamp(1.55rem, 7.2vw, 1.9rem);
+    }
+  }
+
   .featured-carousel-controls {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    margin-top: 1.5rem;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
   }
 
   .featured-carousel-dots {
@@ -140,8 +188,8 @@ const total = posts.length;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 1.7rem;
+    height: 1.7rem;
     padding: 0;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
@@ -175,6 +223,8 @@ const total = posts.length;
 </style>
 
 <script>
+  // Auto rotates every 6 seconds like a ticker, including when the visitor has
+  // reduced motion turned on. Focus never pauses it.
   const roots = document.querySelectorAll<HTMLElement>('[data-featured-carousel]');
 
   roots.forEach((root) => {
@@ -185,7 +235,6 @@ const total = posts.length;
     if (slides.length < 2) return;
 
     const interval = Number(root.dataset.interval) || 6000;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0;
     let timer: number | undefined;
     root.classList.add('is-ready');
@@ -194,9 +243,6 @@ const total = posts.length;
     const fitHeight = () => {
       if (track) track.style.height = `${slides[current].offsetHeight}px`;
     };
-
-    let hovered = false;
-    let focused = false;
 
     const show = (index: number) => {
       current = (index + slides.length) % slides.length;
@@ -222,51 +268,27 @@ const total = posts.length;
 
     const start = () => {
       stop();
-      if (reduceMotion.matches || hovered || focused || document.hidden) return;
+      if (document.hidden) return;
       timer = window.setInterval(() => show(current + 1), interval);
     };
 
-    prev?.addEventListener('click', () => {
-      show(current - 1);
+    // Manual controls move the slide and restart the 6 second clock.
+    const manual = (index: number) => {
+      show(index);
       start();
-    });
-    next?.addEventListener('click', () => {
-      show(current + 1);
-      start();
-    });
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        show(i);
-        start();
-      });
-    });
+    };
 
-    root.addEventListener('mouseenter', () => {
-      hovered = true;
-      stop();
-    });
-    root.addEventListener('mouseleave', () => {
-      hovered = false;
-      start();
-    });
-    root.addEventListener('focusin', () => {
-      focused = true;
-      stop();
-    });
-    root.addEventListener('focusout', (event) => {
-      if (!root.contains(event.relatedTarget as Node | null)) {
-        focused = false;
-        start();
-      }
+    prev?.addEventListener('click', () => manual(current - 1));
+    next?.addEventListener('click', () => manual(current + 1));
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => manual(i));
     });
 
     root.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
-        show(current - 1);
-        start();
+        manual(current - 1);
       } else if (event.key === 'ArrowRight') {
-        show(current + 1);
-        start();
+        manual(current + 1);
       }
     });
 
@@ -279,23 +301,26 @@ const total = posts.length;
         const touch = event.changedTouches[0];
         touchX = touch.clientX;
         touchY = touch.clientY;
-        stop();
       },
       { passive: true },
     );
+    const endTouch = (event: TouchEvent) => {
+      if (touchX === null || touchY === null) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchX;
+      const dy = touch.clientY - touchY;
+      touchX = null;
+      touchY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        manual(dx < 0 ? current + 1 : current - 1);
+      }
+    };
+    root.addEventListener('touchend', endTouch, { passive: true });
     root.addEventListener(
-      'touchend',
-      (event) => {
-        if (touchX === null || touchY === null) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - touchX;
-        const dy = touch.clientY - touchY;
+      'touchcancel',
+      () => {
         touchX = null;
         touchY = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          show(dx < 0 ? current + 1 : current - 1);
-        }
-        start();
       },
       { passive: true },
     );
@@ -309,8 +334,11 @@ const total = posts.length;
     document.fonts?.ready.then(fitHeight);
     fitHeight();
 
-    document.addEventListener('visibilitychange', start);
-    reduceMotion.addEventListener('change', start);
+    // Pause while the tab is in the background, resume when it is visible again.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
 
     start();
   });
