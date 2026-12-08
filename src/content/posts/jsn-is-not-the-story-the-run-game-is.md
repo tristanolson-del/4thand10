@@ -9,7 +9,7 @@ featured: false
 draft: false
 ---
 
-When the Cowboys rolled into Seattle on Monday night, the national narrative had a name on it. Jaxon Smith-Njigba, the All-Pro receiver, the Super Bowl hero, the guy who catches everything. Except JSN caught two passes for thirty-two yards. A season low. And Seattle won thirty-six to ten anyway.
+When the Cowboys rolled into Seattle on Monday night, the national narrative had a name on it. Jaxon Smith-Njigba, the All-Pro receiver, the Super Bowl champ, the guy who catches everything. Except JSN caught two passes for thirty-two yards. A season low. And Seattle won thirty-six to ten anyway.
 
 The story was on the ground. Forty-one carries, two hundred eight yards, five point one per carry, four rushing touchdowns, Seattle's first four-score rushing game since November twenty fourteen. Zach Charbonnet, back from his own torn ACL, ran for a hundred eleven and two scores in his first hundred-yard game of the season. Emmanuel Wilson added eighty-seven. AJ Barner punched in two touchdowns on the Barnyard formation. Sam Darnold went ten of fourteen for a hundred thirty-seven yards with zero turnovers, his first turnover-free game of the year.
 
