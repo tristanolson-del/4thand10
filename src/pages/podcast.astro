@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { site } from '../data/site';
+
+const youtube = site.socials.find((social) => social.network === 'youtube');
+const instagram = site.socials.find((social) => social.network === 'instagram');
+
+const episode = {
+  label: 'Episode 1',
+  title: 'Chip Kelly Comes Home, Michigan Fires Whittingham, and CFP Picks',
+  recorded: 'Dec 7, 2026',
+  recordedIso: '2026-12-07',
+  hosts: 'Tristan Olson and Mehdi Sianaki',
+  audio: '/podcast/4th-and-10-podcast-episode-1.mp3',
+  art: '/podcast/4th-and-10-logo-800.jpg',
+};
+---
+
+<BaseLayout
+  title="Podcast"
+  description="The 4th and 10 podcast with Tristan Olson and Mehdi Sianaki. Episode 1: Chip Kelly comes home, Michigan fires Whittingham, and CFP picks."
+  canonicalPath="/podcast"
+>
+  <div class="wrap page-hero podcast-hero">
+    <img
+      class="podcast-hero-logo"
+      src={episode.art}
+      width="800"
+      height="800"
+      alt="4th and 10 logo"
+    />
+    <div>
+      <p class="kicker">Podcast</p>
+      <h1 class="display">The 4th and 10 Podcast</h1>
+    </div>
+  </div>
+  <div class="wrap contact-block">
+    <p>
+      Tristan Olson and Mehdi Sianaki bring you the 4th and 10 podcast, covering Oregon Ducks college football, the NFL, the Trail Blazers, MLB and reality TV. Real fans, real takes.
+    </p>
+
+    <article class="episode">
+      <img
+        class="episode-art"
+        src={episode.art}
+        width="800"
+        height="800"
+        alt="4th and 10 logo, episode artwork"
+        loading="lazy"
+      />
+      <div class="episode-body">
+        <h2 class="episode-title">{episode.label}: {episode.title}</h2>
+        <p class="meta episode-meta">
+          <span>Recorded <time datetime={episode.recordedIso}>{episode.recorded}</time></span>
+          <span>Hosts: {episode.hosts}</span>
+        </p>
+        <p class="episode-desc">
+          Tristan and Mehdi kick off the first 4th and 10 podcast with Chip Kelly's return to Oregon, then get into Michigan firing Kyle Whittingham and the Kalen DeBoer rumors. They also dig into Indiana and Curt Cignetti drawing a road game at BYU, and share the CFP first round games they're most excited for, Miami at Texas Tech and Indiana at BYU.
+        </p>
+        <audio controls preload="metadata" aria-label={`${episode.label}: ${episode.title}`}>
+          <source src={episode.audio} type="audio/mpeg" />
+          <a href={episode.audio}>Download Episode 1</a>
+        </audio>
+      </div>
+    </article>
+
+    <p>New episodes post on YouTube.</p>
+    <p class="tag-row" style="margin-top: 0.75rem;">
+      {youtube && (
+        <a class="btn" href={youtube.href} rel="me noopener noreferrer" target="_blank">
+          <SocialIcon network={youtube.network} size={16} />
+          Watch on YouTube
+        </a>
+      )}
+      {instagram && (
+        <a class="btn" href={instagram.href} rel="me noopener noreferrer" target="_blank">
+          <SocialIcon network={instagram.network} size={16} />
+          Follow on Instagram
+        </a>
+      )}
+    </p>
+    <p><strong>Always going for it.</strong></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .podcast-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .podcast-hero-logo {
+    flex: none;
+    width: clamp(4.5rem, 12vw, 8rem);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .episode {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 1.25rem 1.5rem;
+    margin: 1.75rem 0;
+    padding: 1.25rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+  }
+
+  .episode-art {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .episode-label {
+    margin: 0 0 0.4rem;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .episode-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--text);
+  }
+
+  .episode-meta {
+    margin: 0.7rem 0 0;
+  }
+
+  .episode-desc {
+    margin: 0.9rem 0 1rem;
+  }
+
+  .episode audio {
+    display: block;
+    width: 100%;
+    height: 2.55rem;
+    accent-color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .podcast-hero {
+      gap: 1rem;
+    }
+
+    .episode {
+      grid-template-columns: 1fr;
+    }
+
+    .episode-art {
+      max-width: 10rem;
+    }
+  }
+</style>

@@ -136,6 +136,17 @@ export type Author = (typeof authors)[AuthorSlug];
 export const defaultAuthor = authors['mehdi-sianaki'];
 
 export const primaryNav = [
+  { href: '/podcast', label: 'Podcast' },
+  { href: '/college-football', label: 'CFB', longLabel: 'College Football' },
+  { href: '/nfl', label: 'NFL', longLabel: 'NFL' },
+  { href: '/nba', label: 'NBA', longLabel: 'NBA' },
+  { href: '/mlb', label: 'MLB', longLabel: 'MLB' },
+  { href: '/reality-tv', label: 'Reality TV', longLabel: 'Reality TV' },
+] as const;
+
+// Footer "Sections" list. Kept separate so the header nav can change without
+// changing the footer.
+export const footerNav = [
   { href: '/articles', label: 'Articles' },
   { href: '/college-football', label: 'CFB', longLabel: 'College Football' },
   { href: '/nfl', label: 'NFL', longLabel: 'NFL' },

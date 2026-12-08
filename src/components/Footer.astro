@@ -1,5 +1,5 @@
 ---
-import { primaryNav, site } from '../data/site';
+import { footerNav, site } from '../data/site';
 import Logo from './Logo.astro';
 import SocialIcon from './SocialIcon.astro';
 
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
       <div>
         <p class="footer-label">Sections</p>
         <ul class="footer-links">
-          {primaryNav.map((item) => (
+          {footerNav.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
             </li>
