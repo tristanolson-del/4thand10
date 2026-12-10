@@ -168,6 +168,9 @@ export function sportById(id: string | undefined) {
   return undefined;
 }
 
+// Tag words that are acronyms and should stay in all caps, e.g. "nfl" shows as "NFL".
+const acronymTags = new Set(['nfl', 'nba', 'mlb', 'cfb', 'cfp']);
+
 export function tagLabel(slug: string): string {
   for (const list of Object.values(featuredTagsBySport)) {
     const match = list.find((tag) => tag.slug === slug);
@@ -175,7 +178,11 @@ export function tagLabel(slug: string): string {
   }
   return slug
     .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .map((part) =>
+      acronymTags.has(part.toLowerCase())
+        ? part.toUpperCase()
+        : part.charAt(0).toUpperCase() + part.slice(1),
+    )
     .join(' ');
 }
 
