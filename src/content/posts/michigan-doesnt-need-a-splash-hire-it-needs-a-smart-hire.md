@@ -39,7 +39,7 @@ Let that sink in.
 
 Michigan is committing millions of dollars toward people who will contribute absolutely nothing to the future of its football program.
 
-Meanwhile, the person overseeing one of the most consequential coaching searches in recent Michigan history is Derek Kerr, a former American Airlines chief financial officer serving as interim athletic director.
+Meanwhile, the person overseeing one of the most consequential coaching searches in recent Michigan history is Derek Kerr, a retired American Airlines chief financial officer serving as interim athletic director.
 
 Kerr’s business credentials are certainly respectable, and his ties to Michigan should not be overlooked. But running a major corporation and navigating the complexities of modern collegiate athletics are two very different assignments.
 
