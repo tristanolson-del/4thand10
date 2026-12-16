@@ -22,4 +22,26 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Podcast episodes. One Markdown file per episode; the body is the show notes.
+// Add a new episode: drop the MP3 in public/podcast/, add a file here, and
+// optionally a timestamped transcript at src/content/transcripts/<same name>.txt.
+const episodes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/episodes' }),
+  schema: z.object({
+    number: z.number().int().positive(),
+    title: z.string(),
+    date: z.coerce.date(),
+    // Short summary. Used on the podcast page, in meta tags and in the feed.
+    description: z.string(),
+    hosts: z.array(z.string()).min(1),
+    // Public path (/podcast/file.mp3) or a full URL.
+    audio: z.string(),
+    // Exact file size in bytes and length in seconds, for the RSS enclosure.
+    audioBytes: z.number().int().positive(),
+    duration: z.number().int().positive(),
+    explicit: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, episodes };

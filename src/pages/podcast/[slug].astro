@@ -1,0 +1,104 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl } from '../../data/site';
+import {
+  episodePath,
+  episodeSlug,
+  episodeTranscript,
+  formatDuration,
+  getPublishedEpisodes,
+  podcast,
+  type Episode,
+} from '../../lib/episodes';
+import { formatDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const episodes = await getPublishedEpisodes();
+  return episodes.map((episode) => ({ params: { slug: episodeSlug(episode) }, props: { episode } }));
+}
+
+interface Props {
+  episode: Episode;
+}
+
+const { episode } = Astro.props;
+const { Content } = await render(episode);
+const transcript = episodeTranscript(episode);
+const label = `Episode ${episode.data.number}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: episode.data.title,
+  episodeNumber: episode.data.number,
+  datePublished: episode.data.date.toISOString(),
+  description: episode.data.description,
+  url: absoluteUrl(episodePath(episode)),
+  timeRequired: `PT${Math.round(episode.data.duration / 60)}M`,
+  associatedMedia: { '@type': 'MediaObject', contentUrl: absoluteUrl(episode.data.audio) },
+  partOfSeries: { '@type': 'PodcastSeries', name: podcast.title, url: absoluteUrl(podcast.path) },
+};
+---
+
+<BaseLayout
+  title={`${label}: ${episode.data.title}`}
+  description={episode.data.description}
+  canonicalPath={episodePath(episode)}
+  ogImage={absoluteUrl(podcast.coverSmall)}
+  type="article"
+  publishedTime={episode.data.date}
+>
+  <article>
+    <header class="wrap article-hero">
+      <p class="kicker"><a href={podcast.path}>{podcast.title}</a> · {label}</p>
+      <h1 class="display">{episode.data.title}</h1>
+      <p class="lede">{episode.data.description}</p>
+      <div class="meta" style="margin-top: 1rem;">
+        <time datetime={episode.data.date.toISOString()}>{formatDate(episode.data.date)}</time>
+        <span>{formatDuration(episode.data.duration)}</span>
+        <span>Hosts: {episode.data.hosts.join(' and ')}</span>
+      </div>
+      <div class="episode-player">
+        <img src={podcast.coverSmall} width="800" height="800" alt="4th and 10 podcast logo" />
+        <div>
+          <audio controls preload="metadata" aria-label={`${label}: ${episode.data.title}`}>
+            <source src={episode.data.audio} type="audio/mpeg" />
+            <a href={episode.data.audio}>Download {label}</a>
+          </audio>
+          <p class="meta" style="margin-top: 0.6rem;">
+            <a href={episode.data.audio} download>Download MP3</a>
+            <a href={podcast.feedPath}>Podcast RSS</a>
+          </p>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+        {transcript && (
+          <details class="transcript">
+            <summary>Read the full transcript</summary>
+            <p class="transcript-note">Transcript was generated automatically, so names and words may be off in spots. Speakers are not labeled.</p>
+            {transcript.map((line) => (
+              <p>{line.time && <span class="transcript-time">{line.time}</span>} {line.text}</p>
+            ))}
+          </details>
+        )}
+        <p><a href={podcast.path}>All episodes</a></p>
+      </div>
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>
+
+<style>
+  .episode-player { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: center; margin-top: 1.5rem; padding: 1rem; background: var(--bg-elevated); border: 1px solid var(--line); }
+  .episode-player img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .episode-player audio { display: block; width: 100%; height: 2.55rem; accent-color: var(--accent); }
+  .transcript { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--bg-elevated); border: 1px solid var(--line); }
+  .transcript summary { cursor: pointer; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .transcript p { margin: 0.4rem 0; }
+  .transcript-note { font-size: 0.85rem; opacity: 0.75; }
+  .transcript-time { font-variant-numeric: tabular-nums; color: var(--accent); font-size: 0.85rem; margin-right: 0.35rem; }
+  .kicker a { color: inherit; text-decoration: none; }
+</style>
