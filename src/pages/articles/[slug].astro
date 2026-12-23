@@ -5,7 +5,8 @@ import TagChips from '../../components/TagChips.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import ArticleAudio from '../../components/ArticleAudio.astro';
-import { getAuthor, ogImageUrl } from '../../data/site';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { absoluteUrl, getAuthor, ogImageUrl } from '../../data/site';
 import { formatDate, getPublishedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -28,6 +29,7 @@ const authors = postAuthorSlugs(post).flatMap((slug) => {
   return author ? [author] : [];
 });
 const path = postPath(post);
+const shareUrl = absoluteUrl(path);
 ---
 
 <BaseLayout
@@ -49,6 +51,7 @@ const path = postPath(post);
         <AuthorByline post={post} />
       </div>
       {post.data.tags.length > 0 && <TagChips tags={post.data.tags} />}
+      <ShareButtons title={post.data.title} url={shareUrl} />
       {post.data.audio && (
         <ArticleAudio
           src={post.data.audio}
@@ -70,6 +73,7 @@ const path = postPath(post);
       {authors.map((author) => (
         <AuthorStrip author={author} compact kicker="Written by" />
       ))}
+      <ShareButtons title={post.data.title} url={shareUrl} placement="bottom" />
     </div>
   </article>
 </BaseLayout>
