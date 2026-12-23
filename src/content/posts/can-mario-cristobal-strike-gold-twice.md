@@ -86,7 +86,7 @@ Here are four coaches I would explore.
 
 ## Kliff Kingsbury: The Home Run Swing
 
-If you want to make a statement to the rest of college football, pick up the phone and [call Kliff Kingsbury](/articles/oregon-offensive-coordinator-search).
+If you want to make a statement to the rest of college football, pick up the phone and call Kliff Kingsbury.
 
 Kingsbury is one of the most recognizable offensive minds in football, with experience developing quarterbacks at both the collegiate and professional levels. His résumé includes working with Patrick Mahomes, Johnny Manziel, Kyler Murray, Caleb Williams and Jayden Daniels.
 

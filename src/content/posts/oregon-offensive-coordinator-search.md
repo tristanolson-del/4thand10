@@ -34,7 +34,7 @@ Norvell could have been an excellent fit alongside Lanning. With him headed to C
 
 ## Kliff Kingsbury: The Home Run Hire
 
-If Oregon wants to make a statement, [Kliff Kingsbury](/articles/can-mario-cristobal-strike-gold-twice) should be near the top of its list.
+If Oregon wants to make a statement, Kliff Kingsbury should be near the top of its list.
 
 An Air Raid disciple with extensive collegiate and NFL experience, Kingsbury has helped develop some of football's most recognizable quarterbacks, including Johnny Manziel, Patrick Mahomes and Jayden Daniels.
 
@@ -48,7 +48,7 @@ The biggest obstacle may be convincing him to leave the NFL.
 
 ## Chip Kelly: A Legendary Reunion
 
-Few names would generate more excitement in Eugene than [Chip Kelly](/articles/unfinished-business-chip-kelly-returns-to-oregon).
+Few names would generate more excitement in Eugene than Chip Kelly.
 
 The former Oregon head coach revolutionized college football during his tenure with the Ducks, establishing an offensive identity that helped transform Oregon into a national powerhouse.
 

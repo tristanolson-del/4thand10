@@ -319,5 +319,3 @@ He could author the greatest season in Oregon football history.
 And nothing would make me happier than watching him prove my doubts wrong, cement his legacy, and finally bring that elusive national championship home to THE University of Oregon.
 
 Go Ducks.
-
-*Listen: Tristan and Mehdi break down [Dante Moore coming back to Oregon](/podcast/episode-2-dante-moore-is-back) on Episode 2 of the 4th and 10 podcast.*

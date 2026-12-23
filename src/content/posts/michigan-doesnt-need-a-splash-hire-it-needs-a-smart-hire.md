@@ -213,5 +213,3 @@ What it needs now is competent leadership and a clear vision for the future.
 For once, Michigan, don’t make the biggest hire.
 
 Make the right one.
-
-*Listen: Tristan and Mehdi talk about [Michigan firing Kyle Whittingham](/podcast/episode-1-chip-kelly-comes-home) on Episode 1 of the 4th and 10 podcast.*

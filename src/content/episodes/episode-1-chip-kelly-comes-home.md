@@ -11,4 +11,4 @@ duration: 1491
 explicit: false
 ---
 
-Tristan and Mehdi kick off the first 4th and 10 podcast with [Chip Kelly's return to Oregon](/articles/unfinished-business-chip-kelly-returns-to-oregon), then get into [Michigan firing Kyle Whittingham](/articles/michigan-doesnt-need-a-splash-hire-it-needs-a-smart-hire) and the Kalen DeBoer rumors. They also dig into Indiana and Curt Cignetti drawing a road game at BYU, and share the [CFP first round](/articles/cfp-first-round-seeds-vs-vegas) games they're most excited for, Miami at Texas Tech and Indiana at BYU.
+Tristan and Mehdi kick off the first 4th and 10 podcast with Chip Kelly's return to Oregon, then get into Michigan firing Kyle Whittingham and the Kalen DeBoer rumors. They also dig into Indiana and Curt Cignetti drawing a road game at BYU, and share the CFP first round games they're most excited for, Miami at Texas Tech and Indiana at BYU.

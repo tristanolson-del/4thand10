@@ -16,7 +16,7 @@ For Dan Lanning and the Oregon Ducks, that point is rapidly approaching.
 
 Amid reports circulating about a postseason meeting between Lanning and Oregon athletic director Rob Mullens, there is a growing sense of urgency surrounding the direction of Oregon football. While the specifics of that meeting have not been publicly confirmed, the issues that warrant addressing are painfully obvious.
 
-Oregon's disappointing 8 and 4 regular season, culminating in a heartbreaking 33 to 27 [double-overtime loss to rival Washington](/articles/heartbreak-in-the-rivalry-oregon-loss-to-washington) at Autzen Stadium, has exposed deficiencies that extend beyond personnel.
+Oregon's disappointing 8 and 4 regular season, culminating in a heartbreaking 33 to 27 double-overtime loss to rival Washington at Autzen Stadium, has exposed deficiencies that extend beyond personnel.
 
 Sideline communication. Situational awareness. Offensive philosophy. Special teams. Quarterback development. Discipline.
 
@@ -312,7 +312,7 @@ The program is bigger than any individual.
 
 ## Restoring the Legacy of Oregon Football
 
-What made Oregon football so captivating during [the Chip Kelly era](/articles/unfinished-business-chip-kelly-returns-to-oregon) was not merely the uniforms, the facilities or the speed.
+What made Oregon football so captivating during the Chip Kelly era was not merely the uniforms, the facilities or the speed.
 
 It was the innovation.
 
