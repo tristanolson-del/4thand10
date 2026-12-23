@@ -2,6 +2,7 @@
 title: "Survivor 51 Finale: A Predictable Winner, an Underwhelming Climax"
 date: 2026-12-18
 description: "Sharonda delivered one of the most dominant performances of Survivor’s new era, but a questionable final-four decision robbed viewers of a potentially thrilling conclusion."
+seoDescription: "Sharonda won Survivor 51 unanimously, but Mehdi Sianaki says a questionable final four decision made for a deserving winner and a predictable finale."
 sport: reality
 tags: [survivor-51]
 author: mehdi-sianaki

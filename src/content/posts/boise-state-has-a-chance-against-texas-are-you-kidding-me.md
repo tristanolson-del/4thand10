@@ -2,6 +2,7 @@
 title: "Boise State Has a Chance Against Texas? Are You Kidding Me?"
 date: 2026-12-18
 description: "Why the Longhorns’ overwhelming defensive advantage, superior talent and favorable matchup make an upset highly unlikely in the opening round of the College Football Playoff."
+seoDescription: "Boise State has a chance against Texas? Mehdi Sianaki says no, citing the Longhorns' defense, talent and home field, and predicts Texas wins 37 to 13."
 sport: cfb
 tags: [texas-longhorns, boise-state-broncos, college-football-playoff]
 author: mehdi-sianaki

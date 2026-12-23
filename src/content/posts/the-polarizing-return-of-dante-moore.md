@@ -2,6 +2,7 @@
 title: "The Polarizing Return of Dante Moore"
 date: 2026-12-15
 description: "An opportunity for redemption, a gamble on untapped potential, and the weight of championship expectations in Eugene."
+seoDescription: "Dante Moore is bypassing the NFL Draft to return to Oregon. Mehdi Sianaki weighs the upside, the doubts and the pressure Moore faces under Chip Kelly."
 sport: cfb
 tags: [oregon-ducks]
 author: mehdi-sianaki
@@ -318,3 +319,5 @@ He could author the greatest season in Oregon football history.
 And nothing would make me happier than watching him prove my doubts wrong, cement his legacy, and finally bring that elusive national championship home to THE University of Oregon.
 
 Go Ducks.
+
+*Listen: Tristan and Mehdi break down [Dante Moore coming back to Oregon](/podcast/episode-2-dante-moore-is-back) on Episode 2 of the 4th and 10 podcast.*

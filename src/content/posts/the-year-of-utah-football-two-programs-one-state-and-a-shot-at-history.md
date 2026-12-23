@@ -2,6 +2,7 @@
 title: "The Year of Utah Football: Two Programs, One State and a Shot at History"
 date: 2026-12-19
 description: "BYU and Utah are challenging the traditional hierarchy of college football, and both have the potential to make a championship run."
+seoDescription: "BYU and Utah are both in the College Football Playoff. Mehdi Sianaki calls it the year of Utah football and picks the Utes as his dark horse to win it all."
 sport: cfb
 tags: [utah-utes, byu-cougars, college-football-playoff]
 author: mehdi-sianaki

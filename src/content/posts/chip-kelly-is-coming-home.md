@@ -2,6 +2,7 @@
 title: "Chip Kelly Is Coming Home, and I Want Aidan Chiles With Him"
 date: 2026-12-04
 description: "Oregon's Board of Trustees approved Chip Kelly's return as offensive coordinator, and it took me right back to the Autzen I remember. I hope the Ducks bring Northwestern quarterback Aidan Chiles with him."
+seoDescription: "Oregon's trustees approved Chip Kelly's return as offensive coordinator. Tristan Olson hopes the Ducks bring Northwestern QB Aidan Chiles with him."
 sport: cfb
 tags: [oregon-ducks]
 author: tristan-olson
@@ -9,7 +10,7 @@ featured: false
 draft: false
 ---
 
-I'm so excited I can barely sit still. Chip Kelly is coming back to Oregon, and it took me right back to my college years. That was the offense that made Autzen a different planet. Chip Kelly does wonders, and the Ducks just brought him home.
+I'm so excited I can barely sit still. [Chip Kelly is coming back to Oregon](/articles/unfinished-business-chip-kelly-returns-to-oregon), and it took me right back to my college years. That was the offense that made Autzen a different planet. Chip Kelly does wonders, and the Ducks just brought him home.
 
 CBS Sports' Matt Zenitz reported Friday that Oregon was set to hire Kelly as offensive coordinator, pending approval from the Board of Trustees. The university later confirmed the hire at the board's meeting. The board voted 11 to 3 to approve a three year contract averaging $2.83 million a season. The three no votes were about the school budget, not about Chip Kelly himself. I watched that vote live. Under the contract, his pay comes from athletic department revenues or foundation funds made available to the department, not from state general fund money.
 

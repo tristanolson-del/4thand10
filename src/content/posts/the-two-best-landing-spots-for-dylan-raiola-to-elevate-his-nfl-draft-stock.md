@@ -2,6 +2,7 @@
 title: "The Two Best Landing Spots for Dylan Raiola to Elevate His NFL Draft Stock"
 date: 2026-12-15
 description: "Why Curt Cignetti and Kirby Smart could be the keys to unlocking the former five-star quarterback’s full potential."
+seoDescription: "With Dante Moore returning to Oregon, Mehdi Sianaki picks Curt Cignetti's Indiana and Kirby Smart's Georgia as Dylan Raiola's best landing spots."
 sport: cfb
 tags: [oregon-ducks]
 author: mehdi-sianaki

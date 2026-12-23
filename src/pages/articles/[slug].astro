@@ -5,8 +5,11 @@ import TagChips from '../../components/TagChips.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import ArticleAudio from '../../components/ArticleAudio.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { articleJsonLd } from '../../lib/structured-data';
 import { getAuthor, ogImageUrl } from '../../data/site';
-import { formatDate, getPublishedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
+import { formatDate, getPublishedPosts, getRelatedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -28,16 +31,19 @@ const authors = postAuthorSlugs(post).flatMap((slug) => {
   return author ? [author] : [];
 });
 const path = postPath(post);
+const related = getRelatedPosts(post, await getPublishedPosts());
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
+  seoDescription={post.data.seoDescription}
   canonicalPath={path}
   ogImage={ogImageUrl(postSlug(post))}
   type="article"
   publishedTime={post.data.date}
 >
+  <JsonLd slot="head" data={articleJsonLd(post)} />
   <article>
     <header class="wrap article-hero">
       <p class="kicker">{sport ? sport.label : 'Articles'}</p>
@@ -72,4 +78,5 @@ const path = postPath(post);
       ))}
     </div>
   </article>
+  <RelatedArticles posts={related} />
 </BaseLayout>

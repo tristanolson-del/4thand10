@@ -2,6 +2,7 @@
 title: "Indiana’s Quarterback Uncertainty Could Come Back to Haunt Them Against BYU"
 date: 2026-12-18
 description: "Curt Cignetti is one of the brightest minds in college football, but Kalani Sitake’s physical, explosive and well-coached BYU team is positioned to end Indiana’s national championship defense."
+seoDescription: "Mehdi Sianaki says Indiana's quarterback uncertainty could haunt the Hoosiers against BYU in the CFP first round, and picks the Cougars to win 29 to 23."
 sport: cfb
 tags: [indiana-hoosiers, byu-cougars, college-football-playoff]
 author: mehdi-sianaki

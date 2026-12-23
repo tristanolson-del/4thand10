@@ -2,6 +2,7 @@
 title: "Cotton Bowl Preview: Red-Hot Iowa Has Notre Dame on Upset Alert"
 date: 2026-12-21
 description: "Momentum meets preparation as the surging Iowa Hawkeyes take on Marcus Freeman's Notre Dame Fighting Irish."
+seoDescription: "Cotton Bowl preview: Iowa rides momentum from its win at Neyland Stadium into a CFP quarterfinal with Notre Dame. Mehdi Sianaki picks the Hawkeyes 28 to 22."
 sport: cfb
 tags: [iowa-hawkeyes, notre-dame-fighting-irish, college-football-playoff, cotton-bowl, marcus-freeman]
 author: mehdi-sianaki

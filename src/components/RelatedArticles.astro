@@ -1,0 +1,28 @@
+---
+import PostCard from './PostCard.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="wrap section related-articles" aria-labelledby="related-articles-heading">
+    <div class="section-head">
+      <h2 id="related-articles-heading">Related articles</h2>
+    </div>
+    <div class="post-grid">
+      {posts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-articles {
+    border-top: 1px solid var(--line);
+  }
+</style>

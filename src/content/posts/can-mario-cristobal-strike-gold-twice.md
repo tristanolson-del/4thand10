@@ -2,6 +2,7 @@
 title: "Can Mario Cristobal Strike Gold Twice? Miami’s Most Important Hire Awaits"
 date: 2026-12-10
 description: "With Shannon Dawson headed to Florida Atlantic, Mario Cristobal faces a defining decision that could determine whether the Hurricanes remain perennial national championship contenders or fall back into old offensive habits."
+seoDescription: "With Shannon Dawson reportedly headed to Florida Atlantic, can Mario Cristobal hire a Miami offensive coordinator who keeps The U explosive?"
 sport: cfb
 tags: [miami-hurricanes]
 author: mehdi-sianaki
@@ -85,7 +86,7 @@ Here are four coaches I would explore.
 
 ## Kliff Kingsbury: The Home Run Swing
 
-If you want to make a statement to the rest of college football, pick up the phone and call Kliff Kingsbury.
+If you want to make a statement to the rest of college football, pick up the phone and [call Kliff Kingsbury](/articles/oregon-offensive-coordinator-search).
 
 Kingsbury is one of the most recognizable offensive minds in football, with experience developing quarterbacks at both the collegiate and professional levels. His résumé includes working with Patrick Mahomes, Johnny Manziel, Kyler Murray, Caleb Williams and Jayden Daniels.
 

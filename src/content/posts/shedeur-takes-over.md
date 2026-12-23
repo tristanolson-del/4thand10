@@ -2,6 +2,7 @@
 title: "Shedeur Takes Over, and Yes, We're Still Dreaming About Rodgers."
 date: 2026-11-30
 description: "Deshaun Watson is out for the season, Todd Monken has named Shedeur Sanders the starter, and the Aaron Rodgers-to-Cleveland chatter is a fun hypothetical — not a report. Here's the news, and my take."
+seoDescription: "Deshaun Watson is out for the season and Shedeur Sanders is the Browns' starter. The Aaron Rodgers talk is a fun hypothetical, not a report."
 sport: nfl
 tags: []
 author: tristan-olson

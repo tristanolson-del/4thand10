@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSeoDescriptions } from '../data/seo';
 import AuthorStrip from '../components/AuthorStrip.astro';
 import { defaultAuthor, site } from '../data/site';
 ---
@@ -7,6 +8,7 @@ import { defaultAuthor, site } from '../data/site';
 <BaseLayout
   title="About"
   description="Every fan base has that friend who won't shut up about their team. We handed them the mic."
+  seoDescription={pageSeoDescriptions["/about"]}
   canonicalPath="/about"
 >
   <div class="wrap page-hero">

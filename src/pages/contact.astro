@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSeoDescriptions } from '../data/seo';
 import SocialIcon from '../components/SocialIcon.astro';
 import { site } from '../data/site';
 
@@ -9,6 +10,7 @@ const email = site.contactEmail.trim();
 <BaseLayout
   title="Contact"
   description="Got a take or a team you can't shut up about? Holler at 4th and 10."
+  seoDescription={pageSeoDescriptions["/contact"]}
   canonicalPath="/contact"
 >
   <div class="wrap page-hero">

@@ -13,6 +13,8 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Optional search and social description. Falls back to description when not set. */
+  seoDescription?: string;
   canonicalPath?: string;
   ogImage?: string;
   type?: 'website' | 'article';
@@ -23,6 +25,7 @@ interface Props {
 const {
   title,
   description = site.description,
+  seoDescription,
   canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/',
   ogImage,
   type = 'website',
@@ -33,6 +36,7 @@ const {
 const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
 const canonical = absoluteUrl(canonicalPath);
 const og = ogImage ?? ogImageUrl('default');
+const metaDescription = seoDescription ?? description;
 ---
 
 <!doctype html>
@@ -42,7 +46,7 @@ const og = ogImage ?? ogImageUrl('default');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -51,7 +55,7 @@ const og = ogImage ?? ogImageUrl('default');
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta property="og:locale" content={site.locale} />
@@ -60,7 +64,7 @@ const og = ogImage ?? ogImageUrl('default');
     )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={og} />
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3912VRKHLB"></script>
     <script is:inline>

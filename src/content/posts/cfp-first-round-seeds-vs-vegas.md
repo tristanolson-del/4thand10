@@ -2,6 +2,7 @@
 title: "Seeds vs. Vegas: Breaking Down the CFP First Round"
 date: 2026-12-06
 description: "The committee set the bracket. The books had some thoughts."
+seoDescription: "The CFP first round seeds vs. the Vegas lines. Wake Forest sits No. 4 with longer title odds than Texas, and No. 9 Indiana is favored at BYU."
 sport: cfb
 tags: [college-football-playoff]
 author: tristan-olson
@@ -29,7 +30,7 @@ Both teams are 10 and 2. Tennessee is an SEC at large team and Iowa is a Big Ten
 
 ## No. 7 Miami vs. No. 10 Texas Tech
 
-Both teams are 11 and 2 and at large picks, Miami from the ACC and Texas Tech from the Big 12. Miami is minus 6.5, the moneyline is minus 205 and plus 168, and the total is 61.5, the highest of the round. Miami just lost the ACC title game by 13 and is still seeded three spots ahead of a team with the same record, and still favored by nearly a touchdown. Miami is +1500 for the title. If you want points, this is your game.
+Both teams are 11 and 2 and at large picks, [Miami](/articles/can-mario-cristobal-strike-gold-twice) from the ACC and Texas Tech from the Big 12. Miami is minus 6.5, the moneyline is minus 205 and plus 168, and the total is 61.5, the highest of the round. Miami just lost the ACC title game by 13 and is still seeded three spots ahead of a team with the same record, and still favored by nearly a touchdown. Miami is +1500 for the title. If you want points, this is your game.
 
 ## No. 8 BYU vs. No. 9 Indiana: the one to watch
 
@@ -42,5 +43,7 @@ It's the only first round game where the lower seed is favored, and it's as clos
 Mostly. Georgia at No. 1 is easy. The top half of the first round lines up with the seeds. The two places the books push back are Wake Forest at No. 4 with title odds longer than a five seed, and Indiana at No. 9 favored over the team seeded above it. Those are the spots to circle.
 
 Always going for it.
+
+*Listen: Tristan and Mehdi share their [CFP first round picks](/podcast/episode-1-chip-kelly-comes-home) on Episode 1 of the 4th and 10 podcast.*
 
 *First round lines via [SB Nation's opening lines](https://www.sbnation.com/college-football/1138524/college-football-playoff-odds-opening-lines-first-round-2026) and [FanDuel](https://www.fanduel.com/research/ncaaf). Title odds as of Dec. 6 at DraftKings and other sportsbooks. Big Ten title game score via the [Big Ten Conference](https://bigten.org/news/2026/12/6/indiana-wins-2026-discover-big-ten-football-championship-game-31-21.aspx).*

@@ -5,6 +5,7 @@ import PostCard from '../../components/PostCard.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import { authors, type Author } from '../../data/site';
 import { getPublishedPosts, postsByAuthor } from '../../lib/posts';
+import { authorSeoDescriptions } from '../../data/seo';
 
 export async function getStaticPaths() {
   return Object.values(authors).map((author) => ({
@@ -24,6 +25,7 @@ const posts = postsByAuthor(await getPublishedPosts(), author.slug);
 <BaseLayout
   title={author.name}
   description={`${author.name} at 4th and 10.`}
+  seoDescription={authorSeoDescriptions[author.slug]}
   canonicalPath={`/authors/${author.slug}`}
 >
   <div class="wrap page-hero">

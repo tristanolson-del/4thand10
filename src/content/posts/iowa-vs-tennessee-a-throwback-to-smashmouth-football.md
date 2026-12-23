@@ -2,6 +2,7 @@
 title: "Iowa vs. Tennessee: A Throwback to Smashmouth Football"
 date: 2026-12-18
 description: "Two elite defenses, physical rushing attacks and a battle in the trenches. Expect an old-school football game where every yard is earned and every possession matters."
+seoDescription: "Iowa vs. Tennessee CFP preview: two elite defenses and smashmouth football. Mehdi Sianaki gives Iowa the QB edge but picks Tennessee to win 21 to 10."
 sport: cfb
 tags: [iowa-hawkeyes, tennessee-volunteers, college-football-playoff]
 author: mehdi-sianaki

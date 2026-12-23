@@ -8,6 +8,11 @@ const posts = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
+    // Optional search and social description. Used for meta, og and twitter descriptions only.
+    // The visible lede and story cards keep showing description.
+    seoDescription: z.string().optional(),
+    // Optional date of a meaningful edit, used as dateModified in structured data.
+    updated: z.coerce.date().optional(),
     sport: z.enum(['cfb', 'nfl', 'nba', 'mlb', 'reality']).optional(),
     tags: z.array(z.string()).default([]),
     author: z.union([z.string(), z.array(z.string()).min(1)]),
@@ -33,6 +38,8 @@ const episodes = defineCollection({
     date: z.coerce.date(),
     // Short summary. Used on the podcast page, in meta tags and in the feed.
     description: z.string(),
+    // Optional search and social description for the episode page. The visible lede keeps description.
+    seoDescription: z.string().optional(),
     hosts: z.array(z.string()).min(1),
     // Public path (/podcast/file.mp3) or a full URL.
     audio: z.string(),

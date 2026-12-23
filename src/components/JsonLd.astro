@@ -1,0 +1,10 @@
+---
+interface Props {
+  data: unknown;
+}
+const { data } = Astro.props;
+// Escape < so text inside the data can never close the script tag.
+const json = JSON.stringify(data).replace(/</g, '\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

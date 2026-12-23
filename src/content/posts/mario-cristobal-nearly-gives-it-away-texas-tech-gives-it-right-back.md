@@ -2,6 +2,7 @@
 title: "Mario Cristobal Nearly Gives It Away. Texas Tech Gives It Right Back."
 date: 2026-12-20
 description: "Miami survives a late-game collapse, but questionable game management remains a concern as the Hurricanes prepare for a showdown with Utah."
+seoDescription: "Miami led Texas Tech 14-3 at halftime, nearly lost the lead, and survived. Mehdi Sianaki credits Cristobal but warns Utah may not be as forgiving."
 sport: cfb
 tags: [miami-hurricanes, texas-tech-red-raiders, college-football-playoff, mario-cristobal, utah-utes]
 author: mehdi-sianaki

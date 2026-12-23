@@ -2,6 +2,7 @@
 title: "The Case for Shedeur Sanders: Why Cleveland May Have Found Its Franchise Quarterback"
 date: 2026-12-20
 description: "One bad game should not overshadow the progress Shedeur Sanders has made under Todd Monken or the potential he represents for the future of the Cleveland Browns."
+seoDescription: "Mehdi Sianaki makes the case for Shedeur Sanders, arguing one bad game shouldn't overshadow his progress under Todd Monken or Cleveland's future with him."
 sport: nfl
 tags: [cleveland-browns, shedeur-sanders, todd-monken, nfl]
 author: mehdi-sianaki

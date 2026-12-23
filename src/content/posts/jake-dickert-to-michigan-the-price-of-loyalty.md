@@ -2,6 +2,7 @@
 title: "Jake Dickert to Michigan: The Business of Winning and the Price of Loyalty"
 date: 2026-12-13
 description: "Michigan lands one of college football’s rising stars, but did Jake Dickert walk away from an opportunity to build something even more meaningful?"
+seoDescription: "Michigan hired Jake Dickert from Wake Forest. Mehdi Sianaki weighs the business of winning against the price of loyalty and what it means for both programs."
 sport: cfb
 tags: [michigan-wolverines, wake-forest-demon-deacons]
 author: mehdi-sianaki

@@ -5,6 +5,7 @@ import PostCard from '../../components/PostCard.astro';
 import { tagLabel } from '../../data/site';
 import { getPublishedPosts, postsByTag } from '../../lib/posts';
 import { tagsForStaticPaths } from '../../lib/taxonomy';
+import { tagSeoDescriptions } from '../../data/seo';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -24,6 +25,7 @@ const posts = postsByTag(await getPublishedPosts(), tag);
 <BaseLayout
   title={label}
   description={`Stories tagged ${label} from 4th and 10.`}
+  seoDescription={tagSeoDescriptions[tag]}
   canonicalPath={`/tags/${tag}`}
 >
   <div class="wrap page-hero">
