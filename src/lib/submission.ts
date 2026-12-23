@@ -34,6 +34,15 @@ export const AUDIO_MIME_TYPES = [
   'video/webm',
 ] as const;
 
+export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+export const IMAGE_TYPE_ERROR = 'That thumbnail has to be a JPG, PNG, or WebP image.';
+export const IMAGE_SIZE_ERROR = 'That thumbnail is too big. Keep it under 10 MB, or pick a smaller image.';
+export const IMAGE_UPLOAD_ERROR = 'That thumbnail did not finish uploading. Try again.';
+export const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'] as const;
+export const IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+/** Client uploads for thumbnails live under this private prefix. */
+export const IMAGE_PATH_PREFIX = 'thumbnails/';
+
 export type ValidSubmission = {
   name: string;
   email: string;
@@ -43,6 +52,15 @@ export type ValidSubmission = {
   body: string;
   link: string;
   audio: AudioAttachment | null;
+  image: ImageAttachment | null;
+};
+
+export type ImageAttachment = {
+  url: string;
+  pathname: string;
+  contentType: string;
+  size: number;
+  originalName: string;
 };
 
 export type AudioAttachment = {
@@ -145,6 +163,74 @@ export function cleanAudioMime(mime: string): string {
   return type || 'audio/webm';
 }
 
+export function imageExtension(filename: string): (typeof IMAGE_EXTENSIONS)[number] | null {
+  const lower = filename.trim().toLowerCase().split('?', 1)[0] ?? '';
+  const match = IMAGE_EXTENSIONS.find((ext) => lower.endsWith(ext));
+  return match ?? null;
+}
+
+export function isAllowedImageType(mime: string, filename: string): boolean {
+  if (!imageExtension(filename)) return false;
+  const type = normalizeAudioMime(mime);
+  if (!type || type === 'application/octet-stream') return true;
+  return (IMAGE_MIME_TYPES as readonly string[]).includes(type);
+}
+
+export type ImageKind = 'image/jpeg' | 'image/png' | 'image/webp';
+
+/** Identify a JPG, PNG, or WebP file from its first bytes, ignoring the claimed type. */
+export function sniffImageType(bytes: Uint8Array): ImageKind | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+  ) {
+    return 'image/png';
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
+export function imageKindExtension(kind: ImageKind): string {
+  return kind === 'image/png' ? '.png' : kind === 'image/webp' ? '.webp' : '.jpg';
+}
+
+/** Only thumbnails/... paths with an allowed image extension and no traversal. */
+export function isThumbnailPathname(pathname: string): boolean {
+  if (!pathname.startsWith(IMAGE_PATH_PREFIX)) return false;
+  const rest = pathname.slice(IMAGE_PATH_PREFIX.length);
+  if (!rest || rest.includes('/') || rest.includes('\\') || rest.includes('..')) return false;
+  if (!/^[A-Za-z0-9._()\- ]+$/.test(rest)) return false;
+  return imageExtension(rest) !== null;
+}
+
+export function blobImageClientUploadOptions(pathname: string) {
+  if (!isThumbnailPathname(pathname)) {
+    throw new Error(IMAGE_TYPE_ERROR);
+  }
+  return {
+    allowedContentTypes: [...IMAGE_MIME_TYPES],
+    maximumSizeInBytes: MAX_IMAGE_BYTES,
+    addRandomSuffix: true,
+    validUntil: Date.now() + 10 * 60 * 1000,
+    access: 'private' as const,
+  };
+}
+
+/** Site path that streams a private thumbnail for reviewers. */
+export function thumbnailReviewPath(pathname: string): string {
+  return `/api/submission-image?path=${encodeURIComponent(pathname)}`;
+}
+
 export function blobClientUploadOptions(pathname: string) {
   const ext = audioExtension(pathname);
   if (!ext) {
@@ -203,6 +289,56 @@ function parseAudioMeta(raw: Record<string, unknown>): { ok: true; audio: AudioA
   };
 }
 
+function parseImageMeta(raw: Record<string, unknown>): { ok: true; image: ImageAttachment | null } | { ok: false; error: string } {
+  const url = asString(raw.imageUrl);
+  const pathname = asString(raw.imagePathname);
+  const contentType = asString(raw.imageContentType);
+  const originalName = asString(raw.imageOriginalName) || pathname || 'thumbnail';
+  const sizeRaw = raw.imageSize;
+  const size =
+    typeof sizeRaw === 'number'
+      ? sizeRaw
+      : typeof sizeRaw === 'string' && sizeRaw
+        ? Number(sizeRaw)
+        : 0;
+
+  if (!url && !pathname) return { ok: true, image: null };
+
+  if (!url || !URL_RE.test(url) || !pathname || !isThumbnailPathname(pathname)) {
+    return { ok: false, error: IMAGE_UPLOAD_ERROR };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return { ok: false, error: IMAGE_UPLOAD_ERROR };
+  }
+  const host = parsed.hostname;
+  const allowedHost = host.endsWith('.blob.vercel-storage.com') || host === 'blob.vercel-storage.com';
+  if (!allowedHost) return { ok: false, error: IMAGE_UPLOAD_ERROR };
+  // The URL must point at the same object as the pathname.
+  let urlPath = parsed.pathname;
+  try {
+    urlPath = decodeURIComponent(urlPath);
+  } catch {
+    return { ok: false, error: IMAGE_UPLOAD_ERROR };
+  }
+  if (urlPath.replace(/^\//, '') !== pathname) return { ok: false, error: IMAGE_UPLOAD_ERROR };
+
+  if (!isAllowedImageType(contentType, pathname)) {
+    return { ok: false, error: IMAGE_TYPE_ERROR };
+  }
+  if (!Number.isFinite(size) || size <= 0) {
+    return { ok: false, error: IMAGE_UPLOAD_ERROR };
+  }
+  if (size > MAX_IMAGE_BYTES) {
+    return { ok: false, error: IMAGE_SIZE_ERROR };
+  }
+
+  return { ok: true, image: { url, pathname, contentType, size, originalName } };
+}
+
 export function parseSubmission(raw: Record<string, unknown>): ParseResult {
   const honeypot = asString(raw.company ?? raw.website ?? raw.honeypot);
   if (honeypot.length > 0) {
@@ -257,10 +393,23 @@ export function parseSubmission(raw: Record<string, unknown>): ParseResult {
   const audioResult = parseAudioMeta(raw);
   if (!audioResult.ok) return audioResult;
 
+  const imageResult = parseImageMeta(raw);
+  if (!imageResult.ok) return imageResult;
+
   return {
     ok: true,
     spam: false,
-    data: { name, email, topic, headline, subhead, body, link, audio: audioResult.audio },
+    data: {
+      name,
+      email,
+      topic,
+      headline,
+      subhead,
+      body,
+      link,
+      audio: audioResult.audio,
+      image: imageResult.image,
+    },
   };
 }
 
@@ -269,7 +418,11 @@ export function issueTitle(data: ValidSubmission): string {
   return title.length > 200 ? title.slice(0, 200) : title;
 }
 
-export function issueBody(data: ValidSubmission, submittedAt: string): string {
+export function issueBody(
+  data: ValidSubmission,
+  submittedAt: string,
+  options: { siteOrigin?: string; image?: ImageAttachment | null } = {},
+): string {
   const fields = [
     `Name: ${data.name}`,
     `Email: ${data.email}`,
@@ -292,6 +445,25 @@ export function issueBody(data: ValidSubmission, submittedAt: string): string {
     );
   } else {
     fields.push('Audio: (none)');
+  }
+
+  const image = options.image === undefined ? data.image : options.image;
+  if (image) {
+    const origin = (options.siteOrigin || 'https://4thand10.com').replace(/\/$/, '');
+    const reviewUrl = `${origin}${thumbnailReviewPath(image.pathname)}`;
+    const safeName = image.originalName.replace(/[\[\]()<>]/g, '');
+    fields.push(
+      `Thumbnail: ${safeName}`,
+      `Thumbnail link: ${reviewUrl}`,
+      `Thumbnail path: ${image.pathname}`,
+      `Thumbnail type: ${image.contentType || '(unknown)'}`,
+      `Thumbnail size: ${image.size} bytes`,
+      'Thumbnail note: This image is in the private Blob store under thumbnails/. To use it, download it from the link above, save a web sized copy (about 1600 px wide) in public/images/thumbnails/, and set the post heroImage field to that public path, for example /images/thumbnails/slug.jpg.',
+      '',
+      `![Thumbnail: ${safeName}](${reviewUrl})`,
+    );
+  } else {
+    fields.push('Thumbnail: (none)');
   }
 
   const safeBody = data.body.replace(/```/g, "'''");

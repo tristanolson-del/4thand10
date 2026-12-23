@@ -1317,3 +1317,67 @@ button.btn.btn-secondary:hover {
 .article-audio a {
   color: var(--accent);
 }
+
+/* Submit form thumbnail */
+.thumbnail-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.thumbnail-preview[hidden] {
+  display: none;
+}
+
+.thumbnail-preview img {
+  width: 9rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  flex: none;
+}
+
+.thumbnail-preview-info {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+
+.thumbnail-preview-info .btn {
+  justify-self: start;
+}
+
+.thumbnail-msg {
+  color: var(--text);
+}
+
+/* Article thumbnails */
+.article-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.post-card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.featured-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-top: 1.25rem;
+}

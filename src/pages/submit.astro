@@ -83,6 +83,26 @@ const errorMessage = params.get('error') === '1'
             <input type="url" id="link" name="link" inputmode="url" placeholder="https://" maxlength="500" />
           </div>
 
+          <div class="submit-field" id="thumbnail-field">
+            <label for="thumbnail">Thumbnail image (optional)</label>
+            <p class="hint">Add a picture to go with your article. JPG, PNG, or WebP, up to 10 MB. Photos straight from your phone work too.</p>
+            <input
+              type="file"
+              id="thumbnail"
+              name="thumbnail"
+              accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+              aria-describedby="thumbnail-msg"
+            />
+            <div class="thumbnail-preview" id="thumbnail-preview" hidden>
+              <img id="thumbnail-preview-img" alt="Preview of your thumbnail" />
+              <div class="thumbnail-preview-info">
+                <p class="submit-file-name" id="thumbnail-filename"></p>
+                <button type="button" class="btn btn-secondary" id="thumbnail-remove">Remove image</button>
+              </div>
+            </div>
+            <p class="hint thumbnail-msg" id="thumbnail-msg" role="alert" hidden></p>
+          </div>
+
           <div class="submit-field" id="audio-field">
             <span class="submit-audio-label" id="audio-label">Audio clip (optional)</span>
             <p class="hint">Record your take right here or attach a file. MP3, M4A, WAV, AAC, OGG, or WebM, up to 25 MB. iPhone Voice Memos work (M4A). Recording stops at 10 minutes.</p>
@@ -136,6 +156,10 @@ const errorMessage = params.get('error') === '1'
 <script>
   import { upload } from '@vercel/blob/client';
   import {
+    IMAGE_PATH_PREFIX,
+    IMAGE_SIZE_ERROR,
+    IMAGE_TYPE_ERROR,
+    MAX_IMAGE_BYTES,
     AUDIO_TYPE_ERROR,
     MAX_AUDIO_BYTES,
     MAX_RECORDING_MS,
@@ -158,6 +182,153 @@ const errorMessage = params.get('error') === '1'
   const timerEl = document.getElementById('recorder-timer');
   const playback = document.getElementById('recorder-playback') as HTMLAudioElement | null;
   const recorderMsg = document.getElementById('recorder-msg');
+  const thumbInput = document.getElementById('thumbnail') as HTMLInputElement | null;
+  const thumbPreview = document.getElementById('thumbnail-preview');
+  const thumbPreviewImg = document.getElementById('thumbnail-preview-img') as HTMLImageElement | null;
+  const thumbName = document.getElementById('thumbnail-filename');
+  const thumbRemove = document.getElementById('thumbnail-remove') as HTMLButtonElement | null;
+  const thumbMsg = document.getElementById('thumbnail-msg');
+
+  let thumbnailFile: File | null = null;
+  let thumbnailPreviewUrl: string | null = null;
+
+  function showThumbMessage(message: string) {
+    if (!thumbMsg) return;
+    thumbMsg.hidden = false;
+    thumbMsg.textContent = message;
+  }
+
+  function clearThumbMessage() {
+    if (!thumbMsg) return;
+    thumbMsg.hidden = true;
+    thumbMsg.textContent = '';
+  }
+
+  function clearThumbnail() {
+    thumbnailFile = null;
+    if (thumbInput) thumbInput.value = '';
+    if (thumbnailPreviewUrl) URL.revokeObjectURL(thumbnailPreviewUrl);
+    thumbnailPreviewUrl = null;
+    if (thumbPreviewImg) thumbPreviewImg.removeAttribute('src');
+    if (thumbPreview) thumbPreview.hidden = true;
+    if (thumbName) thumbName.textContent = '';
+  }
+
+  async function sniffImage(file: Blob): Promise<'image/jpeg' | 'image/png' | 'image/webp' | null> {
+    const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
+    if (
+      bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+    ) return 'image/webp';
+    return null;
+  }
+
+  function loadImageElement(file: Blob): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('decode failed'));
+      };
+      img.src = url;
+    });
+  }
+
+  function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob | null> {
+    return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), type, quality));
+  }
+
+  const THUMB_MAX_EDGE = 2400;
+  const THUMB_TARGET_BYTES = 4 * 1024 * 1024;
+
+  /**
+   * Shrink big photos in the browser so phone pictures upload quickly. Returns
+   * the original when it is already small or the browser cannot redraw it.
+   */
+  async function prepareThumbnail(file: File, kind: 'image/jpeg' | 'image/png' | 'image/webp'): Promise<File> {
+    let img: HTMLImageElement;
+    try {
+      img = await loadImageElement(file);
+    } catch {
+      return file;
+    }
+    const width = img.naturalWidth;
+    const height = img.naturalHeight;
+    if (!width || !height) return file;
+    const longest = Math.max(width, height);
+    if (longest <= THUMB_MAX_EDGE && file.size <= THUMB_TARGET_BYTES) return file;
+
+    const scale = Math.min(1, THUMB_MAX_EDGE / longest);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    const outType = kind === 'image/png' ? 'image/png' : 'image/jpeg';
+    if (outType === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    let blob = await canvasToBlob(canvas, outType, 0.86);
+    if (blob && outType === 'image/jpeg') {
+      for (const quality of [0.78, 0.7]) {
+        if (blob.size <= THUMB_TARGET_BYTES) break;
+        blob = (await canvasToBlob(canvas, outType, quality)) ?? blob;
+      }
+    }
+    if (!blob || blob.size <= 0) return file;
+    if (blob.size >= file.size && file.size <= MAX_IMAGE_BYTES) return file;
+    const base = file.name.replace(/\.[^.]+$/, '') || 'thumbnail';
+    const ext = outType === 'image/png' ? '.png' : '.jpg';
+    return new File([blob], `${base}${ext}`, { type: outType, lastModified: Date.now() });
+  }
+
+  function showThumbnailPreview(file: File) {
+    if (thumbnailPreviewUrl) URL.revokeObjectURL(thumbnailPreviewUrl);
+    thumbnailPreviewUrl = URL.createObjectURL(file);
+    if (thumbPreviewImg) thumbPreviewImg.src = thumbnailPreviewUrl;
+    if (thumbName) thumbName.textContent = `${file.name} (${formatSize(file.size)})`;
+    if (thumbPreview) thumbPreview.hidden = false;
+  }
+
+  thumbInput?.addEventListener('change', async () => {
+    clearThumbMessage();
+    const picked = thumbInput.files?.[0];
+    if (!picked || picked.size <= 0) {
+      clearThumbnail();
+      return;
+    }
+    const kind = await sniffImage(picked);
+    if (!kind) {
+      clearThumbnail();
+      showThumbMessage(IMAGE_TYPE_ERROR);
+      return;
+    }
+    showThumbMessage('Checking your image');
+    const prepared = await prepareThumbnail(picked, kind);
+    clearThumbMessage();
+    if (prepared.size > MAX_IMAGE_BYTES) {
+      clearThumbnail();
+      showThumbMessage(IMAGE_SIZE_ERROR);
+      return;
+    }
+    thumbnailFile = prepared;
+    showThumbnailPreview(prepared);
+  });
+
+  thumbRemove?.addEventListener('click', () => {
+    clearThumbnail();
+    clearThumbMessage();
+  });
 
   const RECORDING_CAP = '10:00';
 
@@ -480,6 +651,11 @@ const errorMessage = params.get('error') === '1'
       return;
     }
 
+    if (thumbInput?.files?.[0] && !thumbnailFile && thumbMsg && !thumbMsg.hidden) {
+      showError(thumbMsg.textContent || IMAGE_TYPE_ERROR);
+      return;
+    }
+
     const file = chosenAudio();
     if (file && (file.size > MAX_AUDIO_BYTES || !isAllowedAudioType(file.type, file.name))) {
       showError(AUDIO_TYPE_ERROR);
@@ -523,13 +699,50 @@ const errorMessage = params.get('error') === '1'
         }
       }
 
-      const body = fields.has('audio') ? fields : Object.fromEntries(fields.entries());
+      fields.delete('thumbnail');
+      let thumbnailAttached = false;
+      if (thumbnailFile) {
+        button && (button.textContent = 'Uploading image');
+        try {
+          const pathname = `${IMAGE_PATH_PREFIX}${thumbnailFile.name}`;
+          const blob = await upload(pathname, thumbnailFile, {
+            access: 'private',
+            handleUploadUrl: '/api/submit-image',
+            contentType: thumbnailFile.type || undefined,
+          });
+          fields.set('imageUrl', blob.url);
+          fields.set('imagePathname', blob.pathname);
+          fields.set('imageContentType', thumbnailFile.type || blob.contentType || '');
+          fields.set('imageSize', String(thumbnailFile.size));
+          fields.set('imageOriginalName', thumbnailFile.name);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : '';
+          const unconfigured =
+            message.includes('not configured') ||
+            message.includes('503') ||
+            (import.meta.env.DEV && message.includes('client token'));
+          if (!unconfigured) {
+            showError(message || 'That thumbnail did not finish uploading. Try again.');
+            if (button) {
+              button.disabled = false;
+              button.textContent = 'Send it in';
+            }
+            return;
+          }
+          fields.set('thumbnail', thumbnailFile, thumbnailFile.name);
+          thumbnailAttached = true;
+        }
+        button && (button.textContent = 'Sending');
+      }
+
+      const multipart = fields.has('audio') || thumbnailAttached;
+      const body = multipart ? fields : Object.fromEntries(fields.entries());
       const response = await fetch('/api/submit', {
         method: 'POST',
-        headers: fields.has('audio')
+        headers: multipart
           ? { Accept: 'application/json' }
           : { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: fields.has('audio') ? (body as FormData) : JSON.stringify(body),
+        body: multipart ? (body as FormData) : JSON.stringify(body),
       });
 
       const result = (await response.json()) as { ok?: boolean; error?: string };
