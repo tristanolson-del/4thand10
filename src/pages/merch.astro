@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+---
+
+<BaseLayout
+  title="Merch"
+  description="4th and 10 Gear. The Always Go For It Crewneck with the gold 4th and 10 logo, a QR code sleeve, and ALWAYS GO FOR IT! on the back."
+  canonicalPath="/merch"
+  ogImage="https://4thand10.com/images/merch/crewneck-front-and-back.jpg"
+>
+  <section class="wrap merch-hero">
+    <p class="kicker">Merch</p>
+    <h1 class="display">4th and 10 <span class="hero-accent">Gear</span></h1>
+    <span class="hero-rule" aria-hidden="true"></span>
+    <p class="hero-subhead">Always going for it. Wear it.</p>
+  </section>
+
+  <section class="wrap product" id="crewneck" aria-labelledby="product-name">
+    <div class="gallery">
+      <div class="stage">
+        <picture data-view="both" class="is-active" aria-hidden="false">
+          <source srcset="/images/merch/crewneck-front-and-back.webp" type="image/webp" />
+          <img src="/images/merch/crewneck-front-and-back.jpg" alt="Black Always Go For It crewneck sweatshirt, front and back" width="1206" height="1217" fetchpriority="high" />
+        </picture>
+        <picture data-view="front" aria-hidden="true">
+          <source srcset="/images/merch/crewneck-front.webp" type="image/webp" />
+          <img src="/images/merch/crewneck-front.jpg" alt="Front of the black crewneck with the gold 4th and 10 logo on the left chest and a QR code on the right sleeve" width="590" height="880" loading="lazy" />
+        </picture>
+        <picture data-view="back" aria-hidden="true">
+          <source srcset="/images/merch/crewneck-back.webp" type="image/webp" />
+          <img src="/images/merch/crewneck-back.jpg" alt="Back of the black crewneck with large gold ALWAYS GO FOR IT! lettering" width="590" height="880" loading="lazy" />
+        </picture>
+        <span class="stage-label" data-stage-label aria-live="polite">Front and back</span>
+      </div>
+      <div class="thumbs" role="group" aria-label="Product views">
+        <button type="button" class="thumb is-active" data-target="both" aria-pressed="true">
+          <picture><source srcset="/images/merch/crewneck-front-and-back.webp" type="image/webp" /><img src="/images/merch/crewneck-front-and-back.jpg" alt="" loading="lazy" /></picture><span>Both</span>
+        </button>
+        <button type="button" class="thumb" data-target="front" aria-pressed="false">
+          <picture><source srcset="/images/merch/crewneck-front.webp" type="image/webp" /><img src="/images/merch/crewneck-front.jpg" alt="" loading="lazy" /></picture><span>Front</span>
+        </button>
+        <button type="button" class="thumb" data-target="back" aria-pressed="false">
+          <picture><source srcset="/images/merch/crewneck-back.webp" type="image/webp" /><img src="/images/merch/crewneck-back.jpg" alt="" loading="lazy" /></picture><span>Back</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="info">
+      <p class="kicker">Crewneck sweatshirt</p>
+      <h2 class="product-name" id="product-name">Always Go For It Crewneck</h2>
+      <p class="price">Price coming soon</p>
+      <p class="colorway"><span class="swatch" aria-hidden="true"></span> Color: Black with gold print</p>
+      <p class="product-desc">The black crewneck with the 4th and 10 look on every side. A small gold 4th and 10 logo sits on the left chest, a QR code on the right sleeve scans straight to 4thand10.com, and big gold ALWAYS GO FOR IT! lettering covers the back.</p>
+      <ul class="details">
+        <li><strong>Front</strong><span>Small gold 4th and 10 logo on the left chest.</span></li>
+        <li><strong>Sleeve</strong><span>QR code with 4THAND10.COM on the right sleeve. Scan it to open 4thand10.com.</span></li>
+        <li><strong>Back</strong><span>Large gold italic ALWAYS GO FOR IT! across the back.</span></li>
+      </ul>
+
+      <p class="field-label" id="size-label"><span>Size</span><small>Size chart coming soon</small></p>
+      <div class="sizes" role="group" aria-labelledby="size-label">
+        {sizes.map((s) => (
+          <button type="button" class:list={['size', { 'is-active': s === 'L' }]} aria-pressed={s === 'L' ? 'true' : 'false'}>{s}</button>
+        ))}
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" aria-disabled="true">Notify me when it drops</button>
+      </div>
+      <p class="notify-note">Coming soon. Ordering is not open yet.</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2>Every side says something</h2>
+      <div class="feature-grid">
+        <div class="feature"><div class="num">01</div><h3>Chest logo</h3><p>The gold 4th and 10 logo on the left chest, small and clean.</p></div>
+        <div class="feature"><div class="num">02</div><h3>Sleeve QR code</h3><p>A QR code on the right sleeve that takes anyone who scans it to 4thand10.com.</p></div>
+        <div class="feature"><div class="num">03</div><h3>Back print</h3><p>ALWAYS GO FOR IT! in big gold italic letters across the back.</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const labels: Record<string, string> = { both: 'Front and back', front: 'Front', back: 'Back' };
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.thumb'));
+  const stageLabel = document.querySelector<HTMLElement>('[data-stage-label]');
+  for (const t of thumbs) {
+    t.addEventListener('click', () => {
+      const v = t.dataset.target ?? 'both';
+      for (const o of thumbs) {
+        const on = o === t;
+        o.classList.toggle('is-active', on);
+        o.setAttribute('aria-pressed', String(on));
+      }
+      document.querySelectorAll<HTMLElement>('.stage picture').forEach((p) => {
+        const on = p.dataset.view === v;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-hidden', String(!on));
+      });
+      if (stageLabel) stageLabel.textContent = labels[v] ?? '';
+    });
+  }
+  const sizes = Array.from(document.querySelectorAll<HTMLButtonElement>('.size'));
+  for (const s of sizes) {
+    s.addEventListener('click', () => {
+      for (const o of sizes) {
+        const on = o === s;
+        o.classList.toggle('is-active', on);
+        o.setAttribute('aria-pressed', String(on));
+      }
+    });
+  }
+</script>
+
+<style>
+  .merch-hero{border-bottom:1px solid var(--line);padding:2.75rem 0 2rem}
+  .merch-hero h1{font-size:clamp(2.4rem,6vw,4.75rem)}
+  .merch-hero .hero-subhead{max-width:32rem}
+
+  .product{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem;padding:3rem 0 3.5rem;align-items:start}
+  .gallery{display:flex;flex-direction:column;gap:.9rem}
+  .stage{position:relative;background:#0f0d0b;border:1px solid var(--line);aspect-ratio:1/1;overflow:hidden}
+  .stage picture{position:absolute;inset:0;opacity:0;transition:opacity .25s}
+  .stage picture.is-active{opacity:1}
+  .stage img{width:100%;height:100%;object-fit:cover;display:block}
+  .stage picture[data-view=front] img,.stage picture[data-view=back] img{object-fit:contain}
+  .stage-label{position:absolute;left:.9rem;bottom:.9rem;background:#0b0b0cd9;border:1px solid var(--line-strong);color:var(--text);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;padding:.3rem .6rem}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+  .thumb{appearance:none;border:1px solid var(--line);background:var(--bg-elevated);padding:0;cursor:pointer;position:relative;overflow:hidden;aspect-ratio:1/1;color:var(--text-muted)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;transition:opacity .2s}
+  .thumb:hover img,.thumb.is-active img{opacity:1}
+  .thumb.is-active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .thumb span{position:absolute;left:0;right:0;bottom:0;background:#0b0b0cd9;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;padding:.3rem 0;text-align:center;color:var(--text)}
+  .thumb:focus-visible,.size:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .thumb picture{display:block;width:100%;height:100%}
+
+  .info{display:flex;flex-direction:column}
+  .info .kicker{margin-bottom:.6rem}
+  .product-name{font-family:var(--font-display);text-transform:uppercase;font-weight:600;letter-spacing:.01em;line-height:.95;font-size:clamp(2.1rem,3.6vw,3.2rem);margin:0}
+  .price{margin:1.1rem 0 0;color:var(--accent);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem}
+  .product-desc{color:var(--text-muted);line-height:1.6;margin:1.25rem 0 0;font-size:1.02rem}
+  .details{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid var(--line)}
+  .details li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);color:var(--text-muted);line-height:1.5}
+  .details strong{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--accent);font-size:.85rem;padding-top:.1rem}
+  .field-label{display:flex;justify-content:space-between;align-items:baseline;margin:1.6rem 0 .7rem;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--text)}
+  .field-label small{color:var(--text-faint);font-family:var(--font-sans);letter-spacing:0;text-transform:none;font-size:.8rem}
+  .sizes{display:flex;flex-wrap:wrap;gap:.55rem}
+  .size{appearance:none;min-width:3.4rem;height:2.9rem;padding:0 .9rem;border:1px solid var(--line-strong);background:var(--bg-elevated);color:var(--text);font-family:var(--font-display);font-size:1rem;letter-spacing:.06em;cursor:pointer}
+  .size:hover{border-color:var(--accent)}
+  .size.is-active{background:var(--accent);border-color:var(--accent);color:#161409;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+  .actions .btn{margin-top:0;padding:.9rem 1.6rem;font-size:.95rem;justify-content:center}
+  .actions .btn[aria-disabled=true]{cursor:default}
+  .notify-note{margin:.8rem 0 0;color:var(--text-faint);font-size:.85rem}
+  .colorway{margin:1.6rem 0 0;display:flex;align-items:center;gap:.6rem;color:var(--text-muted);font-size:.92rem}
+  .swatch{width:1.1rem;height:1.1rem;border-radius:50%;background:#15151a;border:1px solid var(--line-strong);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent)}
+
+  .features{border-top:1px solid var(--line);padding:3rem 0 3.5rem}
+  .features h2{font-family:var(--font-display);text-transform:uppercase;font-weight:600;font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 1.6rem;line-height:1}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .feature{background:var(--bg-elevated);border:1px solid var(--line);border-top:3px solid var(--accent);padding:1.4rem 1.4rem 1.5rem}
+  .feature .num{font-family:var(--font-display);color:var(--accent);font-size:1.6rem;line-height:1}
+  .feature h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-weight:600;font-size:1.25rem;margin:.6rem 0 .5rem}
+  .feature p{margin:0;color:var(--text-muted);line-height:1.55}
+
+  @media (max-width:900px){
+    .product{grid-template-columns:1fr;gap:2rem;padding:2rem 0 2.5rem}
+    .feature-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .merch-hero{padding-top:2rem}
+    .thumbs{gap:.6rem}
+    .details li{grid-template-columns:4.6rem 1fr;gap:.8rem}
+    .actions .btn{width:100%}
+    .size{flex:1 1 3.2rem;min-width:3.2rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stage picture,.thumb img{transition:none}
+  }
+</style>

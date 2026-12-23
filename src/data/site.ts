@@ -143,6 +143,7 @@ export const primaryNav = [
   { href: '/nba', label: 'NBA', longLabel: 'NBA' },
   { href: '/mlb', label: 'MLB', longLabel: 'MLB' },
   { href: '/reality-tv', label: 'Reality TV', longLabel: 'Reality TV' },
+  { href: '/merch', label: 'Merch' },
 ] as const;
 
 // Footer "Sections" list. Kept separate so the header nav can change without
