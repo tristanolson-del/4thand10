@@ -2,7 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pageSeoDescriptions } from '../data/seo';
 import AuthorStrip from '../components/AuthorStrip.astro';
-import { defaultAuthor, site } from '../data/site';
+import { authors, defaultAuthor, site } from '../data/site';
+
+// Both co-owners, in the order the intro copy names them.
+const coOwners = [
+  { author: authors['tristan-olson'], kicker: 'Co-owner' },
+  { author: defaultAuthor, kicker: 'Host' },
+];
 ---
 
 <BaseLayout
@@ -35,7 +41,18 @@ import { defaultAuthor, site } from '../data/site';
       . We post there weekly.
     </p>
   </div>
-  <div class="wrap" style="padding-bottom: 3rem;">
-    <AuthorStrip author={defaultAuthor} fullBio kicker="Host" />
+  <div class="wrap about-owners" style="padding-bottom: 3rem;">
+    {coOwners.map(({ author, kicker }) => (
+      <AuthorStrip author={author} fullBio kicker={kicker} />
+    ))}
   </div>
 </BaseLayout>
+
+<style is:global>
+  /* About page only: both co-owners stacked, with a subtle divider between them. */
+  .about-owners .author-strip + .author-strip {
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+    margin-top: 0.75rem;
+  }
+</style>
