@@ -38,7 +38,7 @@ const sizes = compact
 
 <section class:list={['author-strip', compact && 'author-strip-compact']}>
   {photo && (
-    <figure class="author-photo-frame">
+    <figure class="author-photo-frame" style={`aspect-ratio: ${photo.width} / ${photo.height};`}>
       <picture>
         <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
         <img

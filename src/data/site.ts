@@ -111,8 +111,20 @@ export const authors = {
     slug: 'tristan-olson',
     name: 'Tristan Olson',
     role: 'Co-owner of 4th and 10',
-    bio: ['Co-owner of 4th and 10.'],
-    bioExcerpt: 'Co-owner of 4th and 10.',
+    bio: [
+      'Growing up, I loved the Pac-10. I spent so many nights watching Pac-10 games, and I always wanted to go to a Pac-10 school. I did, at the University of Oregon. I remember watching the struggling Cal teams coached by Tom Holmoe, which were a far cry from the Jeff Tedford years that followed, and I still follow the Cal Bears today. Some of my favorite nights were spent with my childhood friends watching late night Hawaii games at 9 PM.',
+      'My favorite Ducks memory is Oregon\'s run to the 2017 Final Four, when I went to the game in Arizona. Being at the 2020 Rose Bowl for Oregon versus Wisconsin was another great one. I\'ve been to more sporting events than I can ever account for, and I just love going to any game I can get to, with my friends or even by myself. I also follow all my friends\' sports teams.',
+      'My love for college football has always stayed strong, and 4th and 10 is my passion project. I built it to bring fans real scoops, real fun, and good vibes. This one\'s for the Gipper.',
+    ],
+    bioExcerpt: 'Growing up, I loved the Pac-10.',
+    // Landscape photo from the 2020 Rose Bowl, Oregon vs Wisconsin.
+    photo: {
+      alt: 'Tristan Olson at the 2020 Rose Bowl, Oregon vs Wisconsin',
+      width: 1258,
+      height: 945,
+      dir: '/images/authors/tristan-olson',
+      widths: [400, 662, 800, 1258],
+    },
   },
   mike: {
     slug: 'mike',
