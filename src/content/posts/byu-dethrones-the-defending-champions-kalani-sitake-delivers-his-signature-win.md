@@ -2,6 +2,7 @@
 title: "BYU Dethrones the Defending Champions: Kalani Sitake Delivers His Signature Win"
 date: 2026-12-19
 description: "The Cougars rise to the occasion, eliminate Indiana and advance to the next round of the College Football Playoff."
+seoDescription: "BYU beat defending champion Indiana to advance in the College Football Playoff. Mehdi Sianaki hails Kalani Sitake's signature win and BYU's defense."
 sport: cfb
 tags: [byu-cougars, indiana-hoosiers, college-football-playoff]
 author: mehdi-sianaki

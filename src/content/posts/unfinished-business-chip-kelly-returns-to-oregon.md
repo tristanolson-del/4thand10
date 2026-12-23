@@ -2,6 +2,7 @@
 title: "Unfinished Business: Chip Kelly Returns to Oregon to Finish His Story"
 date: 2026-12-07
 description: "Dan Lanning’s home-run hire brings an offensive mastermind back to Eugene, restores Oregon’s identity, and gives the Ducks a legitimate opportunity to chase a national championship."
+seoDescription: "Chip Kelly is back in Eugene as Oregon's offensive coordinator. Mehdi Sianaki calls Dan Lanning's hire a statement of intent for the Ducks."
 sport: cfb
 tags: [oregon-ducks]
 author: mehdi-sianaki
@@ -15,7 +16,7 @@ A great CEO understands his strengths, acknowledges his weaknesses, and surround
 
 On Friday, Dan Lanning demonstrated exactly that.
 
-The Oregon Ducks have officially brought Chip Kelly home as their offensive coordinator, reuniting the program with the man who revolutionized its offense, changed the landscape of college football, and elevated Oregon into a nationally recognized powerhouse.
+The Oregon Ducks have officially [brought Chip Kelly home as their offensive coordinator](/articles/chip-kelly-is-coming-home), reuniting the program with the man who revolutionized its offense, changed the landscape of college football, and elevated Oregon into a nationally recognized powerhouse.
 
 What an incredible hire by Dan Lanning, Rob Mullens, and the University of Oregon.
 
@@ -192,7 +193,7 @@ And I have serious questions about Raiola’s fit within the most dynamic versio
 
 Kelly has demonstrated that he can succeed with quarterbacks of different athletic profiles. However, a quarterback who presents a legitimate rushing threat gives his offense an additional weapon that defenses must respect.
 
-Look no further than Oregon’s devastating double-overtime loss to Washington.
+Look no further than Oregon’s devastating [double-overtime loss to Washington](/articles/heartbreak-in-the-rivalry-oregon-loss-to-washington).
 
 Demond Williams Jr. demonstrated how a mobile quarterback can extend plays, manipulate defensive structures, and create opportunities when the original play breaks down.
 
@@ -222,7 +223,7 @@ This is about winning championships, not protecting feelings.
 
 ## Why Chip Kelly Was the Right Choice Over Kliff Kingsbury
 
-Throughout Oregon’s offensive coordinator search, I openly advocated for Kliff Kingsbury.
+Throughout Oregon’s [offensive coordinator search](/articles/oregon-offensive-coordinator-search), I openly advocated for Kliff Kingsbury.
 
 Kingsbury is an innovative offensive mind with extensive experience developing quarterbacks and creating explosive passing attacks. His offensive philosophy would have been an intriguing addition to Oregon’s arsenal.
 
@@ -315,3 +316,5 @@ The visor is back. The offensive mastermind is back. The possibilities are endle
 Now go win the one that got away.
 
 Go Ducks.
+
+*Listen: Tristan and Mehdi talk about [Chip Kelly's return to Oregon](/podcast/episode-1-chip-kelly-comes-home) on Episode 1 of the 4th and 10 podcast.*

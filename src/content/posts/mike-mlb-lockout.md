@@ -2,6 +2,7 @@
 title: "Millionaires Arguing With Billionaires: A Baseball Fan's Take on the Lockout"
 date: 2026-12-04
 description: "As a baseball fan, I'm truly torn on the lockout. I want to buy into the competitive balance rhetoric, but if you follow any other sport, that argument gets torn apart."
+seoDescription: "Contributor Mike is torn on the MLB lockout and the competitive balance talk. His verdict: millionaires arguing with billionaires."
 sport: mlb
 tags: []
 author: mike

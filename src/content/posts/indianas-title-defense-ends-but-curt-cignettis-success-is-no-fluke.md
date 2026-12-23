@@ -2,6 +2,7 @@
 title: "Indiana’s Title Defense Ends, but Curt Cignetti’s Success Is No Fluke"
 date: 2026-12-19
 description: "Indiana’s playoff elimination serves as a reminder that winning a national championship requires more than elite coaching. It requires the right pieces coming together at the right time."
+seoDescription: "BYU ended Indiana's title defense, but Mehdi Sianaki says Curt Cignetti's success is no fluke and what was once extraordinary in Bloomington is now expected."
 sport: cfb
 tags: [indiana-hoosiers, byu-cougars, college-football-playoff, curt-cignetti]
 author: mehdi-sianaki

@@ -2,6 +2,7 @@
 title: "The Protect College Sports Act Is Complete Bullshit"
 date: 2026-12-22
 description: "Under the guise of restoring order and preserving the integrity of college athletics, Washington risks undermining player empowerment, competitive parity and the opportunities that have made college football more compelling than ever."
+seoDescription: "The Senate passed the Protect College Sports Act 71-27. Mehdi Sianaki argues the bill protects institutions and the status quo more than the players."
 sport: cfb
 tags: [college-football, nil, transfer-portal, ncaa, protect-college-sports-act]
 author: mehdi-sianaki

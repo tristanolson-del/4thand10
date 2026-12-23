@@ -2,6 +2,7 @@
 title: "Texas Tech Got Its Quarterback Back, but Is That Enough to Stop Miami?"
 date: 2026-12-18
 description: "Thomas Castellanos’ return gives Texas Tech a fighting chance, but Miami’s explosive offense, superior personnel and physicality could prove too much for the Red Raiders."
+seoDescription: "Thomas Castellanos is back for Texas Tech, but Mehdi Sianaki says Miami's Darian Mensah and talent edge will be too much, and picks the Hurricanes 45 to 32."
 sport: cfb
 tags: [texas-tech-red-raiders, miami-hurricanes, college-football-playoff]
 author: mehdi-sianaki

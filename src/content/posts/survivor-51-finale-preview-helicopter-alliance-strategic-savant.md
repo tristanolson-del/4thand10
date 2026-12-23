@@ -2,6 +2,7 @@
 title: "Survivor 51 Finale Preview: The Helicopter Alliance, a Strategic Savant, and One Final Shot at a Million Dollars"
 date: 2026-12-13
 description: "Five castaways remain, but not all five have played a million-dollar game. Will strategic dominance prevail, or does Mike Pinsky have one last surprise?"
+seoDescription: "Survivor 51 finale preview: Mehdi Sianaki sizes up the final five, from Eric the goat and the Helicopter Alliance to Sharonda, the strategic savant."
 sport: reality
 tags: [survivor-51]
 author: mehdi-sianaki

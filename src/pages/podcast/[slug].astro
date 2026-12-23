@@ -12,6 +12,8 @@ import {
   type Episode,
 } from '../../lib/episodes';
 import { formatDate } from '../../lib/posts';
+import JsonLd from '../../components/JsonLd.astro';
+import { episodeBreadcrumbJsonLd } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
   const episodes = await getPublishedEpisodes();
@@ -43,6 +45,7 @@ const jsonLd = {
 <BaseLayout
   title={`${label}: ${episode.data.title}`}
   description={episode.data.description}
+  seoDescription={episode.data.seoDescription}
   canonicalPath={episodePath(episode)}
   ogImage={absoluteUrl(podcast.coverSmall)}
   type="article"
@@ -89,6 +92,7 @@ const jsonLd = {
     </div>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<JsonLd data={episodeBreadcrumbJsonLd(episode)} />
 </BaseLayout>
 
 <style>

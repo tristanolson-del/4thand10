@@ -6,6 +6,7 @@ import PostCard from './PostCard.astro';
 import TagChips from './TagChips.astro';
 import { featuredTagsBySport, sports, type SportId } from '../data/site';
 import { getFeaturedPosts, getPublishedPosts, postsBySport } from '../lib/posts';
+import { sportSeoDescriptions } from '../data/seo';
 
 interface Props {
   sport: SportId;
@@ -20,7 +21,7 @@ const latest = posts.filter((post) => post.id !== featured?.id);
 const chips = featuredTagsBySport[sport];
 ---
 
-<BaseLayout title={config.label} description={config.description} canonicalPath={config.href}>
+<BaseLayout title={config.label} description={config.description} seoDescription={sportSeoDescriptions[sport]} canonicalPath={config.href}>
   <div class="wrap page-hero">
     <p class="kicker">Section</p>
     <h1 class="display">{config.label}</h1>

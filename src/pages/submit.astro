@@ -2,6 +2,7 @@
 export const prerender = false;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSeoDescriptions } from '../data/seo';
 import { site } from '../data/site';
 import { TOPICS } from '../lib/submission';
 
@@ -15,6 +16,7 @@ const errorMessage = params.get('error') === '1'
 <BaseLayout
   title="Submit"
   description="Pitch 4th and 10 your take. Send a story, a clip, or both, and we'll take a look."
+  seoDescription={pageSeoDescriptions["/submit"]}
   canonicalPath="/submit"
 >
   <div class="wrap page-hero">

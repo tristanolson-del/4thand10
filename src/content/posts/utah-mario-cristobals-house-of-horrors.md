@@ -2,6 +2,7 @@
 title: "Utah: Mario Cristobal's House of Horrors"
 date: 2026-12-21
 description: "Five years after Utah dismantled Mario Cristobal's Oregon Ducks twice in a matter of weeks, the Miami head coach has an opportunity for redemption. Standing in his way is a red-hot Utah team led by one of the most dynamic quarterbacks."
+seoDescription: "Utah beat Mario Cristobal's Oregon twice in 2021 by a combined 76-17. Now his Miami faces the Utes and Devon Dampier. Mehdi Sianaki picks Utah 38 to 24."
 sport: cfb
 tags: [utah-utes, miami-hurricanes, mario-cristobal, devon-dampier, college-football-playoff, fiesta-bowl]
 author: mehdi-sianaki

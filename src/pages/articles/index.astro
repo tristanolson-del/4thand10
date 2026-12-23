@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPublishedPosts } from '../../lib/posts';
+import { pageSeoDescriptions } from '../../data/seo';
 
 const posts = await getPublishedPosts();
 ---
@@ -10,6 +11,7 @@ const posts = await getPublishedPosts();
 <BaseLayout
   title="Articles"
   description="Every story from 4th and 10."
+  seoDescription={pageSeoDescriptions["/articles"]}
   canonicalPath="/articles"
 >
   <div class="wrap page-hero">

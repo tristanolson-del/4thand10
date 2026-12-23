@@ -2,6 +2,7 @@
 title: "Potential Doesn't Win Championships: Blazers' Loss to Minnesota Exposes a Bigger Problem"
 date: 2026-12-01
 description: "Ja Morant underwhelms, Scoot Henderson's future deserves scrutiny, and Portland must prioritize building a championship-caliber supporting cast around Deni Avdija."
+seoDescription: "After the Blazers' 113 to 104 loss to Minnesota, Mehdi Sianaki says Portland should explore trading Scoot Henderson and build around Deni Avdija."
 sport: nba
 tags: [trail-blazers]
 author: mehdi-sianaki

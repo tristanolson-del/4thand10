@@ -2,6 +2,7 @@
 title: "Stop Doubting Bo Nix. He Keeps Winning Anyway."
 date: 2026-12-14
 description: "Bo Nix keeps getting doubted, but he leads the 2024 quarterback class with 34 wins in 47 starts, and Denver just won its 17th straight one score game."
+seoDescription: "Bo Nix keeps getting doubted, but he leads the 2024 quarterback class with 34 wins in 47 starts, and Denver just won its 17th straight one score game."
 sport: nfl
 tags: [broncos, jets, bo-nix, nfl]
 author: tristan-olson

@@ -2,6 +2,7 @@
 title: "Iowa Silences the Doubters: A Victory for Lucy Rohden and Hawkeye Nation"
 date: 2026-12-19
 description: "After a season of being overlooked, the Iowa Hawkeyes defeat Tennessee at Neyland Stadium and advance in the College Football Playoff as the Big Ten’s last team standing."
+seoDescription: "Iowa beat Tennessee at Neyland Stadium to advance in the CFP as the Big Ten's last team standing. Mehdi Sianaki celebrates Lucy Rohden and Hawkeye Nation."
 sport: cfb
 tags: [iowa-hawkeyes, tennessee-volunteers, college-football-playoff, big-ten]
 author: mehdi-sianaki

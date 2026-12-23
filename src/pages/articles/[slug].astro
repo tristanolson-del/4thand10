@@ -6,8 +6,11 @@ import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import ArticleAudio from '../../components/ArticleAudio.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { articleJsonLd } from '../../lib/structured-data';
 import { absoluteUrl, getAuthor, ogImageUrl } from '../../data/site';
-import { formatDate, getPublishedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
+import { formatDate, getPublishedPosts, getRelatedPosts, postAuthorSlugs, postPath, postSlug, postSport, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -35,16 +38,19 @@ const ogImage = hero
   ? (/^https?:\/\//i.test(hero) ? hero : absoluteUrl(hero))
   : ogImageUrl(postSlug(post));
 const shareUrl = absoluteUrl(path);
+const related = getRelatedPosts(post, await getPublishedPosts());
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
+  seoDescription={post.data.seoDescription}
   canonicalPath={path}
   ogImage={ogImage}
   type="article"
   publishedTime={post.data.date}
 >
+  <JsonLd slot="head" data={articleJsonLd(post)} />
   <article>
     <header class="wrap article-hero">
       <p class="kicker">{sport ? sport.label : 'Articles'}</p>
@@ -81,4 +87,5 @@ const shareUrl = absoluteUrl(path);
       <ShareButtons title={post.data.title} url={shareUrl} placement="bottom" />
     </div>
   </article>
+  <RelatedArticles posts={related} />
 </BaseLayout>

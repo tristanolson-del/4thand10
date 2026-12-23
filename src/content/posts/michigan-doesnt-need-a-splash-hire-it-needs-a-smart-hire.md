@@ -2,6 +2,7 @@
 title: "Michigan Doesn’t Need a Splash Hire. It Needs a Smart Hire."
 date: 2026-12-10
 description: "The Wolverines are at a crossroads. Between administrative dysfunction, expensive buyouts and another coaching search, Michigan must prioritize substance over status."
+seoDescription: "After parting with Kyle Whittingham, Michigan has buyouts and an interim AD. Mehdi Sianaki says the Wolverines need a smart hire, not a splashy one."
 sport: cfb
 tags: [michigan-wolverines]
 author: mehdi-sianaki
@@ -212,3 +213,5 @@ What it needs now is competent leadership and a clear vision for the future.
 For once, Michigan, don’t make the biggest hire.
 
 Make the right one.
+
+*Listen: Tristan and Mehdi talk about [Michigan firing Kyle Whittingham](/podcast/episode-1-chip-kelly-comes-home) on Episode 1 of the 4th and 10 podcast.*

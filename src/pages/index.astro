@@ -4,7 +4,10 @@ import EmptyState from '../components/EmptyState.astro';
 import FeaturedCarousel from '../components/FeaturedCarousel.astro';
 import PostCard from '../components/PostCard.astro';
 import { site, sports } from '../data/site';
+import { pageSeoDescriptions } from '../data/seo';
 import { getFeaturedPosts, getPublishedPosts } from '../lib/posts';
+import JsonLd from '../components/JsonLd.astro';
+import { homeJsonLd } from '../lib/structured-data';
 
 const posts = await getPublishedPosts();
 const featured = (await getFeaturedPosts(posts))[0] ?? posts[0];
@@ -12,7 +15,8 @@ const carouselPosts = posts.slice(0, 3);
 const latest = posts.filter((post) => post.id !== featured?.id);
 ---
 
-<BaseLayout title={site.name} description={site.description} canonicalPath="/">
+<BaseLayout title={site.name} description={site.description} seoDescription={pageSeoDescriptions["/"]} canonicalPath="/">
+  <JsonLd slot="head" data={homeJsonLd()} />
   <div class="wrap page-hero">
     <h1 class="display hero-tagline">
       {site.heroTaglineLead}{' '}

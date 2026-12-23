@@ -4,6 +4,9 @@ import SocialIcon from '../../components/SocialIcon.astro';
 import { absoluteUrl, site } from '../../data/site';
 import { episodePath, formatDuration, getPublishedEpisodes, podcast } from '../../lib/episodes';
 import { formatDate } from '../../lib/posts';
+import { pageSeoDescriptions } from '../../data/seo';
+import JsonLd from '../../components/JsonLd.astro';
+import { podcastPageJsonLd } from '../../lib/structured-data';
 
 const episodes = await getPublishedEpisodes();
 const latest = episodes[0];
@@ -14,9 +17,11 @@ const instagram = site.socials.find((social) => social.network === 'instagram');
 <BaseLayout
   title="Podcast"
   description={latest ? `${podcast.title} with Tristan Olson and Mehdi Sianaki. Latest: Episode ${latest.data.number}, ${latest.data.title}` : podcast.description}
+  seoDescription={pageSeoDescriptions["/podcast"]}
   canonicalPath={podcast.path}
   ogImage={absoluteUrl(podcast.coverSmall)}
 >
+  <JsonLd slot="head" data={podcastPageJsonLd(episodes)} />
   <link slot="head" rel="alternate" type="application/rss+xml" title={podcast.title} href={absoluteUrl(podcast.feedPath)} />
   <div class="wrap page-hero podcast-hero">
     <img class="podcast-hero-logo" src={podcast.coverSmall} width="800" height="800" alt="4th and 10 podcast logo" />

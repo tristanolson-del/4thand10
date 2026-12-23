@@ -68,3 +68,26 @@ export function postAuthorName(post: Post): string {
 export function postSport(post: Post) {
   return sportById(post.data.sport);
 }
+
+/**
+ * Related articles for the "Related articles" block.
+ * Score: 3 points per shared tag, 1 point for the same sport. Skips the article itself.
+ * Ties go to the newer article. Returns nothing when no other article scores, so unrelated picks are never shown.
+ */
+export function getRelatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
+  const tags = new Set(post.data.tags);
+  return posts
+    .filter((other) => other.id !== post.id)
+    .map((other) => {
+      const shared = other.data.tags.filter((tag) => tags.has(tag)).length;
+      const sameSport = Boolean(post.data.sport) && other.data.sport === post.data.sport;
+      return { other, score: shared * 3 + (sameSport ? 1 : 0) };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score || b.other.data.date.getTime() - a.other.data.date.getTime(),
+    )
+    .slice(0, limit)
+    .map((entry) => entry.other);
+}
