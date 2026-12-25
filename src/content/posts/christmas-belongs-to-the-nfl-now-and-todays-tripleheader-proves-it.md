@@ -20,7 +20,9 @@ Now look at what the NFL put under the tree this year. The NBA brought its best 
 
 **10:00 AM PT / 12:00 PM CT on Netflix**
 
-We open with the oldest rivalry in football at Soldier Field, and a rematch of last January's NFC Wild Card game that Chicago won. The Bears are clinging to the NFC North lead and can lock up a playoff spot today. Green Bay is sitting at 8-6 and fighting for its postseason life. That is a lot better than watching a December regular-season NBA tipoff.
+We open with the oldest rivalry in football at Soldier Field, and a rematch of last January's NFC Wild Card game that Chicago won. The Bears are clinging to the NFC North lead and can lock up a playoff spot today. Green Bay is sitting at 8-6 and fighting for its postseason life, and their resume is softer than that record looks. The Packers are 1-3 in the NFC North, lost to contenders like the Lions, Vikings, Rams, and Bills, and padded their win column against struggling teams like the Dolphins and Saints. I was actually at Lambeau Field on October 11 when Green Bay rolled the Bears 31-7, and that result does not tell the whole story because Chicago did not have Caleb Williams and had to shuffle quarterbacks. With Williams back under center today, expect a much better Bears team and a completely different game.
+
+**My pick:** Bears 28, Packers 20.
 
 ## Buffalo Bills (12-2) at Denver Broncos (11-3)
 
