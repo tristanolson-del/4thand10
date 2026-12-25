@@ -89,7 +89,7 @@ export const authors = {
   'mehdi-sianaki': {
     slug: 'mehdi-sianaki',
     name: 'Mehdi Sianaki',
-    role: 'Host of 4th and 10',
+    role: 'Co-owner of 4th and 10',
     bio: [
       'Pacific Northwest native, lifelong sports enthusiast, and passionate Oregon Ducks fan. I’ve always been fascinated by the strategy, psychology, and unpredictability of college football. Beyond the scoreboard, I love breaking down coaching decisions, team dynamics, recruiting, and the narratives that shape the game.',
       'As the host of 4th and 10, I bring an analytical perspective, bold takes, humor, and a genuine passion for college football. I’m here to challenge conventional narratives, spark meaningful debates, and connect with fans who love the game as much as I do.',
