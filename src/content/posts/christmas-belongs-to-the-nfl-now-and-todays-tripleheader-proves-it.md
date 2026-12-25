@@ -34,7 +34,7 @@ This is the heavyweight bout of the day. Buffalo already clinched the AFC East a
 
 The nightcap goes over the air on FOX, and it is a rematch of last season's NFC Championship Game that Seattle won on its way to Super Bowl LX. The Seahawks currently hold the NFC's seventh and final playoff spot, and the Rams can pull even with them at 9-6 with a win at Lumen Field. Lose, and LA's playoff hopes are practically done.
 
-**My pick:** Seahawks 23, Rams 20. Seattle grinds it out at home and keeps its hold on that playoff spot.
+**My pick:** Rams 23, Seahawks 20. With Zach Charbonnet ruled out, if Seattle has no run game, the Rams steal this one on the road.
 
 ## A Quick History Lesson From 1971
 
