@@ -26,7 +26,11 @@ We open with the oldest rivalry in football at Soldier Field, and a rematch of l
 
 **1:30 PM PT / 3:30 PM CT on Netflix**
 
-This is the heavyweight bout of the day. Buffalo already clinched the AFC East and holds the No. 1 seed, while Denver can jump right into the top spot with a home win at Mile High. It is also a rematch of last season's AFC Divisional overtime thriller that the Broncos pulled out. The AFC road to the Super Bowl could be decided right after Christmas lunch.
+This is the heavyweight bout of the day. Buffalo already clinched the AFC East and holds the No. 1 seed, while Denver can jump right into the top spot with a home win at Mile High. It is also a rematch of last season's 33-30 AFC Divisional overtime thriller that the Broncos pulled out, a game everyone still argues about because of that controversial overtime interception where Ja'Quan McMillian wrestled the ball away from Brandin Cooks on the way to the ground. Even if you think that was not an interception, the AFC road to the Super Bowl could be decided right after Christmas lunch.
+
+Expect this one to come right down to the wire, because that is where Bo Nix lives. Down to down, he can look like one of the worst quarterbacks in the NFL, and then the fourth quarter hits and he turns into pure magic in the final four minutes. The numbers back it up: Nix has an NFL-best 15 game-winning drives since the start of the 2025 season, and Denver has won 18 straight one-score games with him under center.
+
+**My pick:** Broncos 27, Bills 25.
 
 ## Los Angeles Rams (8-6) at Seattle Seahawks (9-5)
 
