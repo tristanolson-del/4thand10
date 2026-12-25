@@ -768,6 +768,16 @@ a:hover {
   color: var(--accent);
 }
 
+.prose img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 34rem;
+  height: auto;
+  border-radius: var(--radius);
+  margin: 1.5rem 0 0.5rem;
+}
+
 .prose .sample-note {
   margin: 0 0 1.6rem;
 }
@@ -1360,7 +1370,9 @@ button.btn.btn-secondary:hover {
 /* Article thumbnails */
 .article-thumb img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: min(100%, 48rem);
+  max-height: 32rem;
   height: auto;
   border-radius: var(--radius);
 }
