@@ -7,6 +7,8 @@ tags: [cfb, holiday-bowl, the-onion, duke, arizona]
 author: tristan-olson
 featured: false
 draft: false
+heroImage: /images/onion-holiday-bowl-cover.jpg
+heroAlt: "Custom editorial composite of a giant onion splashing green ooze onto Snapdragon Stadium turf with flying newspapers, footballs, and a Clydesdale horse under San Diego sunset lights"
 ---
 
 For the last few years, the Pop Tarts Bowl has owned the crown for the funniest, most chaotic non playoff bowl game in college football. Today in San Diego, America's Finest News Source is officially coming for the belt.
