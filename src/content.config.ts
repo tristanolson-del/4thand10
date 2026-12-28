@@ -18,6 +18,7 @@ const posts = defineCollection({
     author: z.union([z.string(), z.array(z.string()).min(1)]),
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
+    heroAlt: z.string().optional(),
     featured: z.boolean().default(false),
     // Public path (/audio/slug.m4a) or a public URL. Unpublished clips stay in the private Blob store.
     audio: z.string().optional(),

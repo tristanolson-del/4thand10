@@ -6,7 +6,8 @@ tags: [golf, robby-gau, san-juan-hills, hole-in-one]
 author: tristan-olson
 featured: false
 draft: false
-heroImage: /images/robby-gau-hole-in-one-poster.jpg
+heroImage: /images/robby-gau-hole-in-one-cover.jpg
+heroAlt: "Robby Gau's golf ball sitting at the bottom of the Hole 14 cup at San Juan Hills Golf Club"
 ---
 
 Most golfers are packing up their bags and heading for the parking lot 17 minutes after sunset. Robby Gau was busy making the shot of a lifetime.

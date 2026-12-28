@@ -72,7 +72,7 @@ const shareUrl = absoluteUrl(path);
     </header>
     {post.data.heroImage && (
       <div class="wrap article-thumb" style="padding-top: 1.5rem;">
-        <img src={post.data.heroImage} alt={post.data.title} decoding="async" />
+        <img src={post.data.heroImage} alt={post.data.heroAlt || post.data.title} decoding="async" />
       </div>
     )}
     <div class="wrap">
