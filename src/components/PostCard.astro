@@ -1,6 +1,7 @@
 ---
 import type { Post } from '../lib/posts';
 import { formatDate, postAuthorName, postPath, postSport } from '../lib/posts';
+import ListingImageCredit from './ListingImageCredit.astro';
 
 interface Props {
   post: Post;
@@ -12,6 +13,23 @@ const sport = postSport(post);
 
 <article>
   <div class="post-card-wrap">
+    {post.data.listingThumbnail ? (
+      <div class="post-card">
+        <a class="listing-image-link" href={href} aria-label={post.data.title}>
+          <img class="post-card-thumb listing-only-thumb" src={post.data.listingThumbnail} alt={post.data.listingThumbnailAlt || ''} loading="lazy" decoding="async" />
+        </a>
+        <ListingImageCredit credit={post.data.listingThumbnailCredit} url={post.data.listingThumbnailCreditUrl} />
+        <a class="listing-card-content" href={href}>
+          <div class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            {sport && <span>{sport.label}</span>}
+            <span>{postAuthorName(post)}</span>
+          </div>
+          <h3 class="post-card-title">{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </a>
+      </div>
+    ) : (
     <a class="post-card" href={href}>
       {post.data.heroImage && (
         <img class="post-card-thumb" src={post.data.heroImage} alt="" loading="lazy" decoding="async" />
@@ -24,5 +42,25 @@ const sport = postSport(post);
       <h3 class="post-card-title">{post.data.title}</h3>
       <p>{post.data.description}</p>
     </a>
+    )}
   </div>
 </article>
+
+<style>
+  .listing-image-link {
+    display: block;
+  }
+  .listing-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .listing-only-thumb {
+    aspect-ratio: auto;
+    height: auto;
+    max-height: 24rem;
+    object-fit: contain;
+  }
+</style>

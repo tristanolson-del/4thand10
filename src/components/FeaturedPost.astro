@@ -1,6 +1,7 @@
 ---
 import AuthorByline from './AuthorByline.astro';
 import type { Post } from '../lib/posts';
+import ListingImageCredit from './ListingImageCredit.astro';
 import { formatDate, postPath, postSport } from '../lib/posts';
 
 interface Props {
@@ -25,8 +26,24 @@ const sport = postSport(post);
       {sport && <a href={sport.href}>{sport.label}</a>}
       <AuthorByline post={post} />
     </div>
-    {post.data.heroImage && (
+    {post.data.listingThumbnail ? (
+      <>
+        <img class="featured-thumb listing-only-thumb" src={post.data.listingThumbnail} alt={post.data.listingThumbnailAlt || ''} decoding="async" />
+        <ListingImageCredit credit={post.data.listingThumbnailCredit} url={post.data.listingThumbnailCreditUrl} featured />
+      </>
+    ) : post.data.heroImage && (
       <img class="featured-thumb" src={post.data.heroImage} alt="" decoding="async" />
     )}
   </div>
 </article>
+
+<style>
+  .listing-only-thumb {
+    aspect-ratio: auto;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 24rem;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+interface Props {
+  credit?: string;
+  url?: string;
+  featured?: boolean;
+}
+const { credit, url, featured = false } = Astro.props;
+---
+
+{credit && (
+  <p class:list={['listing-image-credit', { 'is-featured': featured }]}>
+    {url ? <a href={url}>{credit}</a> : credit}
+  </p>
+)}
+
+<style>
+  .listing-image-credit {
+    margin: 0.4rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .listing-image-credit a {
+    color: var(--text-muted);
+    text-decoration: underline;
+  }
+  .listing-image-credit a:hover {
+    color: var(--accent);
+  }
+</style>

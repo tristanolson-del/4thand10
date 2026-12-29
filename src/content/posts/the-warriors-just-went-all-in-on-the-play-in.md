@@ -7,6 +7,10 @@ tags: [nba, warriors, wizards, anthony-davis, draymond-green]
 author: tristan-olson
 featured: false
 draft: false
+listingThumbnail: /images/anthony-davis-body-cast-warriors.jpg
+listingThumbnailAlt: "Meme of Anthony Davis sitting courtside in a full body cast"
+listingThumbnailCredit: "Image via @ChadFisher on X"
+listingThumbnailCreditUrl: "https://x.com/ChadFisher/status/2138002631964410059"
 ---
 
 <blockquote class="twitter-tweet"><a href="https://x.com/ChadFisher/status/2138002631964410059">View this post by Chad Fisher (@ChadFisher) on X</a></blockquote>

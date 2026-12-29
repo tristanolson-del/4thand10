@@ -19,6 +19,11 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
+    // Optional thumbnail shown only on article listing cards, never as the article header.
+    listingThumbnail: z.string().optional(),
+    listingThumbnailAlt: z.string().optional(),
+    listingThumbnailCredit: z.string().optional(),
+    listingThumbnailCreditUrl: z.string().url().optional(),
     featured: z.boolean().default(false),
     // Public path (/audio/slug.m4a) or a public URL. Unpublished clips stay in the private Blob store.
     audio: z.string().optional(),
