@@ -8,6 +8,8 @@ tags: [college-football, texas-tech, ole-miss, mack-leftwich, pete-golding, joey
 author: mehdi-sianaki
 featured: false
 draft: false
+heroImage: /images/thumbnails/mack-leftwich-to-ole-miss-a-necessary-change-for-both-programs.jpg
+heroAlt: "Man wearing a Texas Tech cap and black pullover at a College Football Playoff press conference"
 ---
 
 There are times in life when a change of course is necessary.
