@@ -9,6 +9,9 @@ featured: false
 draft: false
 ---
 
+<blockquote class="twitter-tweet"><a href="https://x.com/ChadFisher/status/2138002631964410059">View this post by Chad Fisher (@ChadFisher) on X</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
 The Golden State Warriors and Washington Wizards just agreed to a blockbuster trade, and I have one question for both front offices. What are we doing here?
 
 Golden State is getting **Anthony Davis**. Washington is getting **Draymond Green**, **Kristaps Porzingis**, **Moses Moody**, and an unprotected 2032 first round pick. The deal is not official yet, and the Wizards are reportedly already looking to send Green somewhere else.
