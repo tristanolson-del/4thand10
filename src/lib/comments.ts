@@ -234,8 +234,40 @@ export function isAdmin(request: Request): boolean {
 
 // ---------- text cleanup ----------
 
-const urlPattern = () =>
-  /\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(?:com|net|org|io|co|xyz|info|biz|ru|tv|me|app|ly|gg)\b(?:\/\S*)?/gi;
+const TLDS = [
+  'com', 'net', 'org', 'io', 'co', 'xyz', 'info', 'biz', 'ru', 'tv', 'app', 'ly', 'gg',
+  'edu', 'gov', 'mil', 'int', 'us', 'uk', 'ca', 'de', 'fr', 'au', 'jp', 'cn', 'br', 'mx',
+  'es', 'nl', 'ch', 'se', 'nz', 'ie', 'eu', 'cc', 'tk', 'ga', 'cf', 'gq', 'top',
+  'online', 'site', 'shop', 'store', 'live', 'news', 'blog', 'club', 'vip', 'ai', 'dev', 'bet',
+  'casino', 'link', 'click', 'fun', 'pro', 'mobi', 'name', 'gl', 'fm', 'ws', 'su', 'cn', 'hk', 'sg', 'kr', 'pl', 'pt', 'dk', 'fi', 'cz', 'gr', 'tr',
+  'za', 'ae', 'sa', 'il', 'ar', 'cl', 'ph', 'th', 'vn', 'tw', 'sports',
+  'football', 'fantasy', 'stream', 'video', 'watch', 'lol', 'icu', 'buzz', 'cyou', 'rest',
+  'work', 'cloud', 'tech', 'space', 'website', 'page', 'one', 'world', 'today', 'media',
+  'social', 'network', 'digital', 'agency', 'games', 'game', 'win', 'money', 'cash', 'loan',
+].join('|');
+
+export function containsLink(input: string): boolean {
+  const text = input
+    .normalize('NFKC')
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+    .replace(/[\u3002\uFF61\uFF0E]/g, '.')
+    .toLowerCase();
+  const patterns = [
+    /https?:/,
+    /\b(?:ftp|hxxps?):/,
+    /:\/\//,
+    /\bwww\./,
+    /\b(?:javascript|mailto|data):/,
+    /<\s*a\b[^>]*>/i,
+    /\[[^\]]*\]\(\s*[^)]+\)/,
+    new RegExp('[\\p{L}\\p{N}_-]+\\.(?:' + TLDS + ')(?![\\p{L}\\p{N}_-])', 'u'),
+    // Bare domains with any other ending, when followed by a path.
+    /[\p{L}\p{N}][\p{L}\p{N}-]*\.[a-z]{2,24}\/\S*/u,
+    // IP address links.
+    /\b\d{1,3}(?:\.\d{1,3}){3}\b/,
+  ];
+  return patterns.some((re) => re.test(text));
+}
 
 export function cleanText(input: string): string {
   return input
@@ -243,17 +275,4 @@ export function cleanText(input: string): string {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
     .replace(/<[^>]*>/g, '')
     .trim();
-}
-
-export function stripLinks(input: string): { text: string; removed: number } {
-  let removed = 0;
-  const text = input.replace(urlPattern(), () => {
-    removed += 1;
-    return '[link removed]';
-  });
-  return { text: text.replace(/[ \t]{2,}/g, ' ').trim(), removed };
-}
-
-export function countLinks(input: string): number {
-  return (input.match(urlPattern()) ?? []).length;
 }

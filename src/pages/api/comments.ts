@@ -11,14 +11,13 @@ import {
   checkRateLimit,
   cleanText,
   clientIp,
-  countLinks,
+  containsLink,
   hashIp,
   isValidSlug,
   listApproved,
   newCommentId,
   saveComment,
   storageConfigured,
-  stripLinks,
   toPublic,
   type StoredComment,
 } from '../../lib/comments';
@@ -78,7 +77,7 @@ export const POST: APIRoute = async ({ request, url }) => {
 
   // Honeypot: real people never see or fill this field. Pretend it worked.
   if (String(data.website ?? '').trim() !== '') {
-    return json({ ok: true, status: 'approved', comment: null }, 200, { 'Set-Cookie': setCookie });
+    return json({ ok: true, status: 'approved', comment: null });
   }
 
   // Bots submit instantly. Give a friendly error if the form went out too fast.
@@ -94,9 +93,9 @@ export const POST: APIRoute = async ({ request, url }) => {
   if (name.length > MAX_NAME) return json({ error: 'Display names can be up to ' + MAX_NAME + ' characters.' }, 400);
   if (body.length < MIN_BODY) return json({ error: 'Write a comment first.' }, 400);
   if (body.length > MAX_BODY) return json({ error: 'Comments can be up to ' + MAX_BODY + ' characters.' }, 400);
-  if (countLinks(name) > 0) return json({ error: 'Display names cannot include links.' }, 400);
-  if (countLinks(body) > 2) return json({ error: 'Comments can include up to 2 links.' }, 400);
-  name = stripLinks(name).text;
+  if ([String(data.name ?? ''), String(data.body ?? ''), name, body].some(containsLink)) {
+    return json({ error: "Links aren't allowed in comments." }, 400);
+  }
   body = body.replace(/\n{3,}/g, '\n\n');
 
   const ipHash = hashIp(clientIp(request));
