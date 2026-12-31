@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { randomBytes } from 'node:crypto';
 import { getPublishedPosts, postSlug } from '../../lib/posts';
 import { checkHateSpeech } from '../../lib/comment-filter';
 import {
@@ -22,10 +23,10 @@ import {
   type StoredComment,
 } from '../../lib/comments';
 
-const json = (data: unknown, status = 200) =>
+const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra },
   });
 
 async function publishedSlugs(): Promise<Set<string>> {
@@ -77,7 +78,7 @@ export const POST: APIRoute = async ({ request, url }) => {
 
   // Honeypot: real people never see or fill this field. Pretend it worked.
   if (String(data.website ?? '').trim() !== '') {
-    return json({ ok: true, status: 'approved', comment: null });
+    return json({ ok: true, status: 'approved', comment: null }, 200, { 'Set-Cookie': setCookie });
   }
 
   // Bots submit instantly. Give a friendly error if the form went out too fast.
@@ -99,9 +100,16 @@ export const POST: APIRoute = async ({ request, url }) => {
   body = body.replace(/\n{3,}/g, '\n\n');
 
   const ipHash = hashIp(clientIp(request));
+  // Also key on a browser cookie, so one browser stays limited even if its IP changes.
+  const cookieMatch = (request.headers.get('cookie') ?? '').match(/(?:^|;\s*)c4t_cid=([a-f0-9]{16,40})/);
+  const cid = cookieMatch ? cookieMatch[1] : randomBytes(12).toString('hex');
+  const setCookie =
+    'c4t_cid=' + cid + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (url.protocol === 'https:' ? '; Secure' : '');
   try {
-    if (!(await checkRateLimit(ipHash))) {
-      return json({ error: 'You are commenting too fast. Try again in a few minutes.' }, 429);
+    const ipOk = await checkRateLimit('ip-' + ipHash);
+    const cidOk = await checkRateLimit('cid-' + hashIp(cid));
+    if (!ipOk || !cidOk) {
+      return json({ error: 'You are commenting too fast. Try again in a few minutes.' }, 429, { 'Set-Cookie': setCookie });
     }
   } catch {
     // If the rate limit store fails, still accept the comment.
@@ -133,9 +141,9 @@ export const POST: APIRoute = async ({ request, url }) => {
       ok: true,
       status: 'held',
       message: 'Thanks. Your comment is waiting for a quick review before it shows up.',
-    });
+    }, 200, { 'Set-Cookie': setCookie });
   }
-  return json({ ok: true, status: 'approved', comment: toPublic(comment) });
+  return json({ ok: true, status: 'approved', comment: toPublic(comment) }, 200, { 'Set-Cookie': setCookie });
 };
 
 async function openReviewIssue(comment: StoredComment, origin: string): Promise<string | undefined> {
