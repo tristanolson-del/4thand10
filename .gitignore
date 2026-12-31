@@ -28,3 +28,4 @@ pnpm-debug.log*
 
 # local submit-page dev fallback (no GitHub token)
 .submissions/
+.comments-dev/

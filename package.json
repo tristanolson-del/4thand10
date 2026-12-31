@@ -22,6 +22,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
     "astro": "^7.4.13",
-    "astro-og-canvas": "^0.13.3"
+    "astro-og-canvas": "^0.13.3",
+    "obscenity": "^0.4.6"
   }
 }

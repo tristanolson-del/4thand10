@@ -1,0 +1,164 @@
+---
+export const prerender = false;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Comment moderation | 4th and 10</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0b0b0c; color: #f4f4f5; font-family: system-ui, sans-serif; line-height: 1.5; }
+      main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 1.8rem; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; color: #f2c14d; }
+      p.muted { color: #a1a1aa; margin-top: 0; }
+      form.login { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
+      input { flex: 1 1 16rem; background: #141416; color: #f4f4f5; border: 1px solid #3f3f46; padding: 0.6rem 0.75rem; font: inherit; }
+      button { background: #f2c14d; color: #161409; border: 0; padding: 0.55rem 0.9rem; font-weight: 700; cursor: pointer; }
+      button.secondary { background: transparent; color: #f4f4f5; border: 1px solid #3f3f46; }
+      .item { border: 1px solid #27272a; background: #141416; padding: 0.9rem 1rem; margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+      .meta { color: #a1a1aa; font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+      .meta strong { color: #f2c14d; }
+      .body { white-space: pre-wrap; margin: 0.5rem 0; }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      a { color: #f2c14d; }
+      #msg { color: #f2c14d; min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Comment moderation</h1>
+      <p class="muted">Approve or reject held comments, and delete comments that are already live.</p>
+      <form class="login" id="login" hidden>
+        <input id="token" type="password" placeholder="Admin token" autocomplete="current-password" />
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="msg" role="status"></p>
+      <div id="panel" hidden>
+        <div class="row"><button class="secondary" id="refresh" type="button">Refresh</button> <button class="secondary" id="logout" type="button">Sign out</button></div>
+        <h2>Held for review <span id="held-count"></span></h2>
+        <div id="held"></div>
+        <h2>Live comments <span id="approved-count"></span></h2>
+        <div id="approved"></div>
+      </div>
+    </main>
+    <script>
+      const login = document.getElementById('login');
+      const panel = document.getElementById('panel');
+      const msg = document.getElementById('msg');
+
+      const api = async (method, body) => {
+        const res = await fetch('/api/comments-admin', {
+          method,
+          headers: body ? { 'content-type': 'application/json' } : {},
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json().catch(() => ({}));
+        return { res, data };
+      };
+
+      const fmt = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CT';
+
+      const item = (c, kind) => {
+        const box = document.createElement('div');
+        box.className = 'item';
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const name = document.createElement('strong');
+        name.textContent = c.name;
+        const art = document.createElement('a');
+        art.href = '/articles/' + c.slug + '#comments';
+        art.target = '_blank';
+        art.textContent = c.slug;
+        const when = document.createElement('span');
+        when.textContent = fmt(c.createdAt);
+        meta.append(name, art, when);
+        if (c.issueUrl) {
+          const issue = document.createElement('a');
+          issue.href = c.issueUrl;
+          issue.target = '_blank';
+          issue.textContent = 'GitHub issue';
+          meta.append(issue);
+        }
+        const body = document.createElement('p');
+        body.className = 'body';
+        body.textContent = c.body;
+        const row = document.createElement('div');
+        row.className = 'row';
+        const act = async (action, label) => {
+          if (action !== 'approve' && !confirm(label + ' this comment?')) return;
+          const { res, data } = await api('POST', { action, slug: c.slug, id: c.id, status: c.status });
+          msg.textContent = res.ok ? 'Done.' : data.error || 'Something went wrong.';
+          load();
+        };
+        if (kind === 'held') {
+          const ok = document.createElement('button');
+          ok.type = 'button';
+          ok.textContent = 'Approve';
+          ok.onclick = () => act('approve', 'Approve');
+          const no = document.createElement('button');
+          no.type = 'button';
+          no.className = 'secondary';
+          no.textContent = 'Reject';
+          no.onclick = () => act('reject', 'Reject');
+          row.append(ok, no);
+        } else {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'secondary';
+          del.textContent = 'Delete';
+          del.onclick = () => act('delete', 'Delete');
+          row.append(del);
+        }
+        box.append(meta, body, row);
+        return box;
+      };
+
+      const load = async () => {
+        const { res, data } = await api('GET');
+        if (res.status === 401) {
+          panel.hidden = true;
+          login.hidden = false;
+          return;
+        }
+        if (!res.ok) {
+          msg.textContent = data.error || 'Could not load comments.';
+          return;
+        }
+        login.hidden = true;
+        panel.hidden = false;
+        for (const kind of ['held', 'approved']) {
+          const target = document.getElementById(kind);
+          target.replaceChildren();
+          const items = data[kind] || [];
+          document.getElementById(kind + '-count').textContent = '(' + items.length + ')';
+          if (!items.length) {
+            const p = document.createElement('p');
+            p.className = 'muted';
+            p.textContent = kind === 'held' ? 'Nothing waiting for review.' : 'No live comments yet.';
+            target.append(p);
+          }
+          for (const c of items) target.append(item(c, kind));
+        }
+      };
+
+      login.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const token = document.getElementById('token').value;
+        const { res, data } = await api('POST', { action: 'login', token });
+        msg.textContent = res.ok ? '' : data.error || 'Sign in failed.';
+        if (res.ok) load();
+      });
+      document.getElementById('refresh').onclick = () => load();
+      document.getElementById('logout').onclick = async () => {
+        await api('POST', { action: 'logout' });
+        load();
+      };
+      load();
+    </script>
+  </body>
+</html>

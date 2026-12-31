@@ -6,6 +6,7 @@ import AuthorByline from '../../components/AuthorByline.astro';
 import AuthorStrip from '../../components/AuthorStrip.astro';
 import ArticleAudio from '../../components/ArticleAudio.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import Comments from '../../components/Comments.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { articleJsonLd } from '../../lib/structured-data';
 import { absoluteUrl, getAuthor, ogImageUrl } from '../../data/site';
@@ -83,6 +84,9 @@ const shareUrl = absoluteUrl(path);
         <AuthorStrip author={author} compact kicker="Written by" />
       ))}
       <ShareButtons title={post.data.title} url={shareUrl} placement="bottom" />
+    </div>
+    <div class="wrap">
+      <Comments slug={postSlug(post)} />
     </div>
   </article>
 </BaseLayout>
