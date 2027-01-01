@@ -18,6 +18,15 @@ const posts = defineCollection({
     author: z.union([z.string(), z.array(z.string()).min(1)]),
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
+    // Focus used to crop heroImage to 16:9. Omitted means the default smart attention crop.
+    // "x,y" is a focal point in percentages (0 to 100). See docs/thumbnails.md.
+    heroFocus: z.union([
+      z.enum(['attention', 'entropy', 'center', 'top', 'bottom', 'left', 'right']),
+      z.string().regex(/^\d+(?:\.\d+)?,\d+(?:\.\d+)?$/).refine(
+        (v) => v.split(',').every((n) => Number(n) >= 0 && Number(n) <= 100),
+        'Focus percentages must be between 0 and 100.',
+      ),
+    ]).optional(),
     heroAlt: z.string().optional(),
     // Optional thumbnail shown only on article listing cards, never as the article header.
     listingThumbnail: z.string().optional(),

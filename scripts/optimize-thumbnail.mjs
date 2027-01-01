@@ -1,24 +1,26 @@
-// Make a web sized thumbnail for a post's heroImage.
-// Usage: node scripts/optimize-thumbnail.mjs <input image> <post-slug>
-// Writes public/images/thumbnails/<post-slug>.jpg (max 1600 px wide, mozjpeg)
-// and prints the heroImage path to put in the post frontmatter.
-import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+// Make a 16:9 thumbnail for a post's heroImage and keep the full image for re-cropping.
+// Usage: node scripts/optimize-thumbnail.mjs <input image> <post-slug> [--focus <value>]
 import path from 'node:path';
+import { realpath, readFile } from 'node:fs/promises';
+import { paths, parseArgs, exists, prepareOriginal, findPost, saveThumbnail, fail } from './lib/thumbnail.mjs';
 
-const [input, slug] = process.argv.slice(2);
-if (!input || !slug || !/^[a-z0-9-]+$/.test(slug)) {
-  console.error('Usage: node scripts/optimize-thumbnail.mjs <input image> <post-slug>');
-  process.exit(1);
+const usage = 'node scripts/optimize-thumbnail.mjs <input image> <post-slug> [--focus <value>]';
+try {
+  const { positional: [input, slug], focus = 'attention' } = parseArgs(process.argv.slice(2), 2);
+  const p = paths(slug);
+  const actual = await realpath(path.resolve(input));
+  const same = async file => (await exists(file)) && (await realpath(file)) === actual;
+  let original;
+  if (await same(p.original)) {
+    original = await readFile(p.original);
+  } else {
+    if ((await same(p.output)) && (await exists(p.original))) {
+      throw new Error('This is the published crop. Use scripts/recrop-thumbnail.mjs to crop from the saved original.');
+    }
+    original = await prepareOriginal(actual);
+  }
+  const post = await findPost(slug);
+  await saveThumbnail(slug, original, focus, post);
+} catch (error) {
+  fail(error, usage);
 }
-const outDir = path.join(process.cwd(), 'public', 'images', 'thumbnails');
-await mkdir(outDir, { recursive: true });
-const out = path.join(outDir, `${slug}.jpg`);
-const info = await sharp(input)
-  .rotate()
-  .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-  .flatten({ background: '#ffffff' })
-  .jpeg({ quality: 82, mozjpeg: true })
-  .toFile(out);
-console.log(`heroImage: /images/thumbnails/${slug}.jpg`);
-console.log(`${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);

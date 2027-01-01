@@ -458,7 +458,7 @@ export function issueBody(
       `Thumbnail path: ${image.pathname}`,
       `Thumbnail type: ${image.contentType || '(unknown)'}`,
       `Thumbnail size: ${image.size} bytes`,
-      'Thumbnail note: This image is in the private Blob store under thumbnails/. To use it, download it from the link above, save a web sized copy (about 1600 px wide) in public/images/thumbnails/, and set the post heroImage field to that public path, for example /images/thumbnails/slug.jpg.',
+      'Thumbnail note: This image is in the private Blob store under thumbnails/. To use it, download it from the link above and run node scripts/optimize-thumbnail.mjs <downloaded image> <post-slug> to create the automatic 16:9 crop. Set the post heroImage field to the printed path, for example /images/thumbnails/slug.jpg, and commit both the thumbnail and its saved original. See docs/thumbnails.md. No approval from Tristan is needed for the thumbnail crop.',
       '',
       `![Thumbnail: ${safeName}](${reviewUrl})`,
     );

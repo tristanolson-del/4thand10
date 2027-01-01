@@ -30,7 +30,10 @@ Add an `.mdx` file in `src/content/posts/`. Frontmatter:
 | `tags` | no | e.g. `oregon-ducks`, `trail-blazers` |
 | `draft` | no | Defaults to `false`. Drafts are not published |
 | `heroImage` | no | Public path, e.g. `/images/example.jpg` |
+| `heroFocus` | no | Focus used for the 16:9 thumbnail crop. Defaults to `attention`. See [thumbnails](docs/thumbnails.md) |
 | `featured` | no | If `true`, may appear in the home featured slot |
+
+Every new article image goes through `node scripts/optimize-thumbnail.mjs <input image> <post-slug>`, which saves the full image to `assets/thumbnail-originals/` and creates a 16:9 smart crop. Use `node scripts/recrop-thumbnail.mjs <post-slug> --focus top` to choose another focus. See [docs/thumbnails.md](docs/thumbnails.md). Thumbnail cropping requires no approval from Tristan.
 
 Site name, official social links, authors, and featured tags are configured in `src/data/site.ts`. Author portraits are full-frame and uncropped (`object-fit: contain`); files live in `public/images/authors/`. Official Instagram and YouTube belong in `site.socials` (header and footer). Personal social links belong only on author profiles.
 
