@@ -6,6 +6,7 @@ import PostCard from '../components/PostCard.astro';
 import { site, sports } from '../data/site';
 import { pageSeoDescriptions } from '../data/seo';
 import { getFeaturedPosts, getPublishedPosts } from '../lib/posts';
+import SubmitBanner from '../components/SubmitBanner.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { homeJsonLd } from '../lib/structured-data';
 
@@ -17,6 +18,7 @@ const latest = posts.filter((post) => post.id !== featured?.id);
 
 <BaseLayout title={site.name} description={site.description} seoDescription={pageSeoDescriptions["/"]} canonicalPath="/">
   <JsonLd slot="head" data={homeJsonLd()} />
+  <SubmitBanner />
   <div class="wrap page-hero">
     <h1 class="display hero-tagline">
       {site.heroTaglineLead}{' '}
